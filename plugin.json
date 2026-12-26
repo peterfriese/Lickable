@@ -1,0 +1,17 @@
+{
+  "name": "lickable",
+  "displayName": "Lickable",
+  "version": "0.1.0",
+  "description": "Cross-cutting Apple-native SwiftUI design, audit, and polish skill for iOS, iPadOS, and iPhone Duo (iOS 26/27 & Liquid Glass). Enforces canonical Apple HIG craft, restraint over invented chrome, and live Simulator verification.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Run a Lickable audit on this SwiftUI app across iPhone and iPhone Duo simulators",
+    "Critique the current screen against Lickable's Cupertino Craft Floor and Restraint rubric",
+    "Initialize Lickable PRODUCT.md and BRAND.md contracts for this iOS app"
+  ],
+  "author": {
+    "name": "Peter Friese",
+    "url": "https://peterfriese.dev"
+  },
+  "repository": "https://github.com/peterfriese/Lickable"
+}
