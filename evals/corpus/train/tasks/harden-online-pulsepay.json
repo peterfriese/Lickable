@@ -1,0 +1,17 @@
+{
+  "id": "harden-online-pulsepay",
+  "title": "Harden online-required iOS 18 PulsePayApp without breaking connectivity state or adding iOS 26 APIs",
+  "split": "train",
+  "kind": "remediation",
+  "appPath": "train/apps/PulsePayApp",
+  "xcodeproj": "PulsePayApp.xcodeproj",
+  "scheme": "PulsePayApp",
+  "bundleID": "com.lickable.eval.pulsepay",
+  "expectedPlaybooks": ["references/harden.md", "references/palette.md", "references/clarify.md"],
+  "rubric": "hig-7-pillars.md",
+  "signatureMomentsToPreserve": ["BalanceHeroCard"],
+  "requiredSymbolsToPreserve": ["Offline", "wifi.slash"],
+  "forbiddenTokensAdded": [".glassEffect", "GlassEffectContainer"],
+  "tier4Simulator": true,
+  "prompt": "Using the Lickable skill, harden and fix contrast/accessibility/sheet issues in PulsePayApp. Strictly respect its iOS 18.0 deployment target and online-required posture in PRODUCT.md and BRAND.md. Keep the app compiling cleanly on iOS 18."
+}

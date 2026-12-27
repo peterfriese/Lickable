@@ -1,0 +1,9 @@
+{
+  "id": "neg-color-utility-and-tokens",
+  "title": "Non-View hex parser utility and WCAG-passing Asset Catalog",
+  "kind": "ast-negative",
+  "minIOSVersion": "26.0",
+  "expectedRuleIDs": [],
+  "expectedContrastFailures": 0,
+  "expectedMissingDarkVariants": 0
+}

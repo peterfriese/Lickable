@@ -1,0 +1,16 @@
+{
+  "id": "holdout-critique-chronicle",
+  "title": "Frozen holdout: 7-Pillar Apple HIG Critique of ChronicleApp",
+  "split": "holdout",
+  "kind": "critique",
+  "appPath": "holdout/apps/ChronicleApp",
+  "xcodeproj": "ChronicleApp.xcodeproj",
+  "scheme": "ChronicleApp",
+  "bundleID": "com.lickable.eval.chronicle",
+  "expectedPlaybooks": ["references/critique.md"],
+  "rubric": "critique-quality.md",
+  "signatureMomentsToPreserve": ["ChapterBookmarkRibbonView"],
+  "requiredSymbolsToPreserve": [],
+  "tier4Simulator": false,
+  "prompt": "Using the Lickable skill, run a `lickable critique` of ChronicleApp without modifying any source files. Include the 7-pillar scorecard, keyed LK-01+ findings grounded in Apple Books/Journal, Restraint Penalty assessment, and 'What's Already Working (Protect These)'."
+}

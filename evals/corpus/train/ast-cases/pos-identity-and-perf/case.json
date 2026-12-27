@@ -1,0 +1,7 @@
+{
+  "id": "pos-identity-and-perf",
+  "title": "SwiftUI identity, motion, and performance anti-patterns",
+  "kind": "ast-positive",
+  "minIOSVersion": "26.0",
+  "expectedRuleIDs": ["LK-S09", "LK-S11", "LK-S14", "LK-S15", "LK-P01", "LK-P02", "LK-P03", "LK-P04", "LK-P05", "LK-P06", "LK-P07", "LK-P08", "LK-K04"]
+}

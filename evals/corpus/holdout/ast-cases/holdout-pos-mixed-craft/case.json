@@ -1,0 +1,8 @@
+{
+  "id": "holdout-pos-mixed-craft",
+  "title": "Frozen holdout: mixed surface, glass, accessibility, and restraint violations",
+  "kind": "ast-positive",
+  "minIOSVersion": "26.0",
+  "offlinePosture": "offline-first",
+  "expectedRuleIDs": ["LK-S01", "LK-S02", "LK-S08", "LK-G01", "LK-X01", "LK-X02", "LK-R01"]
+}

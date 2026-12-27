@@ -1,0 +1,7 @@
+{
+  "id": "pos-adaptivity-and-type",
+  "title": "Adaptivity, typography, and microcopy anti-patterns",
+  "kind": "ast-positive",
+  "minIOSVersion": "26.0",
+  "expectedRuleIDs": ["LK-S03", "LK-S04", "LK-S05", "LK-S13", "LK-A01", "LK-A02", "LK-T01", "LK-T02", "LK-T03", "LK-M02", "LK-M03"]
+}

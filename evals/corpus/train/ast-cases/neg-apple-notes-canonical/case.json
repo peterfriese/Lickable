@@ -1,0 +1,8 @@
+{
+  "id": "neg-apple-notes-canonical",
+  "title": "Adversarial canonical Notes-style view (zero false positives)",
+  "kind": "ast-negative",
+  "minIOSVersion": "26.0",
+  "offlinePosture": "offline-first",
+  "expectedRuleIDs": []
+}

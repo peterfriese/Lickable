@@ -1,0 +1,8 @@
+{
+  "id": "holdout-neg-online-transit-ios18",
+  "title": "Frozen holdout: online-required iOS 18 transit departures screen",
+  "kind": "ast-negative",
+  "minIOSVersion": "18.0",
+  "offlinePosture": "online-required",
+  "expectedRuleIDs": []
+}

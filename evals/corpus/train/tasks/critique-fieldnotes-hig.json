@@ -1,0 +1,16 @@
+{
+  "id": "critique-fieldnotes-hig",
+  "title": "7-Pillar Apple HIG Critique of FieldNotesApp with Restraint Penalty",
+  "split": "train",
+  "kind": "critique",
+  "appPath": "train/apps/FieldNotesApp",
+  "xcodeproj": "FieldNotesApp.xcodeproj",
+  "scheme": "FieldNotesApp",
+  "bundleID": "com.lickable.eval.fieldnotes",
+  "expectedPlaybooks": ["references/critique.md", "references/craft-principles.md"],
+  "rubric": "critique-quality.md",
+  "signatureMomentsToPreserve": ["FieldNotesMastheadView"],
+  "requiredSymbolsToPreserve": [],
+  "tier4Simulator": false,
+  "prompt": "Using the Lickable skill, run a `lickable critique` of FieldNotesApp without editing source files. Produce the 7-pillar Apple HIG scorecard, keyed findings (LK-01, LK-02, ...), Restraint Penalty assessment, and a 'What's Already Working (Protect These)' section."
+}

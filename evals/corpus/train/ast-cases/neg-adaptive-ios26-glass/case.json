@@ -1,0 +1,7 @@
+{
+  "id": "neg-adaptive-ios26-glass",
+  "title": "Clean iOS 26 Liquid Glass and continuous resizability view",
+  "kind": "ast-negative",
+  "minIOSVersion": "26.0",
+  "expectedRuleIDs": []
+}

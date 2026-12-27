@@ -9,3 +9,8 @@
 cli/.build/
 cli/.swiftpm/
 /tmp/
+evals/results/runs/
+evals/results/tmp/
+evals/results/worktrees/
+**/__pycache__/
+*.pyc

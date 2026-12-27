@@ -374,6 +374,18 @@ Instead of a rigid single priority list, playbooks route each verification step 
 
 ---
 
+### Milestone 5 — `v1.1.0`: Eval-Based Hill-Climbing Engine ✅ *(Shipped)*
+**Goal:** Establish a rigorous, anti-overfitting 4-tier evaluation and hill-climbing loop to continuously improve Lickable's AST rules, contrast engine, always-on guardrails, and craft playbooks.
+
+- **Swift CLI Deterministic Eval Engine (`LickableEval` + `lickable eval`):**
+  - `lickable eval tier1|corpus|score|hygiene` measuring AST rule Precision/Recall/Macro-F1 across all 65 rules, Clean-App FPR, Asset Catalog contrast accuracy, deterministic 0–100 App Craft Scores (with before/after deltas), and `SKILL.md`/`AGENTS.md` progressive-disclosure budgets.
+- **Train & Frozen Holdout Corpus (`evals/corpus/`):**
+  - 17 labeled AST & contrast cases (covering all 9 Licks + adversarial canonical negatives) plus 4 compilable Xcode SwiftUI benchmark apps (`FieldNotesApp`, `PulsePayApp`, `StageDeckApp`, frozen holdout `ChronicleApp`) and 7 E2E agent tasks.
+- **LLM-as-a-Judge, Live Simulator/AX & Autonomous Climber (`evals/rubrics/`, `evals/runner/`):**
+  - Multi-trial 7-pillar HIG, Critique Quality, and randomized-position blind pairwise A/B rubrics; FlowDeck/simctl live Screenshot + VoiceOver AX verifier integrated with `lickable compare`; and `hill_climb.py` with immutable-harness enforcement, git keep/revert commits, `ledger.tsv`, periodic holdout gates, and single-file HTML trajectory dashboards.
+
+---
+
 ## Summary of Immediate Next Actions (Start of M1)
 
 1. Generalize `rules/AGENTS.md`, `SKILL.md`, and existing playbooks to remove PageOne over-fitting, gate iOS 26+ & iPhone Duo cleanly, and add the 3-tier Apple HIG / Xcode `.md` routing section.

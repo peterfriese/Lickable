@@ -1,0 +1,8 @@
+{
+  "id": "pos-platforms-ecosystem",
+  "title": "macOS, watchOS, and visionOS platform Lick violations",
+  "kind": "ast-positive",
+  "minIOSVersion": "26.0",
+  "platforms": ["ios", "macos", "watchos", "visionos"],
+  "expectedRuleIDs": ["LK-MAC01", "LK-MAC02", "LK-MAC03", "LK-WCH01", "LK-WCH02", "LK-WCH03", "LK-VIS01", "LK-VIS02", "LK-VIS03"]
+}

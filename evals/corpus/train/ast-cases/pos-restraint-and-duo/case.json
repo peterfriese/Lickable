@@ -1,0 +1,9 @@
+{
+  "id": "pos-restraint-and-duo",
+  "title": "Restraint invented chrome and iPhone Duo posture violations",
+  "kind": "ast-positive",
+  "minIOSVersion": "26.0",
+  "offlinePosture": "offline-first",
+  "targetsIPhoneDuo": true,
+  "expectedRuleIDs": ["LK-R01", "LK-R02", "LK-D01", "LK-D02"]
+}

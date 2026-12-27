@@ -1,0 +1,7 @@
+{
+  "id": "pos-sheets-and-keyboard",
+  "title": "Sheet chrome, keyboard toolbar, and destructive action violations",
+  "kind": "ast-positive",
+  "minIOSVersion": "26.0",
+  "expectedRuleIDs": ["LK-S02", "LK-S08", "LK-K01", "LK-K02", "LK-K03", "LK-M01"]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "pos-contrast-catalog",
+  "title": "Asset Catalog low contrast and missing Dark Mode variant",
+  "kind": "contrast",
+  "minIOSVersion": "26.0",
+  "expectedRuleIDs": ["LK-C01", "LK-C02"],
+  "expectedContrastFailures": 2,
+  "expectedMissingDarkVariants": 1
+}

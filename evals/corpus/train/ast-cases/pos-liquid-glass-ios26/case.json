@@ -1,0 +1,7 @@
+{
+  "id": "pos-liquid-glass-ios26",
+  "title": "iOS 26 Liquid Glass layer, symbol, container, and tint violations",
+  "kind": "ast-positive",
+  "minIOSVersion": "26.0",
+  "expectedRuleIDs": ["LK-S07", "LK-S10", "LK-G01", "LK-G02", "LK-G03", "LK-G04"]
+}

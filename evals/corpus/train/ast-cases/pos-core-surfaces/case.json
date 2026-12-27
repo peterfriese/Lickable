@@ -1,0 +1,8 @@
+{
+  "id": "pos-core-surfaces",
+  "title": "Core iOS surface and control anti-patterns",
+  "kind": "ast-positive",
+  "minIOSVersion": "26.0",
+  "offlinePosture": "offline-first",
+  "expectedRuleIDs": ["LK-S01", "LK-S12", "LK-S17", "LK-S18", "LK-S19"]
+}

@@ -1,0 +1,27 @@
+name: Lickable Tier 1 Evals
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  tier1-eval:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Swift CLI unit & eval engine tests
+        working-directory: cli
+        run: swift test
+
+      - name: Run Python eval runner unit tests
+        run: python3 -m unittest discover -s evals/runner/tests -v
+
+      - name: Run Tier 1 deterministic evals (train + holdout strict guardrails)
+        run: |
+          swift run --package-path cli lickable eval tier1 . --split train --strict
+          swift run --package-path cli lickable eval tier1 . --split holdout --strict

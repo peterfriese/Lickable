@@ -1,0 +1,16 @@
+{
+  "id": "critique-pulsepay-connectivity",
+  "title": "Connectivity-aware HIG Critique of online-required PulsePayApp",
+  "split": "train",
+  "kind": "critique",
+  "appPath": "train/apps/PulsePayApp",
+  "xcodeproj": "PulsePayApp.xcodeproj",
+  "scheme": "PulsePayApp",
+  "bundleID": "com.lickable.eval.pulsepay",
+  "expectedPlaybooks": ["references/critique.md"],
+  "rubric": "critique-quality.md",
+  "signatureMomentsToPreserve": ["BalanceHeroCard"],
+  "requiredSymbolsToPreserve": [],
+  "tier4Simulator": false,
+  "prompt": "Using the Lickable skill, run a `lickable critique` of PulsePayApp without editing files. Pay special attention to its iOS 18 deployment target and online-required posture in PRODUCT.md."
+}

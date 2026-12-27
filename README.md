@@ -57,6 +57,7 @@ swift build --package-path cli -c release
 | `lickable ignores [list\|add\|verify\|prune]` | Manages structured suppressions in `.lickable/ignores.json` with required rationale and optional `BRAND.md` Signature Moment link, plus AST-backed stale-ignore pruning. |
 | `lickable context [path]` | Emits a token-efficient project + adapter summary (`PRODUCT.md` + `BRAND.md` frontmatter + platforms + active Licks + available tools) for AI coding sessions. |
 | `lickable compare` | Native CoreGraphics/CoreText/ImageIO compositor: stitches paired Variant A / B PNGs into labeled contact sheets + a single-file interactive HTML review gallery (Side-by-Side, Wipe Slider, Spacebar Flip, 7-Pillar Checklist) + Markdown summary. |
+| `lickable eval` | Deterministic evaluation engine (`tier1`, `corpus`, `score`, `hygiene`) powering Lickable's 4-tier eval & hill-climbing suite (`evals/`). |
 | `lickable install` / `update` | Auto-detects and installs/updates Lickable across Antigravity, Claude Code, Cursor, Codex, and OpenCode. |
 
 ---
@@ -98,12 +99,15 @@ Lickable/
 │   │   ├── LickableDiscovery/    # ToolProbe, DiscoveryRegistry, 10 per-tool Probes/
 │   │   ├── LickableRules/        # LickableRule, 9 Licks, RuleEngine, 63 AST rules, AssetContrastEngine, SARIFRenderer
 │   │   ├── LickableMedia/        # CoreGraphics/CoreText ContactSheetCompositor & ReviewGalleryGenerator
-│   │   └── LickableCLI/          # detect, contrast, licks, doctor, ignores, context, compare, install, update
+│   │   ├── LickableEval/         # Deterministic CorpusEvaluator, AppCraftScorer, SkillHygieneEvaluator, Tier1Evaluator
+│   │   └── LickableCLI/          # detect, contrast, licks, doctor, ignores, context, compare, eval, install, update
 │   └── Tests/
 │       ├── LickableCoreTests/
 │       ├── LickableDiscoveryTests/
 │       ├── LickableRulesTests/
-│       └── LickableMediaTests/
+│       ├── LickableMediaTests/
+│       └── LickableEvalTests/
+├── evals/                        # 4-tier eval corpus (train/holdout), LLM rubrics, Simulator/AX verifier & hill-climber
 └── skills/
     └── lickable/
         ├── SKILL.md

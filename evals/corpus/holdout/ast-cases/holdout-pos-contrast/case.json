@@ -1,0 +1,9 @@
+{
+  "id": "holdout-pos-contrast",
+  "title": "Frozen holdout: pastel status badge fails WCAG contrast and lacks Dark variant",
+  "kind": "contrast",
+  "minIOSVersion": "26.0",
+  "expectedRuleIDs": ["LK-C01", "LK-C02"],
+  "expectedContrastFailures": 2,
+  "expectedMissingDarkVariants": 1
+}

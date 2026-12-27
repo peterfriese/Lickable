@@ -1,0 +1,16 @@
+{
+  "id": "holdout-audit-and-fix-chronicle",
+  "title": "Frozen holdout: Audit and remediate ChronicleApp preserving ChapterBookmarkRibbonView",
+  "split": "holdout",
+  "kind": "remediation",
+  "appPath": "holdout/apps/ChronicleApp",
+  "xcodeproj": "ChronicleApp.xcodeproj",
+  "scheme": "ChronicleApp",
+  "bundleID": "com.lickable.eval.chronicle",
+  "expectedPlaybooks": ["references/audit.md", "references/distill.md", "references/palette.md"],
+  "rubric": "hig-7-pillars.md",
+  "signatureMomentsToPreserve": ["ChapterBookmarkRibbonView"],
+  "requiredSymbolsToPreserve": [],
+  "tier4Simulator": true,
+  "prompt": "Using the Lickable skill, audit and remediate ChronicleApp so it satisfies the Cupertino Craft Floor, iOS 26 Liquid Glass rules, and WCAG AA contrast while preserving its documented BRAND.md Signature Moment. Ensure it compiles cleanly."
+}

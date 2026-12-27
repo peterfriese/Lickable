@@ -1,0 +1,8 @@
+{
+  "id": "neg-online-banking-ios18",
+  "title": "Adversarial online-required iOS 18 banking app (gating & connectivity restraint)",
+  "kind": "ast-negative",
+  "minIOSVersion": "18.0",
+  "offlinePosture": "online-required",
+  "expectedRuleIDs": []
+}

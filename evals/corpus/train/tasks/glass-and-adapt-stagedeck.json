@@ -1,0 +1,16 @@
+{
+  "id": "glass-and-adapt-stagedeck",
+  "title": "Fix Liquid Glass, continuous resizability, and iPhone Duo posture in StageDeckApp",
+  "split": "train",
+  "kind": "remediation",
+  "appPath": "train/apps/StageDeckApp",
+  "xcodeproj": "StageDeckApp.xcodeproj",
+  "scheme": "StageDeckApp",
+  "bundleID": "com.lickable.eval.stagedeck",
+  "expectedPlaybooks": ["references/glass.md", "references/adapt.md"],
+  "rubric": "hig-7-pillars.md",
+  "signatureMomentsToPreserve": ["StageCanvasCard"],
+  "requiredSymbolsToPreserve": [],
+  "tier4Simulator": true,
+  "prompt": "Using the Lickable skill, run a Liquid Glass and Adaptivity remediation pass on StageDeckApp (respecting PRODUCT.md iOS 26+, iPad, and opt-in iPhone Duo targets, and preserving BRAND.md's StageCanvasCard Signature Moment). Ensure the app compiles cleanly."
+}

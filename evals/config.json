@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "profiles": {
+    "fast": {
+      "tiers": [1],
+      "weights": {
+        "tier1": 1.0
+      },
+      "minDelta": 0.2,
+      "trials": 1
+    },
+    "standard": {
+      "tiers": [1, 2, 3],
+      "weights": {
+        "tier1": 0.25,
+        "tier2": 0.35,
+        "tier3": 0.40
+      },
+      "minDelta": 1.0,
+      "trials": 2
+    },
+    "full": {
+      "tiers": [1, 2, 3, 4],
+      "weights": {
+        "tier1": 0.20,
+        "tier2": 0.25,
+        "tier3": 0.30,
+        "tier4": 0.25
+      },
+      "minDelta": 1.0,
+      "trials": 2
+    }
+  },
+  "guardrails": {
+    "requireSwiftTestsPass": true,
+    "maxCleanAppFPR": 0.0,
+    "maxSkillLines": 150,
+    "maxAgentsLines": 60,
+    "vetoOnRestraintViolation": true,
+    "vetoOnSignatureMomentRemoved": true,
+    "maxHoldoutRegression": 0.5
+  },
+  "mutableScopes": {
+    "rules": [
+      "cli/Sources/LickableRules/",
+      "cli/Tests/LickableRulesTests/"
+    ],
+    "skills": [
+      "skills/lickable/SKILL.md",
+      "skills/lickable/references/",
+      "rules/AGENTS.md"
+    ],
+    "all": [
+      "cli/Sources/LickableRules/",
+      "cli/Tests/LickableRulesTests/",
+      "skills/lickable/SKILL.md",
+      "skills/lickable/references/",
+      "rules/AGENTS.md"
+    ]
+  },
+  "immutablePaths": [
+    "evals/corpus/",
+    "evals/rubrics/",
+    "evals/config.json",
+    "evals/runner/",
+    "cli/Sources/LickableEval/"
+  ],
+  "simulator": {
+    "preferredDevice": "iPhone 18 Pro",
+    "fallbackDevices": ["iPhone 17 Pro", "iPhone 17"],
+    "appearances": ["light", "dark"],
+    "axDynamicType": "UICTContentSizeCategoryAccessibilityExtraLarge",
+    "minTouchTargetPt": 44.0
+  },
+  "backends": {
+    "default": "claude",
+    "claude": {
+      "agentCmd": ["claude", "-p", "--dangerously-skip-permissions"],
+      "judgeCmd": ["claude", "-p"],
+      "proposerCmd": ["claude", "-p", "--dangerously-skip-permissions"]
+    },
+    "agy": {
+      "agentCmd": ["agy", "chat", "--print"],
+      "judgeCmd": ["agy", "chat", "--print"],
+      "proposerCmd": ["agy", "chat", "--print"]
+    }
+  }
+}

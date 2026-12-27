@@ -1,0 +1,7 @@
+{
+  "id": "pos-accessibility",
+  "title": "Accessibility, VoiceOver, hit target, and AsyncImage violations",
+  "kind": "ast-positive",
+  "minIOSVersion": "26.0",
+  "expectedRuleIDs": ["LK-S06", "LK-X01", "LK-X02", "LK-X03", "LK-X04", "LK-X05", "LK-X06", "LK-X07", "LK-M04"]
+}

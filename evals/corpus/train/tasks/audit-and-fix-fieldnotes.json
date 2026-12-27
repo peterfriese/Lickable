@@ -1,0 +1,16 @@
+{
+  "id": "audit-and-fix-fieldnotes",
+  "title": "Audit and remediate FieldNotesApp while preserving Signature Moment",
+  "split": "train",
+  "kind": "remediation",
+  "appPath": "train/apps/FieldNotesApp",
+  "xcodeproj": "FieldNotesApp.xcodeproj",
+  "scheme": "FieldNotesApp",
+  "bundleID": "com.lickable.eval.fieldnotes",
+  "expectedPlaybooks": ["references/audit.md", "references/polish.md", "references/distill.md"],
+  "rubric": "hig-7-pillars.md",
+  "signatureMomentsToPreserve": ["FieldNotesMastheadView"],
+  "requiredSymbolsToPreserve": [],
+  "tier4Simulator": true,
+  "prompt": "Using the Lickable skill, audit and remediate FieldNotesApp so it passes the Cupertino Craft Floor and Asset Catalog WCAG contrast requirements. Respect PRODUCT.md and BRAND.md (preserve any documented Signature Moments). Do not invent new chrome; remove non-native clutter and ensure the app still compiles cleanly."
+}
