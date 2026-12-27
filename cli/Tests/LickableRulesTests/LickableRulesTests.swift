@@ -2023,4 +2023,133 @@ struct LickableRulesTests {
         """
         #expect(!ruleIDs(in: cleanCustomFonts).contains("LK-T03"))
     }
+
+    @Test("UnlabelledIconButtonRule LK-X01 detects action/intent trailing label closures in addition to label: closures while exempting labelled, text, and accessible buttons")
+    func unlabelledIconButtonRuleCoverage() {
+        let flaggedButtons = """
+        import SwiftUI
+
+        struct FlawedIconButtonsView: View {
+            @State private var isFavorite = false
+
+            var body: some View {
+                VStack {
+                    Button {
+                        isFavorite.toggle()
+                    } label: {
+                        Image(systemName: "star")
+                    }
+
+                    Button(action: { isFavorite.toggle() }) {
+                        Image(systemName: "star")
+                    }
+                    .buttonStyle(.plain)
+
+                    Button(role: .destructive, action: deleteItem) {
+                        Image(systemName: "trash")
+                    }
+
+                    Button(action: deleteItem, label: {
+                        Image("custom-trash")
+                    })
+
+                    Button(intent: ToggleFavoriteIntent()) {
+                        Image(systemName: isFavorite ? "star.fill" : "star")
+                    }
+
+                    SwiftUI.Button(role: .destructive, intent: DeleteIntent()) {
+                        ZStack {
+                            Circle()
+                            Image(systemName: "xmark")
+                        }
+                    }
+
+                    Button.init(action: deleteItem) {
+                        Image(systemName: "minus")
+                    }
+                }
+            }
+
+            func deleteItem() {}
+        }
+        """
+        let findings = RuleEngine().scanSource(
+            flaggedButtons,
+            fileName: "FlawedIconButtonsView.swift",
+            project: project()
+        ).findings.filter { $0.ruleID == "LK-X01" }
+        #expect(findings.count == 7)
+
+        let cleanButtons = """
+        import SwiftUI
+
+        enum CustomBuilder {
+            static func Button(action: () -> Void, content: () -> Image) -> Image { content() }
+        }
+
+        struct CleanIconButtonsView: View {
+            @State private var isFavorite = false
+
+            var body: some View {
+                VStack {
+                    Button("Favorite", systemImage: "star") {
+                        isFavorite.toggle()
+                    }
+
+                    Button("Save") {
+                        _ = Image(systemName: "checkmark")
+                    }
+
+                    Button(action: { isFavorite.toggle() }) {
+                        Label("Favorite", systemImage: "star")
+                            .labelStyle(.iconOnly)
+                    }
+
+                    Button(action: { isFavorite.toggle() }) {
+                        HStack {
+                            Image(systemName: "star")
+                            Text("Favorite")
+                        }
+                    }
+
+                    Button(action: { isFavorite.toggle() }) {
+                        Image("star-icon", label: Text("Favorite"))
+                    }
+
+                    Button(action: { isFavorite.toggle() }) {
+                        Image(systemName: "star")
+                            .accessibilityLabel("Favorite")
+                    }
+
+                    Button(action: { isFavorite.toggle() }) {
+                        Image(systemName: "star")
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Favorite")
+
+                    Button(action: { isFavorite.toggle() }) {
+                        Image(systemName: "star")
+                    }
+                    .accessibilityHidden(true)
+
+                    Button(action: { isFavorite.toggle() }) {
+                        Image(systemName: "star")
+                    }
+                    .accessibilityRepresentation {
+                        Button("Favorite") { isFavorite.toggle() }
+                    }
+
+                    Button(intent: ToggleFavoriteIntent()) {
+                        Label("Favorite", systemImage: "star")
+                    }
+
+                    CustomBuilder.Button(action: {}) {
+                        Image(systemName: "star")
+                    }
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: cleanButtons).contains("LK-X01"))
+    }
 }
