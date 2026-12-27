@@ -1928,4 +1928,99 @@ struct LickableRulesTests {
         """
         #expect(!ruleIDs(in: cleanTimersAndStaticText).contains("LK-T02"))
     }
+
+    @Test("UnscaledCustomFontRule LK-T03 detects unscaled Font.custom(_:size:) and Font.custom(_:fixedSize:) while exempting relativeTo:, @ScaledMetric, UIFontMetrics, and non-Font custom calls")
+    func unscaledCustomFontRuleCoverage() {
+        let flaggedCustomFonts = """
+        import SwiftUI
+
+        extension Font {
+            static let brandTitle = Font.custom("Georgia", fixedSize: 24)
+            static let brandSubtitle = Self.custom("Georgia", size: 18)
+            static let brandCaption = custom("Georgia", fixedSize: 12)
+            static let brandBody: Self = .custom("Georgia", fixedSize: 16)
+        }
+
+        struct FlawedCustomFontsView: View {
+            private let fixedPointSize: CGFloat = 16
+            let isEmphasized = true
+            let typedFont: Font = .custom("AvenirNext-Regular", fixedSize: 15)
+
+            private var computedFont: Font {
+                .custom("Georgia", size: 20)
+            }
+
+            private func helperFont() -> SwiftUI.Font {
+                return .custom("Georgia", fixedSize: 19)
+            }
+
+            var body: some View {
+                VStack {
+                    Text("Fixed size")
+                        .font(.custom("Georgia", fixedSize: 16))
+                    Text("Chained modifier")
+                        .font(.custom("Georgia", fixedSize: fixedPointSize).weight(.semibold))
+                    Text("Missing relativeTo")
+                        .font(.custom("Georgia", size: 17))
+                    Text("Ternary font")
+                        .font(isEmphasized ? .custom("Georgia", fixedSize: 18) : .body)
+                    Text("Qualified Font")
+                        .font(SwiftUI.Font.custom("Georgia", fixedSize: 14))
+                }
+                .environment(\\.font, .custom("Georgia", fixedSize: 16))
+            }
+
+            func makeAttributed() -> AttributedString {
+                var text = AttributedString("Hello")
+                text.font = .custom("Georgia", fixedSize: 15)
+                return text
+            }
+        }
+        """
+        let findings = RuleEngine().scanSource(
+            flaggedCustomFonts,
+            fileName: "FlawedCustomFontsView.swift",
+            project: project()
+        ).findings.filter { $0.ruleID == "LK-T03" }
+        #expect(findings.count == 14)
+
+        let cleanCustomFonts = """
+        import SwiftUI
+        import UIKit
+
+        struct CustomDetent {
+            static func custom(_ name: String, size: CGFloat) -> CustomDetent { CustomDetent() }
+            static func custom(_ name: String, fixedSize: CGFloat) -> CustomDetent { CustomDetent() }
+        }
+
+        struct CleanCustomFontsView: View {
+            @ScaledMetric(relativeTo: .title) private var titleSize: CGFloat = 24
+            @ScaledMetric private var bodySize: CGFloat = 17
+
+            let detent: CustomDetent = .custom("sheet", fixedSize: 320)
+
+            var body: some View {
+                VStack {
+                    Text("Relative to body")
+                        .font(.custom("Georgia", size: 17, relativeTo: .body))
+                    Text("Qualified relativeTo")
+                        .font(Font.custom("Georgia", size: 22, relativeTo: .title2))
+                    Text("ScaledMetric direct")
+                        .font(.custom("Georgia", fixedSize: titleSize))
+                    Text("ScaledMetric clamped")
+                        .font(.custom("Georgia", fixedSize: min(self.bodySize, 34)))
+                    Text("UIFontMetrics scaled")
+                        .font(.custom("Georgia", fixedSize: UIFontMetrics.default.scaledValue(for: 16)))
+                    Text("Semantic style")
+                        .font(.headline)
+                }
+                .onAppear {
+                    _ = CustomDetent.custom("card", size: 120)
+                    _ = CustomDetent.custom("card", fixedSize: 120)
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: cleanCustomFonts).contains("LK-T03"))
+    }
 }
