@@ -30,6 +30,7 @@ public enum RuleCategory: String, Sendable, Equatable, Hashable, Codable, CaseIt
     case accessibility
     case identityAndPerf
     case restraint
+    case assetCatalog
 }
 
 public struct AppleDocRef: Sendable, Equatable, Codable {

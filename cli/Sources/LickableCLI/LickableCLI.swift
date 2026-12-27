@@ -10,6 +10,7 @@ struct LickableCLI: AsyncParsableCommand {
         version: LickableVersion.current,
         subcommands: [
             DetectCommand.self,
+            ContrastCommand.self,
             LicksCommand.self,
             DoctorCommand.self,
             IgnoresCommand.self,

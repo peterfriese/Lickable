@@ -82,6 +82,14 @@ struct LicksCommand: AsyncParsableCommand {
                         category: rule.category.rawValue,
                         activeForProject: activeIDs.contains(lick.id) && rule.applicability.isApplicable(to: project)
                     )
+                } + lick.assetRules.map { assetRule in
+                    RuleSummaryDTO(
+                        id: assetRule.id,
+                        name: assetRule.name,
+                        severity: assetRule.severity.rawValue,
+                        category: assetRule.category.rawValue,
+                        activeForProject: activeIDs.contains(lick.id)
+                    )
                 }
             )
         }
@@ -107,7 +115,7 @@ struct LicksCommand: AsyncParsableCommand {
         print("# Lickable Rule Packs (Licks)")
         print("")
         print("- **Project:** `\(project.appName)` (min iOS `\(project.minIOSVersion)`, offline posture: `\(project.offlinePosture.rawValue)`, iPhone Duo: `\(project.targetsIPhoneDuo)`)")
-        print("- **Total rules:** \(registry.allRules.count) across \(registry.licks.count) Licks")
+        print("- **Total rules:** \(registry.totalRuleCount) across \(registry.licks.count) Licks")
         print("")
         for lick in dtos {
             let badge = lick.active ? "[ACTIVE]" : "[INACTIVE]"

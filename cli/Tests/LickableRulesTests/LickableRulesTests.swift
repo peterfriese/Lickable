@@ -35,10 +35,11 @@ struct LickableRulesTests {
         return Set(report.findings.map { $0.ruleID })
     }
 
-    @Test("Registry exposes all 39 modular rules across 5 Licks")
+    @Test("Registry exposes all 56 modular rules across 6 Licks")
     func registryRuleCount() {
-        #expect(LickRegistry.default.licks.count == 5)
-        #expect(LickRegistry.default.allRules.count == 39)
+        #expect(LickRegistry.default.licks.count == 6)
+        #expect(LickRegistry.default.allRules.count == 54)
+        #expect(LickRegistry.default.totalRuleCount == 56)
     }
 
     @Test("Deployment-target gating skips liquid-glass on iOS 18 and enables on iOS 26+")
@@ -435,5 +436,141 @@ struct LickableRulesTests {
         let multiReport = RuleEngine().scanSource(multiline, fileName: "SampleView.swift", project: project())
         #expect(multiReport.findings.first?.ruleID == "LK-S01")
         #expect(multiReport.findings.first?.line == 5)
+    }
+
+    @Test("M2 microcopy, performance, accessibility, sheet, and custom font rules trigger accurately")
+    func m2ExpandedRulesCoverage() {
+        let source = """
+        import SwiftUI
+
+        struct LegacyCardRow: View {
+            @ObservedObject var vm = FakeViewModel()
+            @State var query = ""
+            @State var showSheet = false
+            @State var showAlert = false
+            let items = ["B", "A"]
+
+            var body: some View {
+                let _ = DateFormatter()
+                NavigationView {
+                    TabView {
+                        VStack {
+                            ForEach(items.sorted(), id: \\.self) { item in
+                                Text(item)
+                                    .font(Font.custom("Georgia", size: 17))
+                                    .textCase(.uppercase)
+                                    .lineLimit(1)
+                                    .onTapGesture { }
+                                    .accessibilityLabel("Favorite button")
+                            }
+                            Text("1"); Text("2"); Text("3"); Text("4"); Image(systemName: "star")
+                        }
+                        .tabItem { Label("My Recent Activity Feed", systemImage: "clock") }
+                    }
+                }
+                .searchable(text: $query)
+                .onChange(of: query) { newValue in
+                    _ = newValue
+                }
+                .sheet(isPresented: $showSheet) {
+                    Form { Text("Edit") }
+                }
+                .alert("Proceed?", isPresented: $showAlert) {
+                    Button("Yes") {}
+                }
+            }
+        }
+        """
+
+        let detected = ruleIDs(in: source)
+        let expectedM2: Set<String> = [
+            "LK-M01", "LK-M02", "LK-M03", "LK-M04",
+            "LK-P04", "LK-P05", "LK-P06", "LK-P07", "LK-P08",
+            "LK-X05", "LK-X06", "LK-X07",
+            "LK-K03", "LK-K04", "LK-T03",
+        ]
+        #expect(expectedM2.isSubset(of: detected))
+    }
+
+    @Test("AssetContrastEngine computes WCAG AA/AAA ratios and flags low-contrast & missing Dark variants")
+    func assetCatalogContrastEngine() throws {
+        let tmpDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("lickable-contrast-\(UUID().uuidString)")
+        let goodSet = tmpDir.appendingPathComponent("Assets.xcassets/BrandBlue.colorset")
+        let badSet = tmpDir.appendingPathComponent("Assets.xcassets/PastelYellow.colorset")
+        try FileManager.default.createDirectory(at: goodSet, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: badSet, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: tmpDir) }
+
+        let goodJSON = """
+        {
+          "colors" : [
+            {
+              "color" : {
+                "color-space" : "srgb",
+                "components" : { "alpha" : "1.000", "blue" : "0.750", "green" : "0.250", "red" : "0.000" }
+              },
+              "idiom" : "universal"
+            },
+            {
+              "appearances" : [ { "appearance" : "luminosity", "value" : "dark" } ],
+              "color" : {
+                "color-space" : "srgb",
+                "components" : { "alpha" : "1.000", "blue" : "1.000", "green" : "0.780", "red" : "0.450" }
+              },
+              "idiom" : "universal"
+            }
+          ]
+        }
+        """
+        let badJSON = """
+        {
+          "colors" : [
+            {
+              "color" : {
+                "color-space" : "srgb",
+                "components" : { "alpha" : "1.000", "blue" : "0xAA", "green" : "0xEE", "red" : "0xFF" }
+              },
+              "idiom" : "universal"
+            }
+          ]
+        }
+        """
+        try goodJSON.write(to: goodSet.appendingPathComponent("Contents.json"), atomically: true, encoding: .utf8)
+        try badJSON.write(to: badSet.appendingPathComponent("Contents.json"), atomically: true, encoding: .utf8)
+
+        let report = AssetContrastEngine.audit(targetPath: tmpDir.path, minRatio: 4.5)
+        #expect(report.colorSetsScanned == 2)
+        #expect(report.missingDarkVariants == 1)
+        #expect(report.failingChecks >= 2)
+
+        let goodAudit = try #require(report.colorSets.first { $0.name == "BrandBlue" })
+        #expect(goodAudit.hasDarkVariant == true)
+        #expect(goodAudit.passesAll == true)
+
+        let badAudit = try #require(report.colorSets.first { $0.name == "PastelYellow" })
+        #expect(badAudit.hasDarkVariant == false)
+        #expect(badAudit.passesAll == false)
+
+        let findings = AssetContrastEngine.toFindings(from: report)
+        #expect(findings.contains { $0.ruleID == "LK-C01" })
+        #expect(findings.contains { $0.ruleID == "LK-C02" })
+    }
+
+    @Test("SARIFRenderer emits valid SARIF 2.1.0 JSON with rules and locations")
+    func sarifOutputValidation() throws {
+        let report = RuleEngine().scanSource(
+            "import SwiftUI\nstruct V: View { var body: some View { List { Text(\"A\") }.scrollContentBackground(.hidden) } }\n",
+            fileName: "Views/Sample.swift",
+            project: project()
+        )
+        let sarifText = try SARIFRenderer.render(report: report)
+        let data = try #require(sarifText.data(using: .utf8))
+        let json = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        #expect(json["version"] as? String == "2.1.0")
+        let runs = try #require(json["runs"] as? [[String: Any]])
+        let results = try #require(runs.first?["results"] as? [[String: Any]])
+        #expect(results.count == 1)
+        #expect(results.first?["ruleId"] as? String == "LK-S01")
     }
 }

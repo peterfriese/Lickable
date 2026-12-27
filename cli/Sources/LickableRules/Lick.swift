@@ -7,6 +7,21 @@ public enum LickID: String, Sendable, Equatable, Hashable, Codable, CaseIterable
     case iphoneDuo = "iphone-duo"
     case accessibility = "accessibility"
     case restraint = "restraint"
+    case assetContrast = "asset-contrast"
+}
+
+public struct AssetRuleSummary: Sendable, Equatable, Codable {
+    public let id: String
+    public let name: String
+    public let severity: RuleSeverity
+    public let category: RuleCategory
+
+    public init(id: String, name: String, severity: RuleSeverity, category: RuleCategory = .assetCatalog) {
+        self.id = id
+        self.name = name
+        self.severity = severity
+        self.category = category
+    }
 }
 
 public struct Lick: Sendable {
@@ -15,24 +30,29 @@ public struct Lick: Sendable {
     public let description: String
     public let autoActivationDescription: String
     public let rules: [any LickableRule]
+    public let assetRules: [AssetRuleSummary]
+
+    public var totalRuleCount: Int { rules.count + assetRules.count }
 
     public init(
         id: LickID,
         name: String,
         description: String,
         autoActivationDescription: String,
-        rules: [any LickableRule]
+        rules: [any LickableRule],
+        assetRules: [AssetRuleSummary] = []
     ) {
         self.id = id
         self.name = name
         self.description = description
         self.autoActivationDescription = autoActivationDescription
         self.rules = rules
+        self.assetRules = assetRules
     }
 
     public func isAutoEnabled(for project: ProjectContext) -> Bool {
         switch id {
-        case .coreIOS, .accessibility, .restraint:
+        case .coreIOS, .accessibility, .restraint, .assetContrast:
             return true
         case .liquidGlass:
             return project.liquidGlassEnabled
@@ -53,7 +73,7 @@ public struct LickRegistry: Sendable {
         Lick(
             id: .coreIOS,
             name: "Core iOS Craft",
-            description: "Foundational Apple HIG surfaces, native controls, sheets, typography, adaptivity, and SwiftUI identity rules (iOS 17/18+).",
+            description: "Foundational Apple HIG surfaces, native controls, sheets, microcopy, typography, adaptivity, and SwiftUI identity/performance rules (iOS 17/18+).",
             autoActivationDescription: "Always enabled on iOS 17/18+",
             rules: [
                 ScrollContentBackgroundHiddenRule(),
@@ -74,13 +94,24 @@ public struct LickRegistry: Sendable {
                 CustomSignInWithAppleRule(),
                 MissingDismissGuardRule(),
                 DestructiveActionRoleRule(),
+                SheetFormWithoutNavStackRule(),
+                SearchableMissingEmptyStateRule(),
                 FixedColumnGridRule(),
                 SizeClassStackSwapRule(),
                 CenteredMediaRowRule(),
                 MissingMonospacedDigitRule(),
+                UnscaledCustomFontRule(),
+                VagueDialogCopyRule(),
+                VerboseTabLabelRule(),
+                UppercaseTextCaseRule(),
                 ImplicitBareAnimationRule(),
                 AnyViewInCollectionRule(),
                 UnstableSelfForEachRule(),
+                InlineForEachSortFilterRule(),
+                LegacyNavigationViewRule(),
+                LegacyOnChangeRule(),
+                InlineObservedObjectRule(),
+                SideEffectInBodyRule(),
             ]
         ),
         Lick(
@@ -110,13 +141,17 @@ public struct LickRegistry: Sendable {
         Lick(
             id: .accessibility,
             name: "Accessibility & VoiceOver",
-            description: "VoiceOver labels on icon buttons, >=44pt touch targets, Reduce Motion parity, and zero-jump AsyncImage placeholders.",
+            description: "VoiceOver labels, >=44pt touch targets, Reduce Motion parity, tap-gesture accessibility, card grouping, line limits, and zero-jump AsyncImage.",
             autoActivationDescription: "Always enabled",
             rules: [
                 UnlabelledIconButtonRule(),
                 Sub44ptHitTargetRule(),
                 MissingReduceMotionFallbackRule(),
                 UnframedAsyncImageRule(),
+                RedundantAccessibilityNounRule(),
+                TapGestureInsteadOfButtonRule(),
+                UncombinedComplexRowRule(),
+                RigidSingleLineLimitRule(),
             ]
         ),
         Lick(
@@ -129,10 +164,25 @@ public struct LickRegistry: Sendable {
                 OfflineBadgeRestraintRule(),
             ]
         ),
+        Lick(
+            id: .assetContrast,
+            name: "Asset Catalog WCAG Contrast",
+            description: "Audits Assets.xcassets color sets for WCAG 2.1 AA contrast across Light, Dark, Elevated Dark, and High Contrast appearances.",
+            autoActivationDescription: "Always enabled when *.colorset bundles exist",
+            rules: [],
+            assetRules: [
+                AssetRuleSummary(id: "LK-C01", name: "Asset Catalog color fails WCAG AA contrast", severity: .warn),
+                AssetRuleSummary(id: "LK-C02", name: "Color set missing Dark Mode appearance variant", severity: .warn),
+            ]
+        ),
     ])
 
     public var allRules: [any LickableRule] {
         licks.flatMap { $0.rules }
+    }
+
+    public var totalRuleCount: Int {
+        licks.reduce(0) { $0 + $1.totalRuleCount }
     }
 
     public func activeLicks(for project: ProjectContext, overrideLicks: [String]? = nil) -> [Lick] {

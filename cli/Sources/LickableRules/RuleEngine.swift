@@ -81,7 +81,7 @@ public struct RuleEngine: Sendable {
             .flatMap { $0.rules }
             .filter { $0.applicability.isApplicable(to: project) }
 
-        let rawFindings: [Finding] = await withTaskGroup(of: [Finding].self) { group in
+        var rawFindings: [Finding] = await withTaskGroup(of: [Finding].self) { group in
             for file in files {
                 group.addTask {
                     self.scanFile(
@@ -98,6 +98,11 @@ public struct RuleEngine: Sendable {
                 collected.append(contentsOf: fileFindings)
             }
             return collected
+        }
+
+        if activeLicks.contains(where: { $0.id == .assetContrast }) {
+            let contrastReport = AssetContrastEngine.audit(targetPath: targetPath)
+            rawFindings.append(contentsOf: AssetContrastEngine.toFindings(from: contrastReport))
         }
 
         return finalizeReport(
@@ -233,8 +238,8 @@ public struct RuleEngine: Sendable {
         excludePaths: [String]
     ) -> [DiscoveredFile] {
         let fm = FileManager.default
-        let standardizedTarget = URL(fileURLWithPath: targetPath).standardizedFileURL.path
-        let standardizedRoot = URL(fileURLWithPath: projectRoot).standardizedFileURL.path
+        let standardizedTarget = URL(fileURLWithPath: targetPath).resolvingSymlinksInPath().standardizedFileURL.path
+        let standardizedRoot = URL(fileURLWithPath: projectRoot).resolvingSymlinksInPath().standardizedFileURL.path
         var isDir: ObjCBool = false
         guard fm.fileExists(atPath: standardizedTarget, isDirectory: &isDir) else {
             return []
@@ -273,7 +278,7 @@ public struct RuleEngine: Sendable {
             if !includeTests && (name.hasSuffix("Tests.swift") || name.hasSuffix("UITests.swift")) {
                 continue
             }
-            let abs = item.standardizedFileURL.path
+            let abs = item.resolvingSymlinksInPath().standardizedFileURL.path
             let rel = makeRelative(abs, to: standardizedRoot)
             if excludePaths.contains(where: { rel.hasPrefix($0) || rel.contains("/" + $0) }) {
                 continue

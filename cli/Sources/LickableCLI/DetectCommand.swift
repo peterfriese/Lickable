@@ -12,7 +12,7 @@ struct DetectCommand: AsyncParsableCommand {
     @Argument(help: "Path to a SwiftUI project directory or .swift file (defaults to current directory).")
     var path: String = "."
 
-    @Option(name: .long, help: "Output format: markdown or json.")
+    @Option(name: .long, help: "Output format: markdown, json, or sarif.")
     var format: String = "markdown"
 
     @Option(name: .long, help: "Minimum severity to report: error, warn, or info.")
@@ -42,8 +42,8 @@ struct DetectCommand: AsyncParsableCommand {
             return
         }
 
-        guard format == "markdown" || format == "json" else {
-            throw ValidationError("--format must be 'markdown' or 'json'.")
+        guard format == "markdown" || format == "json" || format == "sarif" else {
+            throw ValidationError("--format must be 'markdown', 'json', or 'sarif'.")
         }
         guard let minSeverity = RuleSeverity(rawValue: severity.lowercased()) else {
             throw ValidationError("--severity must be 'error', 'warn', or 'info'.")
@@ -100,6 +100,8 @@ struct DetectCommand: AsyncParsableCommand {
             if let str = String(data: data, encoding: .utf8) {
                 print(str)
             }
+        } else if format == "sarif" {
+            print(try SARIFRenderer.render(report: report))
         } else {
             print(renderMarkdown(report))
         }

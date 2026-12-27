@@ -1,7 +1,7 @@
 class Lickable < Formula
   desc "Apple-native SwiftUI design, AST audit, and environment discovery CLI"
   homepage "https://github.com/peterfriese/Lickable"
-  version "0.2.0"
+  version "0.3.0"
   license "Apache-2.0"
 
   url "https://github.com/peterfriese/Lickable/releases/download/v#{version}/lickable-#{version}-macos-universal.tar.gz"

@@ -10,7 +10,7 @@
 
 set -euo pipefail
 
-LICKABLE_VERSION="0.2.0"
+LICKABLE_VERSION="0.3.0"
 REPO="peterfriese/Lickable"
 CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/lickable/bin/${LICKABLE_VERSION}"
 CACHED_BIN="${CACHE_DIR}/lickable"
