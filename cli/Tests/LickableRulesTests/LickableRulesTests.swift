@@ -2152,4 +2152,270 @@ struct LickableRulesTests {
         """
         #expect(!ruleIDs(in: cleanButtons).contains("LK-X01"))
     }
+
+    @Test("MissingReduceMotionFallbackRule LK-X03 detects spatial transitions and animated spatial transforms while exempting Reduce Motion checks, static layout tweaks, and non-spatial animations")
+    func missingReduceMotionFallbackRuleCoverage() {
+        let flaggedSources = [
+            // Spatial transitions (.move, .slide, .scale, .offset, .push, asymmetric)
+            """
+            import SwiftUI
+            struct PushBannerView: View {
+                let visible: Bool
+                var body: some View {
+                    if visible {
+                        Text("Saved").transition(.push(from: .trailing))
+                    }
+                }
+            }
+            """,
+            """
+            import SwiftUI
+            struct OffsetTransitionView: View {
+                let visible: Bool
+                var body: some View {
+                    if visible {
+                        Text("Toast").transition(.asymmetric(insertion: .offset(y: 24), removal: .opacity))
+                    }
+                }
+            }
+            """,
+            // Animated dynamic .offset via withAnimation
+            """
+            import SwiftUI
+            struct SpringOffsetView: View {
+                @State private var expanded = false
+                var body: some View {
+                    // TODO: check accessibilityReduceMotion later
+                    Text("Card")
+                        .onTapGesture {
+                            withAnimation(.spring(duration: 0.4)) {
+                                expanded.toggle()
+                            }
+                        }
+                        .offset(y: expanded ? 12 : 0)
+                }
+            }
+            """,
+            // Animated dynamic .scaleEffect via .animation(_:value:)
+            """
+            import SwiftUI
+            struct PressScaleView: View {
+                @State private var isPressed = false
+                var body: some View {
+                    Circle()
+                        .scaleEffect(isPressed ? 0.92 : 1.0, anchor: .center)
+                        .animation(.snappy, value: isPressed)
+                }
+            }
+            """,
+            // Animated dynamic .rotationEffect and .rotation3DEffect
+            """
+            import SwiftUI
+            struct ChevronRotateView: View {
+                @State private var isOpen = false
+                var body: some View {
+                    Image(systemName: "chevron.down")
+                        .rotationEffect(.degrees(isOpen ? 180 : 0))
+                        .onTapGesture {
+                            withAnimation { isOpen.toggle() }
+                        }
+                }
+            }
+            """,
+            """
+            import SwiftUI
+            struct FlipCardView: View {
+                @State private var flipped = false
+                var body: some View {
+                    RoundedRectangle(cornerRadius: 12)
+                        .rotation3DEffect(.degrees(flipped ? 180 : 0), axis: (x: 0, y: 1, z: 0))
+                        .animation(.bouncy, value: flipped)
+                }
+            }
+            """,
+            // Animated .matchedGeometryEffect
+            """
+            import SwiftUI
+            struct TabPillView: View {
+                @Namespace private var ns
+                @State private var selected = 0
+                var body: some View {
+                    Capsule()
+                        .matchedGeometryEffect(id: "pill", in: ns)
+                        .animation(.spring(), value: selected)
+                }
+            }
+            """,
+            // PhaseAnimator + dynamic offset
+            """
+            import SwiftUI
+            struct PhaseBounceView: View {
+                var body: some View {
+                    PhaseAnimator([false, true]) { lifted in
+                        Circle().offset(y: lifted ? -8 : 0)
+                    }
+                }
+            }
+            """,
+            // ViewModifier with spatial transition
+            """
+            import SwiftUI
+            struct SlideInModifier: ViewModifier {
+                func body(content: Content) -> some View {
+                    content.transition(.slide)
+                }
+            }
+            """,
+        ]
+
+        for (index, source) in flaggedSources.enumerated() {
+            #expect(
+                ruleIDs(in: source).contains("LK-X03"),
+                "Expected LK-X03 finding for flagged sample #\(index)"
+            )
+        }
+
+        // Nested view without accessibilityReduceMotion inside an aware parent should still trigger
+        let nestedSource = """
+        import SwiftUI
+        struct OuterAwareView: View {
+            @Environment(\\.accessibilityReduceMotion) private var reduceMotion
+            var body: some View {
+                InnerUnawareView()
+            }
+
+            struct InnerUnawareView: View {
+                @State private var expanded = false
+                var body: some View {
+                    Text("Nested")
+                        .offset(y: expanded ? 10 : 0)
+                        .animation(.spring, value: expanded)
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: nestedSource).contains("LK-X03"))
+
+        let cleanSources = [
+            // Reads @Environment(\.accessibilityReduceMotion)
+            """
+            import SwiftUI
+            struct AwareMotionView: View {
+                @Environment(\\.accessibilityReduceMotion) private var reduceMotion
+                @State private var expanded = false
+                var body: some View {
+                    Text("Card")
+                        .onTapGesture {
+                            withAnimation(reduceMotion ? nil : .spring(duration: 0.4)) {
+                                expanded.toggle()
+                            }
+                        }
+                        .offset(y: expanded ? 12 : 0)
+                        .transition(reduceMotion ? .opacity : .move(edge: .bottom))
+                }
+            }
+            """,
+            // Checks UIAccessibility.isReduceMotionEnabled
+            """
+            import SwiftUI
+            struct UIKitAwareView: View {
+                @State private var expanded = false
+                var body: some View {
+                    Text("Card")
+                        .offset(y: expanded && !UIAccessibility.isReduceMotionEnabled ? 12 : 0)
+                        .animation(.snappy, value: expanded)
+                }
+            }
+            """,
+            // Receives reduceMotion from parent
+            """
+            import SwiftUI
+            struct ChildMotionView: View {
+                let reduceMotion: Bool
+                @State private var expanded = false
+                var body: some View {
+                    Text("Card")
+                        .offset(y: expanded && !reduceMotion ? 12 : 0)
+                        .animation(reduceMotion ? nil : .snappy, value: expanded)
+                }
+            }
+            """,
+            // Non-spatial opacity / identity transitions and non-spatial animations
+            """
+            import SwiftUI
+            struct OpacityOnlyView: View {
+                @State private var visible = false
+                var body: some View {
+                    VStack {
+                        if visible {
+                            Text("Status")
+                                .transition(.opacity)
+                        }
+                        Button("Toggle") {
+                            withAnimation(.snappy) {
+                                visible.toggle()
+                            }
+                        }
+                    }
+                    .opacity(visible ? 1 : 0.6)
+                }
+            }
+            """,
+            // Static optical layout tweaks alongside non-spatial animation
+            """
+            import SwiftUI
+            struct StaticOpticalTweakView: View {
+                @State private var active = false
+                var body: some View {
+                    HStack {
+                        Image(systemName: "star")
+                            .offset(y: -1)
+                            .scaleEffect(0.9, anchor: .center)
+                            .rotationEffect(.degrees(-90))
+                            .rotation3DEffect(.degrees(45), axis: (x: 0, y: 1, z: 0))
+                        Text("Rating")
+                            .opacity(active ? 1 : 0.5)
+                    }
+                    .animation(.snappy, value: active)
+                }
+            }
+            """,
+            // Dynamic offset with disabled animation (nil / .none) or no animation
+            """
+            import SwiftUI
+            struct DisabledAnimationView: View {
+                @State private var expanded = false
+                var body: some View {
+                    Text("Card")
+                        .onTapGesture {
+                            withAnimation(nil) {
+                                expanded.toggle()
+                            }
+                        }
+                        .offset(y: expanded ? 12 : 0)
+                        .animation(nil, value: expanded)
+                }
+            }
+            """,
+            // Non-View helper struct
+            """
+            import SwiftUI
+            struct PlainHelper {
+                func offset(x: Double) -> Double { x }
+                func run(flag: Bool) {
+                    withAnimation(.spring) {
+                        _ = self.offset(x: flag ? 10 : 0)
+                    }
+                }
+            }
+            """,
+        ]
+
+        for (index, source) in cleanSources.enumerated() {
+            #expect(
+                !ruleIDs(in: source).contains("LK-X03"),
+                "Unexpected LK-X03 finding for clean sample #\(index)"
+            )
+        }
+    }
 }
