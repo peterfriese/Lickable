@@ -1357,4 +1357,156 @@ struct LickableRulesTests {
         """
         #expect(!ruleIDs(in: specificVerbButtonsExempt).contains("LK-M01"))
     }
+
+    @Test("LK-P08 detects print, URLSession, Task, sync I/O, persistence writes, and formatter/coder allocations inside View/ViewModifier bodies while exempting deferred action and lifecycle closures")
+    func sideEffectInBodyRuleCoverage() {
+        let printWithOnAppearChain = """
+        import SwiftUI
+        struct DebugBodyView: View {
+            var body: some View {
+                VStack {
+                    let _ = print("rendering body")
+                    Text("Hello")
+                }
+                .onAppear {
+                    print("appeared cleanly")
+                }
+            }
+        }
+        """
+        let printFindings = RuleEngine().scanSource(printWithOnAppearChain, fileName: "DebugBodyView.swift", project: project())
+            .findings.filter { $0.ruleID == "LK-P08" }
+        #expect(printFindings.count == 1)
+
+        let urlSessionInBody = """
+        import SwiftUI
+        struct NetworkBodyView: View {
+            let url = URL(string: "https://example.com")!
+            var body: some View {
+                let _ = URLSession.shared.dataTask(with: url) { _, _, _ in }.resume()
+                Text("Loading")
+            }
+        }
+        """
+        let urlFindings = RuleEngine().scanSource(urlSessionInBody, fileName: "NetworkBodyView.swift", project: project())
+            .findings.filter { $0.ruleID == "LK-P08" }
+        #expect(urlFindings.count == 1)
+
+        let bareURLSessionShared = """
+        import SwiftUI
+        struct SessionRefView: View {
+            var body: some View {
+                let session = URLSession.shared
+                Text(String(describing: session))
+            }
+        }
+        """
+        #expect(ruleIDs(in: bareURLSessionShared).contains("LK-P08"))
+
+        let unstructuredTaskAndSyncIO = """
+        import SwiftUI
+        struct HeavyBodyView: View {
+            let fileURL = URL(fileURLWithPath: "/tmp/a.json")
+            var body: some View {
+                let _ = Task { }
+                let _ = try? Data(contentsOf: fileURL)
+                let _ = JSONDecoder()
+                let _ = UserDefaults.standard.set(true, forKey: "seen")
+                let _ = DispatchQueue.main.async { }
+                Text("Done")
+            }
+        }
+        """
+        let heavyFindings = RuleEngine().scanSource(unstructuredTaskAndSyncIO, fileName: "HeavyBodyView.swift", project: project())
+            .findings.filter { $0.ruleID == "LK-P08" }
+        #expect(heavyFindings.count == 5)
+
+        let buttonLabelSideEffectFlagged = """
+        import SwiftUI
+        struct ButtonLabelView: View {
+            var body: some View {
+                Button {
+                    print("tap action ok")
+                } label: {
+                    let _ = ISO8601DateFormatter()
+                    Text("Tap")
+                }
+            }
+        }
+        """
+        let buttonLabelFindings = RuleEngine().scanSource(buttonLabelSideEffectFlagged, fileName: "ButtonLabelView.swift", project: project())
+            .findings.filter { $0.ruleID == "LK-P08" }
+        #expect(buttonLabelFindings.count == 1)
+
+        let viewModifierBodyFlagged = """
+        import SwiftUI
+        struct LoggingModifier: ViewModifier {
+            func body(content: Content) -> some View {
+                let _ = debugPrint("modifier render")
+                content
+            }
+        }
+        """
+        #expect(ruleIDs(in: viewModifierBodyFlagged).contains("LK-P08"))
+
+        let cleanDeferredHandlersAndStaticCacheExempt = """
+        import SwiftUI
+        struct TaskModel { let title: String }
+        struct Printer { func print(_ value: String) {} }
+        struct CleanSideEffectsView: View {
+            private static let formatter = DateFormatter()
+            let url = URL(string: "https://example.com")!
+            let bodyText = "Stored"
+            @State private var query = ""
+            let printer = Printer()
+
+            var body: some View {
+                func handleTap() {
+                    print("local helper for button")
+                }
+                let _ = TaskModel(title: "Not a concurrency task")
+                VStack {
+                    Text(Date.now.formatted(.dateTime.hour().minute()))
+                    Button("Save") {
+                        print("button action")
+                        Task {
+                            _ = try? await URLSession.shared.data(from: url)
+                        }
+                        UserDefaults.standard.set(true, forKey: "saved")
+                    }
+                    Button(action: handleTap) {
+                        Text("Helper")
+                    }
+                    CustomRow(onSelect: {
+                        print("row selected")
+                        Task.detached { }
+                    })
+                }
+                .task {
+                    let decoder = JSONDecoder()
+                    _ = try? await URLSession.shared.data(from: url)
+                    print(decoder)
+                }
+                .onAppear {
+                    print("appeared")
+                }
+                .onChange(of: query) { _, newValue in
+                    print(newValue)
+                }
+                .refreshable {
+                    _ = try? await URLSession.shared.data(from: url)
+                }
+                .onTapGesture {
+                    printer.print("tapped")
+                }
+                .sheet(isPresented: .constant(false), onDismiss: {
+                    print("dismissed")
+                }) {
+                    Text("Sheet")
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: cleanDeferredHandlersAndStaticCacheExempt).contains("LK-P08"))
+    }
 }
