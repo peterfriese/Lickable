@@ -778,4 +778,131 @@ struct LickableRulesTests {
         """
         #expect(!ruleIDs(in: anyLayoutAllowed).contains("LK-A02"))
     }
+
+    @Test("LK-D01 detects unconstrained prose ScrollViews regardless of struct name while exempting centered readable maxWidth, containerRelativeFrame, horizontal scrollers, and grids")
+    func duoUnconstrainedProseRule() {
+        let genericNamedProse = """
+        import SwiftUI
+        struct WorkspaceView: View {
+            var body: some View {
+                HStack {
+                    VStack { Text("Sidebar") }.frame(width: 320)
+                    ScrollView {
+                        Text("Long editorial article prose that stretches wall-to-wall across an unfolded display without readable line length constraints.")
+                            .font(.body)
+                    }
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: genericNamedProse, project: project(duo: true)).contains("LK-D01"))
+        #expect(!ruleIDs(in: genericNamedProse, project: project(duo: false)).contains("LK-D01"))
+
+        let dynamicProseMember = """
+        import SwiftUI
+        struct ContentView: View {
+            let article: Article
+            var body: some View {
+                ScrollView {
+                    VStack(alignment: .leading) {
+                        Text(article.body)
+                            .font(.body)
+                    }
+                    .padding()
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: dynamicProseMember, project: project(duo: true)).contains("LK-D01"))
+
+        let screenWidthConstraint = """
+        import SwiftUI
+        struct NotesView: View {
+            var body: some View {
+                ScrollView {
+                    Text("Presenter rehearsal notes should stay crisp and readable even when unfolded across an iPhone Duo or wide iPad canvas.")
+                        .frame(maxWidth: UIScreen.main.bounds.width)
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: screenWidthConstraint, project: project(duo: true)).contains("LK-D01"))
+
+        let centeredReadableColumn = """
+        import SwiftUI
+        struct WorkspaceView: View {
+            var body: some View {
+                ScrollView {
+                    VStack(alignment: .leading) {
+                        Text("Long editorial article prose that stretches wall-to-wall across an unfolded display without readable line length constraints.")
+                            .font(.body)
+                    }
+                    .frame(maxWidth: 680)
+                    .frame(maxWidth: .infinity)
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: centeredReadableColumn, project: project(duo: true)).contains("LK-D01"))
+
+        let containerRelativeProse = """
+        import SwiftUI
+        struct WorkspaceView: View {
+            var body: some View {
+                ScrollView {
+                    Text("Long editorial article prose that stretches wall-to-wall across an unfolded display without readable line length constraints.")
+                        .containerRelativeFrame(.horizontal) { width, _ in min(width, 680) }
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: containerRelativeProse, project: project(duo: true)).contains("LK-D01"))
+
+        let horizontalScroll = """
+        import SwiftUI
+        struct ArticleDetailView: View {
+            var body: some View {
+                ScrollView(.horizontal) {
+                    HStack {
+                        Text("Long editorial article prose that stretches across a horizontal carousel rather than a vertical reading column.")
+                    }
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: horizontalScroll, project: project(duo: true)).contains("LK-D01"))
+
+        let adaptiveGridOnly = """
+        import SwiftUI
+        struct GalleryView: View {
+            private let columns = [GridItem(.adaptive(minimum: 180))]
+            var body: some View {
+                ScrollView {
+                    Text("Studio")
+                    LazyVGrid(columns: columns) {
+                        Text("Long editorial article prose inside a multi-column adaptive grid tile rather than single-column wall-to-wall prose.")
+                            .font(.body)
+                    }
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: adaptiveGridOnly, project: project(duo: true)).contains("LK-D01"))
+
+        let splitViewExempt = """
+        import SwiftUI
+        struct ArticleDetailView: View {
+            var body: some View {
+                NavigationSplitView {
+                    List { Text("Chapters") }
+                } detail: {
+                    ScrollView {
+                        Text("Long editorial article prose inside a canonical NavigationSplitView detail pane.")
+                    }
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: splitViewExempt, project: project(duo: true)).contains("LK-D01"))
+    }
 }
