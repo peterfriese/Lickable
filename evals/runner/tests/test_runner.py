@@ -46,6 +46,14 @@ class EvalRunnerUnitTests(unittest.TestCase):
         self.assertFalse(ok_cross)
         self.assertTrue(any("Out-of-scope" in v for v in viol_cross))
 
+        # Runner-owned ledger.tsv filtered from candidate changes before guardrail check
+        pre_dirty = {"evals/results/ledger.tsv"}
+        post_dirty = {"evals/results/ledger.tsv", "cli/Sources/LickableRules/Licks/CoreIOS/FixedColumnGridRule.swift"}
+        candidate = sorted(f for f in (post_dirty - pre_dirty) if f != "evals/results/ledger.tsv")
+        ok_filtered, viol_filtered = common.check_scope_guardrails(candidate, "rules", self.config)
+        self.assertTrue(ok_filtered)
+        self.assertEqual(viol_filtered, [])
+
     def test_composite_score_weighting_across_profiles(self) -> None:
         fast = common.compute_composite_score("fast", {"tier1": 88.5}, self.config)
         self.assertEqual(fast, 88.5)

@@ -209,8 +209,13 @@ def run_hill_climb(
 
     # 2. Iterative hill-climbing loop
     for idx in range(1, iterations + 1):
+        if best_score >= 100.0:
+            print(f"\n[{run_id}] Reached maximum train score (100.00). Stopping early.")
+            break
+
         print(f"\n[{run_id}] === Iteration {idx}/{iterations} (best={best_score:.2f}) ===")
         recent_ledger = common.read_ledger(ledger_file)
+        pre_proposal_dirty = set(common.git_changed_files())
         ok_prop, hypothesis = propose_mutation(
             backend=backend,
             target_scope=target,
@@ -220,9 +225,12 @@ def run_hill_climb(
             config=cfg,
         )
 
-        # Compute files newly modified relative to initial state
-        now_dirty = common.git_changed_files()
-        candidate_changes = sorted(set(now_dirty) - set(initial_dirty))
+        # Compute files newly modified by this proposal (ignoring runner-owned ledger/results)
+        now_dirty = set(common.git_changed_files())
+        candidate_changes = sorted(
+            f for f in (now_dirty - pre_proposal_dirty)
+            if f != "evals/results/ledger.tsv"
+        )
         scope_ok, scope_violations = common.check_scope_guardrails(candidate_changes, target, cfg)
 
         if not ok_prop or not candidate_changes or not scope_ok:
