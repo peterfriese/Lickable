@@ -905,4 +905,157 @@ struct LickableRulesTests {
         """
         #expect(!ruleIDs(in: splitViewExempt, project: project(duo: true)).contains("LK-D01"))
     }
+
+    @Test("DuoRigidSplitRule LK-D02 detects fixed-width sidebar splits and scrollable columns while exempting adaptive layouts")
+    func duoRigidSplitEdgeCases() {
+        let fixedSidebarWithScroll = """
+        import SwiftUI
+        struct WorkspaceView: View {
+            var body: some View {
+                HStack {
+                    VStack {
+                        Text("Sidebar")
+                    }
+                    .frame(width: 320)
+
+                    ScrollView {
+                        Text("Body")
+                    }
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: fixedSidebarWithScroll, project: project(duo: true)).contains("LK-D02"))
+        #expect(!ruleIDs(in: fixedSidebarWithScroll, project: project(duo: false)).contains("LK-D02"))
+
+        let constantMinWidthSidebarWithDivider = """
+        import SwiftUI
+        struct InspectorWorkspace: View {
+            private let sidebarWidth: CGFloat = 260
+            var body: some View {
+                HStack(spacing: 0) {
+                    SidebarPane()
+                        .frame(minWidth: sidebarWidth, maxWidth: 340)
+                    Divider()
+                    DetailPane()
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: constantMinWidthSidebarWithDivider, project: project(duo: true)).contains("LK-D02"))
+
+        let twoFixedColumnsOverflowingCompact = """
+        import SwiftUI
+        struct DualPanelView: View {
+            var body: some View {
+                HStack {
+                    VStack { Text("Left") }.frame(width: 180)
+                    VStack { Text("Right") }.frame(width: 180)
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: twoFixedColumnsOverflowingCompact, project: project(duo: true)).contains("LK-D02"))
+
+        let viewThatFitsExempt = """
+        import SwiftUI
+        struct AdaptiveWorkspace: View {
+            var body: some View {
+                ViewThatFits(in: .horizontal) {
+                    HStack {
+                        VStack { Text("Sidebar") }.frame(width: 320)
+                        ScrollView { Text("Body") }
+                    }
+                    VStack {
+                        Text("Sidebar")
+                        ScrollView { Text("Body") }
+                    }
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: viewThatFitsExempt, project: project(duo: true)).contains("LK-D02"))
+
+        let regularOnlySidebarExempt = """
+        import SwiftUI
+        struct SizeClassSplitView: View {
+            @Environment(\\.horizontalSizeClass) private var horizontalSizeClass
+            var body: some View {
+                HStack {
+                    if horizontalSizeClass == .regular {
+                        VStack { Text("Sidebar") }.frame(width: 300)
+                    }
+                    ScrollView { Text("Body") }
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: regularOnlySidebarExempt, project: project(duo: true)).contains("LK-D02"))
+
+        let outerRegularBranchExempt = """
+        import SwiftUI
+        struct AdaptiveBranchSplitView: View {
+            @Environment(\\.horizontalSizeClass) private var horizontalSizeClass
+            var body: some View {
+                if horizontalSizeClass == .regular {
+                    HStack {
+                        List { Text("Sidebar") }
+                        ScrollView { Text("Body") }
+                    }
+                } else {
+                    NavigationStack {
+                        List { Text("Sidebar") }
+                    }
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: outerRegularBranchExempt, project: project(duo: true)).contains("LK-D02"))
+
+        let horizontalCarouselExempt = """
+        import SwiftUI
+        struct CardStripView: View {
+            var body: some View {
+                ScrollView(.horizontal) {
+                    HStack(spacing: 12) {
+                        VStack { Text("Card 1") }.frame(width: 260)
+                        VStack { Text("Card 2") }.frame(width: 260)
+                    }
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: horizontalCarouselExempt, project: project(duo: true)).contains("LK-D02"))
+
+        let flexibleMaxWidthExempt = """
+        import SwiftUI
+        struct FlexibleRowView: View {
+            var body: some View {
+                HStack {
+                    VStack { Text("Left") }.frame(maxWidth: 320)
+                    VStack { Text("Right") }.frame(maxWidth: .infinity)
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: flexibleMaxWidthExempt, project: project(duo: true)).contains("LK-D02"))
+
+        let thumbnailRowExempt = """
+        import SwiftUI
+        struct MediaRowView: View {
+            var body: some View {
+                HStack {
+                    Image("cover")
+                        .resizable()
+                        .frame(width: 200, height: 120)
+                    VStack {
+                        Text("Title")
+                        Text("Subtitle")
+                    }
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: thumbnailRowExempt, project: project(duo: true)).contains("LK-D02"))
+    }
 }
