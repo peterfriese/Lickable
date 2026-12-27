@@ -1789,4 +1789,143 @@ struct LickableRulesTests {
         """
         #expect(!ruleIDs(in: cleanRows).contains("LK-T01"))
     }
+
+    @Test("MissingMonospacedDigitRule LK-T02 detects live timers, countdowns, formatted clocks, and numeric transitions while exempting monospaced digits and non-timer text")
+    func missingMonospacedDigitRuleCoverage() {
+        let flaggedTimersAndClocks = """
+        import SwiftUI
+
+        struct FlawedTimersView: View {
+            @State private var elapsedSeconds = 142
+            let start = Date()
+            let end = Date().addingTimeInterval(300)
+            let duration = Duration.seconds(95)
+            let minutes = 2
+            let seconds = 22
+            let score = 42
+
+            private var formattedStopwatch: String {
+                String(format: "%02d:%02d", elapsedSeconds / 60, elapsedSeconds % 60)
+            }
+
+            var body: some View {
+                VStack {
+                    Text(timerInterval: start...end)
+                    Text(start, style: .offset)
+                    Text(duration, format: .time(pattern: .minuteSecond))
+                    Text(duration.formatted(.time(pattern: .minuteSecond)))
+                    Text("Timer: 02:22")
+                        .font(.custom("Georgia", fixedSize: 16))
+                    Text("04:18 remaining")
+                        .font(.headline)
+                    Text("30s left")
+                    Text("01:23:45")
+                    Text("00:45")
+                    Text("02:14.5")
+                    Text("-01:30")
+                    Text("04:12")
+                    Text(String(format: "%02d:%02d", minutes, seconds))
+                    Text(formattedStopwatch)
+                    Text("\\(minutes):\\(seconds)")
+                    Text("\\(score)")
+                        .contentTransition(.numericText())
+                    Text(start, style: .timer)
+                        .monospaced(false)
+                    TimelineView(.periodic(from: .now, by: 1)) { context in
+                        Text(context.date.formatted(.dateTime.hour().minute().second()))
+                    }
+                }
+            }
+        }
+
+        struct OverriddenAncestorFontView: View {
+            var body: some View {
+                VStack {
+                    Text("Timer: 01:05")
+                        .font(.body)
+                }
+                .font(.headline.monospacedDigit())
+            }
+        }
+        """
+        let findings = RuleEngine().scanSource(
+            flaggedTimersAndClocks,
+            fileName: "FlawedTimersView.swift",
+            project: project()
+        ).findings.filter { $0.ruleID == "LK-T02" }
+        #expect(findings.count == 19)
+
+        let cleanTimersAndStaticText = """
+        import SwiftUI
+
+        struct TimerPreset {
+            let title: String
+        }
+
+        struct CleanTimersAndCopyView: View {
+            let start = Date()
+            let end = Date().addingTimeInterval(120)
+            let preset = TimerPreset(title: "Pasta")
+            let host = "localhost"
+            let port = 8080
+            let tasksLeft = 3
+
+            var body: some View {
+                VStack {
+                    // Direct monospaced satisfaction variants
+                    Text(timerInterval: start...end)
+                        .monospacedDigit()
+                    Text(start, style: .timer)
+                        .monospaced()
+                    Text("Timer: 02:22")
+                        .fontDesign(.monospaced)
+                    Text("04:18 remaining")
+                        .font(.headline.monospacedDigit())
+                    Text("01:23:45")
+                        .font(.system(.title2, design: .monospaced))
+                    (Text("Timer: ") + Text(start, style: .timer))
+                        .monospacedDigit()
+
+                    // Inherited container monospaced modifier
+                    VStack {
+                        Text("Timer: 00:30")
+                        Text("04:12")
+                    }
+                    .monospacedDigit()
+
+                    HStack {
+                        Text("00:45")
+                    }
+                    .font(.body.monospacedDigit())
+
+                    // Static / non-timer copy that must never be flagged
+                    Text("Timer")
+                    Text("Start Countdown")
+                    Text("Timer: \\(preset.title)")
+                    Text("Tip: $5.00")
+                    Text("3 tasks remaining")
+                    Text("\\(tasksLeft) items left")
+                    Text("5 min left in chapter")
+                    Text("Swipe left to archive")
+                    Text("9:41 AM")
+                    Text("Timer starts at 9:30 AM")
+                    Text("14:30")
+                    Text("16:9")
+                    Text("SLIDE 03")
+                    Text("\\(host):\\(port)")
+                    Text(Date.now.formatted(.dateTime.hour().minute()))
+
+                    TimelineView(.periodic(from: .now, by: 1)) { context in
+                        VStack {
+                            Text("Stopwatch")
+                            Text(context.date.formatted(.dateTime.hour().minute().second()))
+                                .monospacedDigit()
+                        }
+                    }
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: cleanTimersAndStaticText).contains("LK-T02"))
+    }
 }
