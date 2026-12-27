@@ -2418,4 +2418,296 @@ struct LickableRulesTests {
             )
         }
     }
+
+    @Test("LK-VIS01 flags plain/borderless styles, bare buttons, and tap-gesture controls missing .hoverEffect() on visionOS")
+    func visionOSMissingHoverEffectDetectsUnstyledInteractiveControls() {
+        let visionProj = ProjectContext(rootPath: "/tmp/App", appName: "App", platforms: [.visionos])
+        let iosOnlyProj = ProjectContext(rootPath: "/tmp/App", appName: "App", platforms: [.ios])
+
+        let flaggedSources: [(String, Int)] = [
+            // Bare Button inside VStack without .hoverEffect() or styled .buttonStyle
+            (
+                """
+                import SwiftUI
+                struct BareButtonView: View {
+                    var body: some View {
+                        VStack {
+                            Button("Play") {}
+                        }
+                    }
+                }
+                """,
+                1
+            ),
+            // Plain button style without .hoverEffect() (must not double-report)
+            (
+                """
+                import SwiftUI
+                struct PlainButtonView: View {
+                    var body: some View {
+                        Button("Open") {}
+                            .buttonStyle(.plain)
+                    }
+                }
+                """,
+                1
+            ),
+            // Explicit PlainButtonStyle() / BorderlessButtonStyle()
+            (
+                """
+                import SwiftUI
+                struct ExplicitPlainStyleView: View {
+                    var body: some View {
+                        VStack {
+                            Button("One") {}
+                                .buttonStyle(PlainButtonStyle())
+                            Button("Two") {}
+                                .buttonStyle(.borderless)
+                        }
+                    }
+                }
+                """,
+                2
+            ),
+            // Plain button with disabled hoverEffect
+            (
+                """
+                import SwiftUI
+                struct DisabledHoverView: View {
+                    var body: some View {
+                        Button("Open") {}
+                            .buttonStyle(.plain)
+                            .hoverEffect(.highlight, isEnabled: false)
+                    }
+                }
+                """,
+                1
+            ),
+            // Explicit .buttonStyle(.plain) inside List still strips hover
+            (
+                """
+                import SwiftUI
+                struct PlainInListView: View {
+                    var body: some View {
+                        List {
+                            Button("Delete") {}
+                                .buttonStyle(.plain)
+                        }
+                    }
+                }
+                """,
+                1
+            ),
+            // Container-level .buttonStyle(.plain) without hoverEffect on buttons (no duplicates)
+            (
+                """
+                import SwiftUI
+                struct ContainerPlainView: View {
+                    var body: some View {
+                        VStack {
+                            Button("Play") {}
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                """,
+                1
+            ),
+            // Custom interactive view with single-tap .onTapGesture missing .hoverEffect()
+            (
+                """
+                import SwiftUI
+                struct CustomTapCardView: View {
+                    var body: some View {
+                        VStack {
+                            Text("Spatial Card")
+                        }
+                        .onTapGesture { }
+                    }
+                }
+                """,
+                1
+            ),
+            // visionOS-specific #if branch missing .hoverEffect()
+            (
+                """
+                import SwiftUI
+                struct VisionOnlyBranchView: View {
+                    var body: some View {
+                        #if os(visionOS)
+                        Button("Launch") {}
+                        #endif
+                    }
+                }
+                """,
+                1
+            ),
+        ]
+
+        for (index, (source, expectedCount)) in flaggedSources.enumerated() {
+            let findings = RuleEngine().scanSource(source, project: visionProj).findings.filter { $0.ruleID == "LK-VIS01" }
+            #expect(
+                findings.count == expectedCount,
+                "Expected \(expectedCount) LK-VIS01 finding(s) for flagged sample #\(index), got \(findings.count)"
+            )
+            #expect(
+                !ruleIDs(in: source, project: iosOnlyProj).contains("LK-VIS01"),
+                "LK-VIS01 should not trigger on iOS-only projects for sample #\(index)"
+            )
+        }
+
+        let cleanSources: [String] = [
+            // Button with .hoverEffect()
+            """
+            import SwiftUI
+            struct HoverButtonView: View {
+                var body: some View {
+                    VStack {
+                        Button("Play") {}
+                            .hoverEffect()
+                    }
+                }
+            }
+            """,
+            // Plain button with .hoverEffect() on modifier chain
+            """
+            import SwiftUI
+            struct PlainWithHoverView: View {
+                var body: some View {
+                    Button("Open") {}
+                        .buttonStyle(.plain)
+                        .hoverEffect(.lift)
+                }
+            }
+            """,
+            // Plain button with .hoverEffect() inside label closure
+            """
+            import SwiftUI
+            struct PlainWithLabelHoverView: View {
+                var body: some View {
+                    Button {
+                    } label: {
+                        Label("Play", systemImage: "play")
+                            .padding()
+                            .hoverEffect()
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            """,
+            // Styled system buttons (.bordered, .borderedProminent, .glass) and .glassEffect()
+            """
+            import SwiftUI
+            struct StyledButtonsView: View {
+                var body: some View {
+                    HStack {
+                        Button("Play") {}
+                            .buttonStyle(.borderedProminent)
+                        Button("Share") {}
+                            .buttonStyle(.glass)
+                        Button("Info") {}
+                            .glassEffect()
+                    }
+                }
+            }
+            """,
+            // Container-level styled .buttonStyle(.bordered)
+            """
+            import SwiftUI
+            struct InheritedStyledButtonsView: View {
+                var body: some View {
+                    VStack {
+                        Button("Play") {}
+                        Button("Pause") {}
+                    }
+                    .buttonStyle(.bordered)
+                }
+            }
+            """,
+            // System interactive containers (List, Form, toolbar, ornament, Menu, alert)
+            """
+            import SwiftUI
+            struct SystemChromeButtonsView: View {
+                @State private var showAlert = false
+                var body: some View {
+                    NavigationStack {
+                        List {
+                            Button("Row Action") {}
+                        }
+                        .toolbar {
+                            ToolbarItem(placement: .primaryAction) {
+                                Button("Add") {}
+                            }
+                        }
+                        .ornament(attachmentAnchor: .scene(.bottom)) {
+                            HStack {
+                                Button("Play") {}
+                                Menu("More") {
+                                    Button("Share") {}
+                                }
+                            }
+                        }
+                        .alert("Confirm", isPresented: $showAlert) {
+                            Button("Delete", role: .destructive) {}
+                        }
+                    }
+                }
+            }
+            """,
+            // Custom tap gesture with .hoverEffect() and double-tap gesture
+            """
+            import SwiftUI
+            struct CleanTapGesturesView: View {
+                var body: some View {
+                    VStack {
+                        Text("Card")
+                            .hoverEffect()
+                            .onTapGesture { }
+                        Image(systemName: "photo")
+                            .onTapGesture(count: 2) { }
+                    }
+                }
+            }
+            """,
+            // Excluded from visionOS via #if os(iOS) or #else of #if os(visionOS)
+            """
+            import SwiftUI
+            struct PlatformGuardedButtonsView: View {
+                var body: some View {
+                    VStack {
+                        #if os(iOS)
+                        Button("iOS Only") {}
+                            .buttonStyle(.plain)
+                        #endif
+
+                        #if os(visionOS)
+                        Button("Spatial") {}
+                            .hoverEffect()
+                        #else
+                        Button("Fallback") {}
+                            .buttonStyle(.plain)
+                        #endif
+                    }
+                }
+            }
+            """,
+            // Non-View helper struct
+            """
+            import SwiftUI
+            struct NonViewBuilderHelper {
+                struct Button { init(_ title: String, _ action: () -> Void) {} }
+                func make() {
+                    _ = Button("Ignored") {}
+                }
+            }
+            """,
+        ]
+
+        for (index, source) in cleanSources.enumerated() {
+            #expect(
+                !ruleIDs(in: source, project: visionProj).contains("LK-VIS01"),
+                "Unexpected LK-VIS01 finding for clean sample #\(index)"
+            )
+        }
+    }
 }
