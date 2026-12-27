@@ -3,10 +3,10 @@
   "components" : {
     "cleanAppSpecificity" : 100,
     "contrastAccuracy" : 100,
-    "ruleMacroF1" : 76.92,
+    "ruleMacroF1" : 100,
     "skillHygiene" : 100
   },
-  "compositeScore" : 89.61,
+  "compositeScore" : 100,
   "corpus" : {
     "caseOutcomes" : [
       {
@@ -108,9 +108,12 @@
         "detectedRuleIDs" : [
           "LK-M04",
           "LK-S06",
+          "LK-X01",
           "LK-X02",
+          "LK-X03",
           "LK-X04",
           "LK-X05",
+          "LK-X06",
           "LK-X07"
         ],
         "expectedRuleIDs" : [
@@ -125,36 +128,42 @@
           "LK-X07"
         ],
         "falseNegatives" : [
-          "LK-X01",
-          "LK-X03",
-          "LK-X06"
+
         ],
         "falsePositives" : [
 
         ],
         "kind" : "ast-positive",
-        "passed" : false,
+        "passed" : true,
         "relativePath" : "train\/ast-cases\/pos-accessibility",
         "split" : "train",
         "title" : "Accessibility, VoiceOver, hit target, and AsyncImage violations",
         "truePositives" : [
           "LK-M04",
           "LK-S06",
+          "LK-X01",
           "LK-X02",
+          "LK-X03",
           "LK-X04",
           "LK-X05",
+          "LK-X06",
           "LK-X07"
         ]
       },
       {
         "caseID" : "pos-adaptivity-and-type",
         "detectedRuleIDs" : [
+          "LK-A01",
+          "LK-A02",
           "LK-M02",
           "LK-M03",
           "LK-S03",
           "LK-S04",
           "LK-S05",
-          "LK-S13"
+          "LK-S13",
+          "LK-T01",
+          "LK-T02",
+          "LK-T03"
         ],
         "expectedRuleIDs" : [
           "LK-A01",
@@ -170,27 +179,28 @@
           "LK-T03"
         ],
         "falseNegatives" : [
-          "LK-A01",
-          "LK-A02",
-          "LK-T01",
-          "LK-T02",
-          "LK-T03"
+
         ],
         "falsePositives" : [
 
         ],
         "kind" : "ast-positive",
-        "passed" : false,
+        "passed" : true,
         "relativePath" : "train\/ast-cases\/pos-adaptivity-and-type",
         "split" : "train",
         "title" : "Adaptivity, typography, and microcopy anti-patterns",
         "truePositives" : [
+          "LK-A01",
+          "LK-A02",
           "LK-M02",
           "LK-M03",
           "LK-S03",
           "LK-S04",
           "LK-S05",
-          "LK-S13"
+          "LK-S13",
+          "LK-T01",
+          "LK-T02",
+          "LK-T03"
         ]
       },
       {
@@ -268,10 +278,12 @@
           "LK-P05",
           "LK-P06",
           "LK-P07",
+          "LK-P08",
           "LK-S09",
           "LK-S11",
           "LK-S14",
-          "LK-S15"
+          "LK-S15",
+          "LK-X03"
         ],
         "expectedRuleIDs" : [
           "LK-K04",
@@ -289,13 +301,13 @@
           "LK-S15"
         ],
         "falseNegatives" : [
-          "LK-P08"
+
         ],
         "falsePositives" : [
 
         ],
         "kind" : "ast-positive",
-        "passed" : false,
+        "passed" : true,
         "relativePath" : "train\/ast-cases\/pos-identity-and-perf",
         "split" : "train",
         "title" : "SwiftUI identity, motion, and performance anti-patterns",
@@ -308,6 +320,7 @@
           "LK-P05",
           "LK-P06",
           "LK-P07",
+          "LK-P08",
           "LK-S09",
           "LK-S11",
           "LK-S14",
@@ -322,7 +335,8 @@
           "LK-G03",
           "LK-G04",
           "LK-S07",
-          "LK-S10"
+          "LK-S10",
+          "LK-X01"
         ],
         "expectedRuleIDs" : [
           "LK-G01",
@@ -359,11 +373,13 @@
           "LK-MAC02",
           "LK-MAC03",
           "LK-S05",
+          "LK-VIS01",
           "LK-VIS02",
           "LK-VIS03",
           "LK-WCH01",
           "LK-WCH02",
-          "LK-WCH03"
+          "LK-WCH03",
+          "LK-X06"
         ],
         "expectedRuleIDs" : [
           "LK-MAC01",
@@ -377,13 +393,13 @@
           "LK-WCH03"
         ],
         "falseNegatives" : [
-          "LK-VIS01"
+
         ],
         "falsePositives" : [
 
         ],
         "kind" : "ast-positive",
-        "passed" : false,
+        "passed" : true,
         "relativePath" : "train\/ast-cases\/pos-platforms-ecosystem",
         "split" : "train",
         "title" : "macOS, watchOS, and visionOS platform Lick violations",
@@ -391,6 +407,7 @@
           "LK-MAC01",
           "LK-MAC02",
           "LK-MAC03",
+          "LK-VIS01",
           "LK-VIS02",
           "LK-VIS03",
           "LK-WCH01",
@@ -401,6 +418,9 @@
       {
         "caseID" : "pos-restraint-and-duo",
         "detectedRuleIDs" : [
+          "LK-D01",
+          "LK-D02",
+          "LK-R01",
           "LK-R02"
         ],
         "expectedRuleIDs" : [
@@ -410,19 +430,20 @@
           "LK-R02"
         ],
         "falseNegatives" : [
-          "LK-D01",
-          "LK-D02",
-          "LK-R01"
+
         ],
         "falsePositives" : [
 
         ],
         "kind" : "ast-positive",
-        "passed" : false,
+        "passed" : true,
         "relativePath" : "train\/ast-cases\/pos-restraint-and-duo",
         "split" : "train",
         "title" : "Restraint invented chrome and iPhone Duo posture violations",
         "truePositives" : [
+          "LK-D01",
+          "LK-D02",
+          "LK-R01",
           "LK-R02"
         ]
       },
@@ -431,6 +452,8 @@
         "detectedRuleIDs" : [
           "LK-K01",
           "LK-K02",
+          "LK-K03",
+          "LK-M01",
           "LK-S02",
           "LK-S08"
         ],
@@ -443,20 +466,21 @@
           "LK-S08"
         ],
         "falseNegatives" : [
-          "LK-K03",
-          "LK-M01"
+
         ],
         "falsePositives" : [
 
         ],
         "kind" : "ast-positive",
-        "passed" : false,
+        "passed" : true,
         "relativePath" : "train\/ast-cases\/pos-sheets-and-keyboard",
         "split" : "train",
         "title" : "Sheet chrome, keyboard toolbar, and destructive action violations",
         "truePositives" : [
           "LK-K01",
           "LK-K02",
+          "LK-K03",
+          "LK-M01",
           "LK-S02",
           "LK-S08"
         ]
@@ -468,33 +492,33 @@
     "contrastAccuracy" : 1,
     "contrastCases" : 2,
     "corpusRoot" : "\/Users\/peterfriese\/Workspace\/Projects\/Lickable\/evals\/corpus",
-    "macroF1" : 0.7692,
+    "macroF1" : 1,
     "macroPrecision" : 1,
-    "macroRecall" : 0.7692,
-    "microF1" : 0.8696,
+    "macroRecall" : 1,
+    "microF1" : 1,
     "microPrecision" : 1,
-    "microRecall" : 0.7692,
+    "microRecall" : 1,
     "negativeCases" : 4,
-    "passedCases" : 7,
+    "passedCases" : 13,
     "positiveCases" : 8,
     "ruleMetrics" : [
       {
-        "f1" : 0,
-        "fn" : 1,
+        "f1" : 1,
+        "fn" : 0,
         "fp" : 0,
         "precision" : 1,
-        "recall" : 0,
+        "recall" : 1,
         "ruleID" : "LK-A01",
-        "tp" : 0
+        "tp" : 1
       },
       {
-        "f1" : 0,
-        "fn" : 1,
+        "f1" : 1,
+        "fn" : 0,
         "fp" : 0,
         "precision" : 1,
-        "recall" : 0,
+        "recall" : 1,
         "ruleID" : "LK-A02",
-        "tp" : 0
+        "tp" : 1
       },
       {
         "f1" : 1,
@@ -515,22 +539,22 @@
         "tp" : 1
       },
       {
-        "f1" : 0,
-        "fn" : 1,
+        "f1" : 1,
+        "fn" : 0,
         "fp" : 0,
         "precision" : 1,
-        "recall" : 0,
+        "recall" : 1,
         "ruleID" : "LK-D01",
-        "tp" : 0
+        "tp" : 1
       },
       {
-        "f1" : 0,
-        "fn" : 1,
+        "f1" : 1,
+        "fn" : 0,
         "fp" : 0,
         "precision" : 1,
-        "recall" : 0,
+        "recall" : 1,
         "ruleID" : "LK-D02",
-        "tp" : 0
+        "tp" : 1
       },
       {
         "f1" : 1,
@@ -587,13 +611,13 @@
         "tp" : 1
       },
       {
-        "f1" : 0,
-        "fn" : 1,
+        "f1" : 1,
+        "fn" : 0,
         "fp" : 0,
         "precision" : 1,
-        "recall" : 0,
+        "recall" : 1,
         "ruleID" : "LK-K03",
-        "tp" : 0
+        "tp" : 1
       },
       {
         "f1" : 1,
@@ -605,13 +629,13 @@
         "tp" : 1
       },
       {
-        "f1" : 0,
-        "fn" : 1,
+        "f1" : 1,
+        "fn" : 0,
         "fp" : 0,
         "precision" : 1,
-        "recall" : 0,
+        "recall" : 1,
         "ruleID" : "LK-M01",
-        "tp" : 0
+        "tp" : 1
       },
       {
         "f1" : 1,
@@ -731,22 +755,22 @@
         "tp" : 1
       },
       {
-        "f1" : 0,
-        "fn" : 1,
+        "f1" : 1,
+        "fn" : 0,
         "fp" : 0,
         "precision" : 1,
-        "recall" : 0,
+        "recall" : 1,
         "ruleID" : "LK-P08",
-        "tp" : 0
+        "tp" : 1
       },
       {
-        "f1" : 0,
-        "fn" : 1,
+        "f1" : 1,
+        "fn" : 0,
         "fp" : 0,
         "precision" : 1,
-        "recall" : 0,
+        "recall" : 1,
         "ruleID" : "LK-R01",
-        "tp" : 0
+        "tp" : 1
       },
       {
         "f1" : 1,
@@ -920,40 +944,40 @@
         "tp" : 1
       },
       {
-        "f1" : 0,
-        "fn" : 1,
+        "f1" : 1,
+        "fn" : 0,
         "fp" : 0,
         "precision" : 1,
-        "recall" : 0,
+        "recall" : 1,
         "ruleID" : "LK-T01",
-        "tp" : 0
+        "tp" : 1
       },
       {
-        "f1" : 0,
-        "fn" : 1,
+        "f1" : 1,
+        "fn" : 0,
         "fp" : 0,
         "precision" : 1,
-        "recall" : 0,
+        "recall" : 1,
         "ruleID" : "LK-T02",
-        "tp" : 0
+        "tp" : 1
       },
       {
-        "f1" : 0,
-        "fn" : 1,
+        "f1" : 1,
+        "fn" : 0,
         "fp" : 0,
         "precision" : 1,
-        "recall" : 0,
+        "recall" : 1,
         "ruleID" : "LK-T03",
-        "tp" : 0
+        "tp" : 1
       },
       {
-        "f1" : 0,
-        "fn" : 1,
+        "f1" : 1,
+        "fn" : 0,
         "fp" : 0,
         "precision" : 1,
-        "recall" : 0,
+        "recall" : 1,
         "ruleID" : "LK-VIS01",
-        "tp" : 0
+        "tp" : 1
       },
       {
         "f1" : 1,
@@ -1001,13 +1025,13 @@
         "tp" : 1
       },
       {
-        "f1" : 0,
-        "fn" : 1,
+        "f1" : 1,
+        "fn" : 0,
         "fp" : 0,
         "precision" : 1,
-        "recall" : 0,
+        "recall" : 1,
         "ruleID" : "LK-X01",
-        "tp" : 0
+        "tp" : 1
       },
       {
         "f1" : 1,
@@ -1019,13 +1043,13 @@
         "tp" : 1
       },
       {
-        "f1" : 0,
-        "fn" : 1,
+        "f1" : 1,
+        "fn" : 0,
         "fp" : 0,
         "precision" : 1,
-        "recall" : 0,
+        "recall" : 1,
         "ruleID" : "LK-X03",
-        "tp" : 0
+        "tp" : 1
       },
       {
         "f1" : 1,
@@ -1046,13 +1070,13 @@
         "tp" : 1
       },
       {
-        "f1" : 0,
-        "fn" : 1,
+        "f1" : 1,
+        "fn" : 0,
         "fp" : 0,
         "precision" : 1,
-        "recall" : 0,
+        "recall" : 1,
         "ruleID" : "LK-X06",
-        "tp" : 0
+        "tp" : 1
       },
       {
         "f1" : 1,
@@ -1070,76 +1094,7 @@
     "totalRegisteredRules" : 65
   },
   "diagnostics" : [
-    {
-      "category" : "rule-false-negative",
-      "priority" : 1,
-      "suggestedFocus" : "Inspect AST rule `LK-A01` for missed syntax patterns in train fixtures.",
-      "summary" : "Rule `LK-A01` has F1=0.00 (TP=0, FP=0, FN=1).",
-      "target" : "LK-A01"
-    },
-    {
-      "category" : "rule-false-negative",
-      "priority" : 2,
-      "suggestedFocus" : "Inspect AST rule `LK-A02` for missed syntax patterns in train fixtures.",
-      "summary" : "Rule `LK-A02` has F1=0.00 (TP=0, FP=0, FN=1).",
-      "target" : "LK-A02"
-    },
-    {
-      "category" : "rule-false-negative",
-      "priority" : 3,
-      "suggestedFocus" : "Inspect AST rule `LK-D01` for missed syntax patterns in train fixtures.",
-      "summary" : "Rule `LK-D01` has F1=0.00 (TP=0, FP=0, FN=1).",
-      "target" : "LK-D01"
-    },
-    {
-      "category" : "rule-false-negative",
-      "priority" : 4,
-      "suggestedFocus" : "Inspect AST rule `LK-D02` for missed syntax patterns in train fixtures.",
-      "summary" : "Rule `LK-D02` has F1=0.00 (TP=0, FP=0, FN=1).",
-      "target" : "LK-D02"
-    },
-    {
-      "category" : "rule-false-negative",
-      "priority" : 5,
-      "suggestedFocus" : "Inspect AST rule `LK-K03` for missed syntax patterns in train fixtures.",
-      "summary" : "Rule `LK-K03` has F1=0.00 (TP=0, FP=0, FN=1).",
-      "target" : "LK-K03"
-    },
-    {
-      "category" : "rule-false-negative",
-      "priority" : 6,
-      "suggestedFocus" : "Inspect AST rule `LK-M01` for missed syntax patterns in train fixtures.",
-      "summary" : "Rule `LK-M01` has F1=0.00 (TP=0, FP=0, FN=1).",
-      "target" : "LK-M01"
-    },
-    {
-      "category" : "rule-false-negative",
-      "priority" : 7,
-      "suggestedFocus" : "Inspect AST rule `LK-P08` for missed syntax patterns in train fixtures.",
-      "summary" : "Rule `LK-P08` has F1=0.00 (TP=0, FP=0, FN=1).",
-      "target" : "LK-P08"
-    },
-    {
-      "category" : "rule-false-negative",
-      "priority" : 8,
-      "suggestedFocus" : "Inspect AST rule `LK-R01` for missed syntax patterns in train fixtures.",
-      "summary" : "Rule `LK-R01` has F1=0.00 (TP=0, FP=0, FN=1).",
-      "target" : "LK-R01"
-    },
-    {
-      "category" : "rule-false-negative",
-      "priority" : 9,
-      "suggestedFocus" : "Inspect AST rule `LK-T01` for missed syntax patterns in train fixtures.",
-      "summary" : "Rule `LK-T01` has F1=0.00 (TP=0, FP=0, FN=1).",
-      "target" : "LK-T01"
-    },
-    {
-      "category" : "rule-false-negative",
-      "priority" : 10,
-      "suggestedFocus" : "Inspect AST rule `LK-T02` for missed syntax patterns in train fixtures.",
-      "summary" : "Rule `LK-T02` has F1=0.00 (TP=0, FP=0, FN=1).",
-      "target" : "LK-T02"
-    }
+
   ],
   "guardrails" : [
     {
@@ -1184,5 +1139,5 @@
   "repoRoot" : "\/Users\/peterfriese\/Workspace\/Projects\/Lickable",
   "schemaVersion" : 1,
   "split" : "train",
-  "timestamp" : "2026-12-27T16:21:04Z"
+  "timestamp" : "2026-12-27T19:01:38Z"
 }
