@@ -682,4 +682,100 @@ struct LickableRulesTests {
         """
         #expect(!ruleIDs(in: adaptiveStored).contains("LK-A01"))
     }
+
+    @Test("LK-A02 resolves custom @Environment size-class and dynamic-type bindings, derived helpers, and switch branches while allowing AnyLayout and same-stack branches")
+    func sizeClassStackSwapResolvesEnvironmentBindings() {
+        let customEnvName = """
+        import SwiftUI
+        struct CompactSwitchView: View {
+            @Environment(\\.horizontalSizeClass) private var sizeClass
+            var body: some View {
+                if sizeClass == .compact {
+                    VStack { Text("Compact") }
+                } else {
+                    HStack { Text("Regular") }
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: customEnvName).contains("LK-A02"))
+
+        let derivedHelper = """
+        import SwiftUI
+        struct DerivedHelperView: View {
+            @Environment(\\.horizontalSizeClass) private var hClass
+            private var isCompact: Bool { hClass == .compact }
+            var body: some View {
+                if isCompact {
+                    VStack { Text("Compact") }
+                } else {
+                    HStack { Text("Regular") }
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: derivedHelper).contains("LK-A02"))
+
+        let switchBranch = """
+        import SwiftUI
+        struct SwitchSizeClassView: View {
+            @Environment(\\.horizontalSizeClass) private var sizeClass
+            var body: some View {
+                switch sizeClass {
+                case .compact:
+                    VStack { Text("Compact") }
+                default:
+                    HStack { Text("Regular") }
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: switchBranch).contains("LK-A02"))
+
+        let dynamicTypeBinding = """
+        import SwiftUI
+        struct DynamicTypeSwapView: View {
+            @Environment(\\.dynamicTypeSize) private var typeSize
+            var body: some View {
+                if typeSize >= .accessibility1 {
+                    VStack { Text("Large") }
+                } else {
+                    HStack { Text("Standard") }
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: dynamicTypeBinding).contains("LK-A02"))
+
+        let sameOuterStack = """
+        import SwiftUI
+        struct SameOuterStackView: View {
+            @Environment(\\.horizontalSizeClass) private var sizeClass
+            var body: some View {
+                if sizeClass == .compact {
+                    VStack {
+                        HStack { Text("Row") }
+                    }
+                } else {
+                    VStack {
+                        Text("Expanded")
+                    }
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: sameOuterStack).contains("LK-A02"))
+
+        let anyLayoutAllowed = """
+        import SwiftUI
+        struct AnyLayoutView: View {
+            @Environment(\\.horizontalSizeClass) private var sizeClass
+            var body: some View {
+                let layout = sizeClass == .compact ? AnyLayout(VStackLayout()) : AnyLayout(HStackLayout())
+                layout { Text("Safe") }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: anyLayoutAllowed).contains("LK-A02"))
+    }
 }
