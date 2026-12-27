@@ -29,32 +29,52 @@ public struct SimctlProbe: ToolProbe {
         }
 
         var iosRuntimesSet: Set<String> = []
+        var watchRuntimesSet: Set<String> = []
+        var visionRuntimesSet: Set<String> = []
         if let runtimes = json["runtimes"] as? [[String: Any]] {
             for rt in runtimes {
                 let isAvailable = (rt["isAvailable"] as? Bool) ?? true
                 guard isAvailable, let name = rt["name"] as? String else { continue }
-                if name.lowercased().hasPrefix("ios") {
+                let lower = name.lowercased()
+                if lower.hasPrefix("ios") {
                     iosRuntimesSet.insert(name)
+                } else if lower.hasPrefix("watchos") {
+                    watchRuntimesSet.insert(name)
+                } else if lower.hasPrefix("visionos") || lower.hasPrefix("xros") {
+                    visionRuntimesSet.insert(name)
                 }
             }
         }
         let iosRuntimes = iosRuntimesSet.sorted()
+        let watchRuntimes = watchRuntimesSet.sorted()
+        let visionRuntimes = visionRuntimesSet.sorted()
 
-        var allDeviceNames: [String] = []
+        var iosDeviceNames: [String] = []
+        var watchDeviceNames: [String] = []
+        var visionDeviceNames: [String] = []
         if let devicesMap = json["devices"] as? [String: [[String: Any]]] {
-            for (runtimeKey, devices) in devicesMap where runtimeKey.lowercased().contains("ios") {
+            for (runtimeKey, devices) in devicesMap {
+                let lowerKey = runtimeKey.lowercased()
                 for device in devices {
                     let isAvailable = (device["isAvailable"] as? Bool) ?? true
                     guard isAvailable, let name = device["name"] as? String else { continue }
-                    allDeviceNames.append(name)
+                    if lowerKey.contains("ios") {
+                        iosDeviceNames.append(name)
+                    } else if lowerKey.contains("watchos") {
+                        watchDeviceNames.append(name)
+                    } else if lowerKey.contains("visionos") || lowerKey.contains("xros") {
+                        visionDeviceNames.append(name)
+                    }
                 }
             }
         }
 
-        let uniqueDevices = Array(Set(allDeviceNames)).sorted()
+        let uniqueDevices = Array(Set(iosDeviceNames)).sorted()
         let compactIPhone = Self.pickPreferredIPhone(from: uniqueDevices)
         let iPad = Self.pickPreferredIPad(from: uniqueDevices)
         let iPhoneDuo = Self.pickPreferredDuo(from: uniqueDevices)
+        let appleWatch = Array(Set(watchDeviceNames)).sorted().last
+        let visionPro = Array(Set(visionDeviceNames)).sorted().last
 
         var metadata: [String: String] = [
             "deviceCount": "\(uniqueDevices.count)",
@@ -62,6 +82,10 @@ public struct SimctlProbe: ToolProbe {
         if let compactIPhone { metadata["compactIPhone"] = compactIPhone }
         if let iPad { metadata["iPad"] = iPad }
         if let iPhoneDuo { metadata["iPhoneDuo"] = iPhoneDuo }
+        if let appleWatch { metadata["appleWatch"] = appleWatch }
+        if let visionPro { metadata["visionPro"] = visionPro }
+        if !watchRuntimes.isEmpty { metadata["watchOSRuntimes"] = watchRuntimes.joined(separator: ",") }
+        if !visionRuntimes.isEmpty { metadata["visionOSRuntimes"] = visionRuntimes.joined(separator: ",") }
 
         return ProbeResult(
             id: id,

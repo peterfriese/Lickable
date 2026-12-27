@@ -1,6 +1,6 @@
 ---
 name: lickable
-description: Cross-cutting Apple-native SwiftUI design, AST audit, contrast, and craft toolkit for iOS 17/18+ through iOS 26/27 & Liquid Glass (with iPadOS and opt-in iPhone Duo support), architected for macOS/watchOS/visionOS overlays. Use for SwiftUI design direction (PRODUCT.md/BRAND.md), pre-code UX shaping, AST static auditing (`lickable detect`), Asset Catalog WCAG contrast (`lickable contrast`), environment discovery (`lickable doctor`), HIG critiques with Restraint scoring, subtraction (`distill`), microcopy (`clarify`), onboarding (`onboard`), token extraction (`extract`), color/type tuning (`palette`, `typeset`), Liquid Glass (`glass`), continuous resizability (`adapt`), motion (`feel`), Signature Moment craft (`delight`), 120fps performance (`optimize`), surgical polish (`polish`), hardening (`harden`), Widgets/Live Activities (`surfaces`), and live Simulator A/B visual comparisons (`compare`).
+description: Cross-cutting Apple-native SwiftUI design, AST audit, WCAG contrast, visual comparison, and craft toolkit for iOS 17/18+ through iOS 26/27 & Liquid Glass, iPadOS, opt-in iPhone Duo, macOS, watchOS, and visionOS. Use for SwiftUI design direction (PRODUCT.md/BRAND.md), pre-code UX shaping, AST static auditing (`lickable detect`), Asset Catalog WCAG contrast (`lickable contrast`), environment discovery (`lickable doctor`), HIG critiques with Restraint scoring, subtraction (`distill`), microcopy (`clarify`), onboarding (`onboard`), token extraction (`extract`), color/type tuning (`palette`, `typeset`), Liquid Glass (`glass`), continuous resizability (`adapt`), motion (`feel`), Signature Moment craft (`delight`), 120fps performance (`optimize`), surgical polish (`polish`), hardening (`harden`), Widgets/Live Activities (`surfaces`), live Simulator A/B contact sheets (`compare`), `#if DEBUG` variant switching (`live`), and platform overlays (`macos`, `watchos`, `visionos`).
 ---
 
 # Lickable — Cross-Cutting Apple-Native SwiftUI Craft
@@ -10,7 +10,7 @@ description: Cross-cutting Apple-native SwiftUI design, AST audit, contrast, and
 Lickable is a cross-cutting design, audit, and craft system for native Apple SwiftUI apps. It enforces the **Cupertino Craft Floor** — canonical Apple HIG structure, restraint over invented chrome, authored brand identity in the layers Apple leaves open, deterministic SwiftSyntax AST & Asset Catalog WCAG contrast auditing, and live Simulator verification.
 
 - **Deployment-Target Aware Floor:** Base native craft applies from **iOS 17/18+** upward. **Liquid Glass** rules (`liquid-glass` Lick, `glass` pass) auto-enable when the project targets **iOS 26+**. **iPhone Duo** checks (`iphone-duo` Lick) run only when opted in via `PRODUCT.md` or when a Duo target/runtime is detected.
-- **Cross-Platform Extension Seam:** Shared core principles (`craft-principles.md`) + composable rule packs (**Licks**) so macOS, watchOS, and visionOS overlays plug in cleanly.
+- **Full Apple Ecosystem Overlays:** Shared Cupertino Craft Floor (`craft-principles.md`) + 9 composable rule packs (**Licks**) + dedicated platform overlays for **macOS**, **watchOS**, and **visionOS** (`references/platforms/`).
 - **Cross-Harness:** Works across Antigravity, Claude Code, Codex, Cursor, OpenCode, and any Agent Skills host via the self-bootstrapping `scripts/lickable` Swift CLI shim.
 
 ---
@@ -88,6 +88,14 @@ Read **only** the reference playbook(s) needed for the requested pass. Never loa
 | :--- | :--- | :--- |
 | **`compare`** — live Simulator A/B visual comparison via native CoreGraphics contact sheets + HTML gallery | `references/compare.md` | `scripts/lickable compare`, `references/craft-principles.md` |
 | **`live`** — temporary `#if DEBUG` in-app SwiftUI variant switcher with clean automatic teardown | `references/live.md` | `references/compare.md` |
+| **`install` / `update`** — detect & install Lickable across Antigravity, Claude Code, Cursor, Codex, OpenCode | *(run CLI directly)* | `scripts/lickable install [--dry-run]`, `update` |
+
+### Apple Ecosystem Platform Overlays (Auto-Activated by Project Targets)
+| Platform | Overlay Playbook | Auto-Enabled Lick |
+| :--- | :--- | :--- |
+| **macOS** | `references/platforms/macos.md` | `macos` (`LK-MAC01`–`LK-MAC03`) |
+| **watchOS** | `references/platforms/watchos.md` | `watchos` (`LK-WCH01`–`LK-WCH03`) |
+| **visionOS** | `references/platforms/visionos.md` | `visionos` (`LK-VIS01`–`LK-VIS03`) |
 
 ---
 

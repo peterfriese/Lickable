@@ -59,6 +59,7 @@ public struct ProjectEnvInfo: Sendable, Equatable, Codable {
     public var liquidGlassEnabled: Bool
     public var targetsIPad: Bool
     public var targetsIPhoneDuo: Bool
+    public var platforms: [String]
     public var offlinePosture: String
     public var hasProductContract: Bool
     public var hasBrandContract: Bool
@@ -70,6 +71,7 @@ public struct ProjectEnvInfo: Sendable, Equatable, Codable {
         self.liquidGlassEnabled = context.liquidGlassEnabled
         self.targetsIPad = context.targetsIPad
         self.targetsIPhoneDuo = context.targetsIPhoneDuo
+        self.platforms = context.platforms.map { $0.rawValue }
         self.offlinePosture = context.offlinePosture.rawValue
         self.hasProductContract = context.productContract != nil
         self.hasBrandContract = context.brandContract != nil
@@ -131,18 +133,30 @@ public struct SimulatorsEnvInfo: Sendable, Equatable, Codable {
     public var compactIPhone: String?
     public var iPad: String?
     public var iPhoneDuo: String?
+    public var appleWatch: String?
+    public var visionPro: String?
     public var iosRuntimes: [String]
+    public var watchOSRuntimes: [String]
+    public var visionOSRuntimes: [String]
 
     public init(
         compactIPhone: String? = nil,
         iPad: String? = nil,
         iPhoneDuo: String? = nil,
-        iosRuntimes: [String] = []
+        appleWatch: String? = nil,
+        visionPro: String? = nil,
+        iosRuntimes: [String] = [],
+        watchOSRuntimes: [String] = [],
+        visionOSRuntimes: [String] = []
     ) {
         self.compactIPhone = compactIPhone
         self.iPad = iPad
         self.iPhoneDuo = iPhoneDuo
+        self.appleWatch = appleWatch
+        self.visionPro = visionPro
         self.iosRuntimes = iosRuntimes
+        self.watchOSRuntimes = watchOSRuntimes
+        self.visionOSRuntimes = visionOSRuntimes
     }
 }
 

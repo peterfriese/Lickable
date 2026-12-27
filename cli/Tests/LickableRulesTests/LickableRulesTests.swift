@@ -35,11 +35,11 @@ struct LickableRulesTests {
         return Set(report.findings.map { $0.ruleID })
     }
 
-    @Test("Registry exposes all 56 modular rules across 6 Licks")
+    @Test("Registry exposes all 65 modular rules across 9 Licks")
     func registryRuleCount() {
-        #expect(LickRegistry.default.licks.count == 6)
-        #expect(LickRegistry.default.allRules.count == 54)
-        #expect(LickRegistry.default.totalRuleCount == 56)
+        #expect(LickRegistry.default.licks.count == 9)
+        #expect(LickRegistry.default.allRules.count == 63)
+        #expect(LickRegistry.default.totalRuleCount == 65)
     }
 
     @Test("Deployment-target gating skips liquid-glass on iOS 18 and enables on iOS 26+")
@@ -572,5 +572,57 @@ struct LickableRulesTests {
         let results = try #require(runs.first?["results"] as? [[String: Any]])
         #expect(results.count == 1)
         #expect(results.first?["ruleId"] as? String == "LK-S01")
+    }
+
+    @Test("M4 platform Licks (macos, watchos, visionos) auto-gate by project platforms and detect all 9 platform rules")
+    func m4PlatformLicks() {
+        let macSource = """
+        import SwiftUI
+        struct MyMacApp: App {
+            var body: some Scene {
+                WindowGroup {
+                    Text("Hello")
+                        .navigationBarTitleDisplayMode(.inline)
+                }
+            }
+        }
+        """
+        let iosOnly = ProjectContext(rootPath: "/tmp/App", appName: "App", platforms: [.ios])
+        #expect(ruleIDs(in: macSource, project: iosOnly).isDisjoint(with: ["LK-MAC01", "LK-MAC02", "LK-MAC03"]))
+
+        let macProj = ProjectContext(rootPath: "/tmp/App", appName: "App", platforms: [.ios, .macos])
+        let macFindings = ruleIDs(in: macSource, project: macProj)
+        #expect(Set(["LK-MAC01", "LK-MAC02", "LK-MAC03"]).isSubset(of: macFindings))
+
+        let watchSource = """
+        import SwiftUI
+        struct WatchMetricView: View {
+            var body: some View {
+                HStack {
+                    Text("A"); Text("B"); Text("C"); Text("D")
+                }
+                .font(.caption2)
+                .background(.white)
+            }
+        }
+        """
+        let watchProj = ProjectContext(rootPath: "/tmp/App", appName: "App", platforms: [.watchos])
+        let watchFindings = ruleIDs(in: watchSource, project: watchProj)
+        #expect(Set(["LK-WCH01", "LK-WCH02", "LK-WCH03"]).isSubset(of: watchFindings))
+
+        let visionSource = """
+        import SwiftUI
+        struct SpatialWindowView: View {
+            var body: some View {
+                Button("Open") {}
+                    .buttonStyle(.plain)
+                    .background(.black)
+                    .safeAreaInset(edge: .bottom) { Text("Controls") }
+            }
+        }
+        """
+        let visionProj = ProjectContext(rootPath: "/tmp/App", appName: "App", platforms: [.visionos])
+        let visionFindings = ruleIDs(in: visionSource, project: visionProj)
+        #expect(Set(["LK-VIS01", "LK-VIS02", "LK-VIS03"]).isSubset(of: visionFindings))
     }
 }

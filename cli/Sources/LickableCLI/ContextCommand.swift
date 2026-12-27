@@ -22,6 +22,7 @@ struct ContextCommand: AsyncParsableCommand {
         let liquidGlassEnabled: Bool
         let targetsIPad: Bool
         let targetsIPhoneDuo: Bool
+        let platforms: [String]
         let offlinePosture: String
         let activeLicks: [String]
         let signatureMoments: [SignatureMoment]
@@ -56,6 +57,7 @@ struct ContextCommand: AsyncParsableCommand {
             liquidGlassEnabled: project.liquidGlassEnabled,
             targetsIPad: project.targetsIPad,
             targetsIPhoneDuo: project.targetsIPhoneDuo,
+            platforms: project.platforms.map { $0.rawValue },
             offlinePosture: project.offlinePosture.rawValue,
             activeLicks: activeLicks,
             signatureMoments: project.brandContract?.signatureMoments ?? [],
@@ -81,7 +83,7 @@ struct ContextCommand: AsyncParsableCommand {
 
         print("# Lickable Context — \(payload.appName)")
         print("")
-        print("- **Targets:** iOS `\(payload.minIOSVersion)+` · Liquid Glass: `\(payload.liquidGlassEnabled ? "on" : "off")` · iPad: `\(payload.targetsIPad)` · iPhone Duo: `\(payload.targetsIPhoneDuo)`")
+        print("- **Targets:** iOS `\(payload.minIOSVersion)+` · Platforms: \(payload.platforms.map { "`\($0)`" }.joined(separator: ", ")) · Liquid Glass: `\(payload.liquidGlassEnabled ? "on" : "off")` · iPad: `\(payload.targetsIPad)` · iPhone Duo: `\(payload.targetsIPhoneDuo)`")
         print("- **Connectivity Posture:** `\(payload.offlinePosture)`")
         print("- **Active Licks:** \(payload.activeLicks.map { "`\($0)`" }.joined(separator: ", "))")
         print("- **Contracts:** PRODUCT.md (`\(payload.hasProductContract ? "present" : "missing")`) · BRAND.md (`\(payload.hasBrandContract ? "present" : "missing")`) · Ignores: `\(payload.ignoreCount)`\(payload.hasLegacyDesignMD ? " · ⚠️ legacy DESIGN.md" : "")")

@@ -224,4 +224,27 @@ struct LickableCoreTests {
         )
         #expect(rerun.actions.count == 5)
     }
+
+    @Test("ProjectInspector detects macOS, watchOS, and visionOS targets from pbxproj")
+    func multiPlatformDetection() throws {
+        let tmpDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("lickable-multiplat-\(UUID().uuidString)")
+        let xcodeproj = tmpDir.appendingPathComponent("EcosystemApp.xcodeproj")
+        try FileManager.default.createDirectory(at: xcodeproj, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: tmpDir) }
+
+        let pbx = """
+        buildSettings = {
+            IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+            MACOSX_DEPLOYMENT_TARGET = 15.0;
+            WATCHOS_DEPLOYMENT_TARGET = 11.0;
+            XROS_DEPLOYMENT_TARGET = 2.0;
+            TARGETED_DEVICE_FAMILY = "1,2";
+        };
+        """
+        try pbx.write(to: xcodeproj.appendingPathComponent("project.pbxproj"), atomically: true, encoding: .utf8)
+
+        let ctx = ProjectInspector.inspect(path: tmpDir.path)
+        #expect(ctx.platforms == [.ios, .ipados, .macos, .watchos, .visionos])
+    }
 }

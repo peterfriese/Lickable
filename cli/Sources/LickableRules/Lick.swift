@@ -8,6 +8,9 @@ public enum LickID: String, Sendable, Equatable, Hashable, Codable, CaseIterable
     case accessibility = "accessibility"
     case restraint = "restraint"
     case assetContrast = "asset-contrast"
+    case macos = "macos"
+    case watchos = "watchos"
+    case visionos = "visionos"
 }
 
 public struct AssetRuleSummary: Sendable, Equatable, Codable {
@@ -58,6 +61,12 @@ public struct Lick: Sendable {
             return project.liquidGlassEnabled
         case .iphoneDuo:
             return project.targetsIPhoneDuo
+        case .macos:
+            return project.platforms.contains(.macos)
+        case .watchos:
+            return project.platforms.contains(.watchos)
+        case .visionos:
+            return project.platforms.contains(.visionos)
         }
     }
 }
@@ -173,6 +182,39 @@ public struct LickRegistry: Sendable {
             assetRules: [
                 AssetRuleSummary(id: "LK-C01", name: "Asset Catalog color fails WCAG AA contrast", severity: .warn),
                 AssetRuleSummary(id: "LK-C02", name: "Color set missing Dark Mode appearance variant", severity: .warn),
+            ]
+        ),
+        Lick(
+            id: .macos,
+            name: "macOS Desktop Overlay",
+            description: "Native Settings scenes, menu bar Commands, and guarding iOS-only modifiers on macOS targets.",
+            autoActivationDescription: "Auto-enabled when project targets macOS",
+            rules: [
+                MacOSMissingSettingsSceneRule(),
+                MacOSIOSOnlyModifierRule(),
+                MacOSMissingMenuCommandsRule(),
+            ]
+        ),
+        Lick(
+            id: .watchos,
+            name: "watchOS Wrist Overlay",
+            description: "OLED black-ground discipline, narrow-screen single-column layout, and wrist-raise legibility on watchOS.",
+            autoActivationDescription: "Auto-enabled when project targets watchOS",
+            rules: [
+                WatchOSBrightBackgroundRule(),
+                WatchOSDenseHorizontalStackRule(),
+                WatchOSTinyFontRule(),
+            ]
+        ),
+        Lick(
+            id: .visionos,
+            name: "visionOS Spatial Overlay",
+            description: "Eye-tracking .hoverEffect(), glassmorphic window preservation, and spatial .ornament placement on visionOS.",
+            autoActivationDescription: "Auto-enabled when project targets visionOS",
+            rules: [
+                VisionOSMissingHoverEffectRule(),
+                VisionOSOpaqueWindowBackgroundRule(),
+                VisionOSMissingOrnamentForBottomBarRule(),
             ]
         ),
     ])

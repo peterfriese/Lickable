@@ -92,11 +92,19 @@ public struct DiscoveryRegistry: Sendable {
         )
 
         let simProbe = byID["simctl"]
+        let watchRuntimes = simProbe?.metadata["watchOSRuntimes"]?
+            .split(separator: ",").map(String.init) ?? []
+        let visionRuntimes = simProbe?.metadata["visionOSRuntimes"]?
+            .split(separator: ",").map(String.init) ?? []
         let simInfo = SimulatorsEnvInfo(
             compactIPhone: simProbe?.metadata["compactIPhone"].flatMap { $0.isEmpty ? nil : $0 },
             iPad: simProbe?.metadata["iPad"].flatMap { $0.isEmpty ? nil : $0 },
             iPhoneDuo: simProbe?.metadata["iPhoneDuo"].flatMap { $0.isEmpty ? nil : $0 },
-            iosRuntimes: simProbe?.subItems ?? []
+            appleWatch: simProbe?.metadata["appleWatch"].flatMap { $0.isEmpty ? nil : $0 },
+            visionPro: simProbe?.metadata["visionPro"].flatMap { $0.isEmpty ? nil : $0 },
+            iosRuntimes: simProbe?.subItems ?? [],
+            watchOSRuntimes: watchRuntimes,
+            visionOSRuntimes: visionRuntimes
         )
 
         let skills = byID["apple-skills"]?.subItems ?? []

@@ -44,7 +44,7 @@ struct DoctorCommand: AsyncParsableCommand {
         print("## Project")
         print("- **App:** `\(snap.project.appName)`")
         print("- **Min iOS:** `\(snap.project.minIOSVersion)` (Liquid Glass: `\(snap.project.liquidGlassEnabled ? "enabled" : "gated off")`)")
-        print("- **Targets:** iPad=`\(snap.project.targetsIPad)`, iPhone Duo=`\(snap.project.targetsIPhoneDuo)`, Offline Posture=`\(snap.project.offlinePosture)`")
+        print("- **Platforms:** \(snap.project.platforms.joined(separator: ", ")) · iPad=`\(snap.project.targetsIPad)`, iPhone Duo=`\(snap.project.targetsIPhoneDuo)`, Offline Posture=`\(snap.project.offlinePosture)`")
         print("- **Contracts:** PRODUCT.md=`\(snap.project.hasProductContract ? "yes" : "missing")`, BRAND.md=`\(snap.project.hasBrandContract ? "yes" : "missing")`\(snap.project.hasLegacyDesignMD ? " ⚠️ legacy DESIGN.md detected" : "")")
         print("")
         print("## Xcode & Apple Docs")
@@ -62,8 +62,20 @@ struct DoctorCommand: AsyncParsableCommand {
         print("- **Compact iPhone:** \(snap.simulators.compactIPhone ?? "none")")
         print("- **iPad:** \(snap.simulators.iPad ?? "none")")
         print("- **iPhone Duo:** \(snap.simulators.iPhoneDuo ?? "none")")
+        if let watch = snap.simulators.appleWatch {
+            print("- **Apple Watch:** \(watch)")
+        }
+        if let vision = snap.simulators.visionPro {
+            print("- **Apple Vision Pro:** \(vision)")
+        }
         if !snap.simulators.iosRuntimes.isEmpty {
             print("- **iOS Runtimes:** \(snap.simulators.iosRuntimes.joined(separator: ", "))")
+        }
+        if !snap.simulators.watchOSRuntimes.isEmpty {
+            print("- **watchOS Runtimes:** \(snap.simulators.watchOSRuntimes.joined(separator: ", "))")
+        }
+        if !snap.simulators.visionOSRuntimes.isEmpty {
+            print("- **visionOS Runtimes:** \(snap.simulators.visionOSRuntimes.joined(separator: ", "))")
         }
         print("")
         print("## Discovered Tools")

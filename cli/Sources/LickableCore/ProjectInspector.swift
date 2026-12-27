@@ -45,7 +45,14 @@ public enum ProjectInspector {
 
         var platforms = product?.platforms ?? []
         if platforms.isEmpty {
-            platforms = targetsIPad ? [.ios, .ipados] : [.ios]
+            var set = buildInfo.detectedPlatforms
+            if set.isEmpty {
+                set.insert(.ios)
+            }
+            if targetsIPad {
+                set.insert(.ipados)
+            }
+            platforms = PlatformTarget.allCases.filter { set.contains($0) }
         }
 
         let appName = product?.appName
@@ -73,6 +80,7 @@ public enum ProjectInspector {
         var projectName: String?
         var minIOSVersion: SemanticVersion?
         var targetsIPad: Bool?
+        var detectedPlatforms: Set<PlatformTarget> = []
     }
 
     private static func inspectBuildFiles(in rootPath: String) -> BuildFileInfo {
@@ -93,6 +101,16 @@ public enum ProjectInspector {
                 ).compactMap { SemanticVersion(parsing: $0) }
                 if let lowest = versions.min() {
                     info.minIOSVersion = lowest
+                    info.detectedPlatforms.insert(.ios)
+                }
+                if contents.contains("MACOSX_DEPLOYMENT_TARGET") || contents.contains("macosx") {
+                    info.detectedPlatforms.insert(.macos)
+                }
+                if contents.contains("WATCHOS_DEPLOYMENT_TARGET") || contents.contains("watchos") {
+                    info.detectedPlatforms.insert(.watchos)
+                }
+                if contents.contains("XROS_DEPLOYMENT_TARGET") || contents.contains("xros") || contents.contains("visionos") {
+                    info.detectedPlatforms.insert(.visionos)
                 }
                 let families = extractMatches(
                     pattern: #"TARGETED_DEVICE_FAMILY\s*=\s*"?([0-9,\s]+)"?\s*;"#,
@@ -107,17 +125,22 @@ public enum ProjectInspector {
             }
         }
 
-        // 2. Fallback to Package.swift
+        // 2. Fallback / supplement from Package.swift
         let packageSwiftURL = rootURL.appendingPathComponent("Package.swift")
-        if info.minIOSVersion == nil,
-           let contents = try? String(contentsOf: packageSwiftURL, encoding: .utf8) {
-            let vMatches = extractMatches(
-                pattern: #"\.iOS\s*\(\s*(?:\.v([0-9]+)|"([0-9]+(?:\.[0-9]+)?)")\s*\)"#,
-                in: contents
-            ).compactMap { SemanticVersion(parsing: $0) }
-            if let lowest = vMatches.min() {
-                info.minIOSVersion = lowest
+        if let contents = try? String(contentsOf: packageSwiftURL, encoding: .utf8) {
+            if info.minIOSVersion == nil {
+                let vMatches = extractMatches(
+                    pattern: #"\.iOS\s*\(\s*(?:\.v([0-9]+)|"([0-9]+(?:\.[0-9]+)?)")\s*\)"#,
+                    in: contents
+                ).compactMap { SemanticVersion(parsing: $0) }
+                if let lowest = vMatches.min() {
+                    info.minIOSVersion = lowest
+                    info.detectedPlatforms.insert(.ios)
+                }
             }
+            if contents.contains(".macOS(") { info.detectedPlatforms.insert(.macos) }
+            if contents.contains(".watchOS(") { info.detectedPlatforms.insert(.watchos) }
+            if contents.contains(".visionOS(") { info.detectedPlatforms.insert(.visionos) }
         }
 
         return info

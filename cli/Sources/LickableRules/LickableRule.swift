@@ -49,17 +49,20 @@ public struct RuleApplicability: Sendable, Equatable {
     public let minIOSVersion: SemanticVersion?
     public let requiresOfflineFirst: Bool
     public let requiresIPhoneDuo: Bool
+    public let requiredPlatform: PlatformTarget?
 
     public static let always = RuleApplicability()
 
     public init(
         minIOSVersion: SemanticVersion? = nil,
         requiresOfflineFirst: Bool = false,
-        requiresIPhoneDuo: Bool = false
+        requiresIPhoneDuo: Bool = false,
+        requiredPlatform: PlatformTarget? = nil
     ) {
         self.minIOSVersion = minIOSVersion
         self.requiresOfflineFirst = requiresOfflineFirst
         self.requiresIPhoneDuo = requiresIPhoneDuo
+        self.requiredPlatform = requiredPlatform
     }
 
     public func isApplicable(to project: ProjectContext) -> Bool {
@@ -70,6 +73,9 @@ public struct RuleApplicability: Sendable, Equatable {
             return false
         }
         if requiresIPhoneDuo && !project.targetsIPhoneDuo {
+            return false
+        }
+        if let platform = requiredPlatform, !project.platforms.contains(platform) {
             return false
         }
         return true

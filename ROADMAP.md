@@ -301,7 +301,7 @@ Instead of a rigid single priority list, playbooks route each verification step 
 
 ## 6. Phased Release Roadmap
 
-### Milestone 1 — `v0.2.0`: Clean Native Floor, Apple Resource Routing & Swift CLI Core
+### Milestone 1 — `v0.2.0`: Clean Native Floor, Apple Resource Routing & Swift CLI Core ✅ *(Shipped)*
 **Goal:** Eliminate v0.1.0 over-fitting, establish the Swift AST CLI foundation, and wire automatic tool & Apple resource discovery.
 
 - **Cleanup & Generalization:**
@@ -324,7 +324,7 @@ Instead of a rigid single priority list, playbooks route each verification step 
 
 ---
 
-### Milestone 2 — `v0.3.0`: Full Craft Vocabulary & Asset Catalog Contrast Engine
+### Milestone 2 — `v0.3.0`: Full Craft Vocabulary & Asset Catalog Contrast Engine ✅ *(Shipped)*
 **Goal:** Close every high-value Impeccable gap with native Apple playbooks and real mathematical color-contrast auditing.
 
 - **New Native Craft Playbooks (`skills/lickable/references/`):**
@@ -346,7 +346,7 @@ Instead of a rigid single priority list, playbooks route each verification step 
 
 ---
 
-### Milestone 3 — `v0.4.0`: Native Visual Iteration & Multi-Harness Distribution
+### Milestone 3 — `v0.4.0`: Native Visual Iteration & Multi-Harness Distribution ✅ *(Shipped)*
 **Goal:** Deliver Lickable's native counterpart to Impeccable `/live` and make installation seamless across every major coding agent harness.
 
 - **Phase 1 Visual Comparison (`lickable compare`):**
@@ -361,7 +361,7 @@ Instead of a rigid single priority list, playbooks route each verification step 
 
 ---
 
-### Milestone 4 — `v1.0.0`: Full Apple Ecosystem Overlays
+### Milestone 4 — `v1.0.0`: Full Apple Ecosystem Overlays ✅ *(Shipped)*
 **Goal:** Extend Lickable's shared Cupertino Craft Floor across Apple's full platform family via modular platform overlays (zero rewrite of core playbooks).
 
 - **Platform Overlays (`skills/lickable/references/platforms/`):**
