@@ -73,16 +73,16 @@
     "minTouchTargetPt": 44.0
   },
   "backends": {
-    "default": "claude",
+    "default": "agy",
     "claude": {
-      "agentCmd": ["claude", "-p", "--dangerously-skip-permissions"],
+      "agentCmd": ["claude", "--dangerously-skip-permissions", "-p"],
       "judgeCmd": ["claude", "-p"],
-      "proposerCmd": ["claude", "-p", "--dangerously-skip-permissions"]
+      "proposerCmd": ["claude", "--dangerously-skip-permissions", "-p"]
     },
     "agy": {
-      "agentCmd": ["agy", "chat", "--print"],
-      "judgeCmd": ["agy", "chat", "--print"],
-      "proposerCmd": ["agy", "chat", "--print"]
+      "agentCmd": ["agy", "--dangerously-skip-permissions", "-p"],
+      "judgeCmd": ["agy", "-p"],
+      "proposerCmd": ["agy", "--dangerously-skip-permissions", "-p"]
     }
   }
 }
