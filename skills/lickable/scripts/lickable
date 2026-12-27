@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# lickable — Self-bootstrapping universal macOS shim for the Lickable Swift CLI.
+# Resolution order:
+#   1. `lickable` on PATH (>= MIN_VERSION)
+#   2. Monorepo local build (`cli/.build/{release,debug}/lickable`)
+#   3. Cached binary (`~/.cache/lickable/bin/<version>/lickable`)
+#   4. GitHub Releases signed universal macOS tarball (verified via SHA-256)
+#   5. Local `swift build` fallback (when running from a repo checkout)
+#   6. Minimal emergency smoke check (if offline and binary unavailable)
+
+set -euo pipefail
+
+LICKABLE_VERSION="0.2.0"
+REPO="peterfriese/Lickable"
+CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/lickable/bin/${LICKABLE_VERSION}"
+CACHED_BIN="${CACHE_DIR}/lickable"
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+MONOREPO_CLI_DIR="$(cd "${SCRIPT_DIR}/../../.." 2>/dev/null && pwd)/cli"
+
+version_gte() {
+  # Returns 0 if $1 >= $2 (semver major.minor.patch)
+  local v1="$1" v2="$2"
+  [ "$(printf '%s\n%s\n' "$v2" "$v1" | sort -V | head -n1)" = "$v2" ]
+}
+
+# 1. Check `lickable` on PATH (avoid recursing onto ourselves)
+if command -v lickable >/dev/null 2>&1; then
+  PATH_BIN="$(command -v lickable)"
+  if [ "$(cd "$(dirname "$PATH_BIN")" && pwd)/$(basename "$PATH_BIN")" != "${SCRIPT_DIR}/lickable" ]; then
+    INSTALLED_VER="$("$PATH_BIN" --version 2>/dev/null | head -n1 | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' || true)"
+    if [ -n "$INSTALLED_VER" ] && version_gte "$INSTALLED_VER" "$LICKABLE_VERSION"; then
+      exec "$PATH_BIN" "$@"
+    fi
+  fi
+fi
+
+# 2. Check monorepo build (local plugin checkout / dev)
+if [ -x "${MONOREPO_CLI_DIR}/.build/release/lickable" ]; then
+  exec "${MONOREPO_CLI_DIR}/.build/release/lickable" "$@"
+fi
+if [ -x "${MONOREPO_CLI_DIR}/.build/debug/lickable" ]; then
+  exec "${MONOREPO_CLI_DIR}/.build/debug/lickable" "$@"
+fi
+
+# 3. Check cached binary
+if [ -x "$CACHED_BIN" ]; then
+  exec "$CACHED_BIN" "$@"
+fi
+
+# 4. Try downloading universal macOS binary from GitHub Releases (macOS only)
+if [ "$(uname -s)" = "Darwin" ] && [ "${LICKABLE_NO_DOWNLOAD:-0}" != "1" ] && command -v curl >/dev/null 2>&1; then
+  TARBALL="lickable-${LICKABLE_VERSION}-macos-universal.tar.gz"
+  BASE_URL="https://github.com/${REPO}/releases/download/v${LICKABLE_VERSION}"
+  TMP_DIR="$(mktemp -d)"
+  trap 'rm -rf "$TMP_DIR"' EXIT
+
+  if curl -fsSL --connect-timeout 5 "${BASE_URL}/${TARBALL}" -o "${TMP_DIR}/${TARBALL}" 2>/dev/null \
+     && curl -fsSL --connect-timeout 5 "${BASE_URL}/${TARBALL}.sha256" -o "${TMP_DIR}/${TARBALL}.sha256" 2>/dev/null; then
+    if (cd "$TMP_DIR" && shasum -a 256 -c "${TARBALL}.sha256" >/dev/null 2>&1); then
+      mkdir -p "$CACHE_DIR"
+      tar -xzf "${TMP_DIR}/${TARBALL}" -C "$CACHE_DIR"
+      chmod +x "$CACHED_BIN"
+      if [ -x "$CACHED_BIN" ]; then
+        exec "$CACHED_BIN" "$@"
+      fi
+    fi
+  fi
+fi
+
+# 5. If inside a monorepo checkout with Swift installed, build locally
+if [ -f "${MONOREPO_CLI_DIR}/Package.swift" ] && command -v swift >/dev/null 2>&1; then
+  echo "Building lickable Swift CLI locally (first run)..." >&2
+  if swift build --package-path "$MONOREPO_CLI_DIR" -c release >&2; then
+    exec "${MONOREPO_CLI_DIR}/.build/release/lickable" "$@"
+  fi
+fi
+
+# 6. Minimal offline emergency smoke fallback
+echo "Note: Lickable Swift CLI v${LICKABLE_VERSION} is not installed yet." >&2
+echo "Install via Homebrew:  brew install peterfriese/tap/lickable" >&2
+echo "Or build from source:  swift build --package-path cli -c release" >&2
+
+if [ "${1:-}" = "detect" ] && [ -n "${2:-}" ] && [ -e "${2:-}" ]; then
+  TARGET="${2}"
+  echo ""
+  echo "# Lickable Emergency Offline Smoke Check (install Swift CLI for full 39-rule AST scan)"
+  echo ""
+  grep -rnE '\.scrollContentBackground\s*\(\s*\.hidden|ToolbarItemGroup\s*\(\s*placement:\s*\.keyboard|UIScreen\.main|UIDevice\.current\.(userInterfaceIdiom|orientation)|\.system\s*\(\s*size:|UI(Impact|Notification|Selection)FeedbackGenerator|ForEach.*enumerated\(\)' "$TARGET" --include="*.swift" || echo "No emergency smoke-check matches found."
+  exit 0
+fi
+
+exit 127

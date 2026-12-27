@@ -2,7 +2,9 @@
 
 Use `lickable feel` to make interactions feel unmistakably tactile and responsive — fluid Apple springs, continuous numeric/state transitions, purposeful haptics, and full `Reduce Motion` parity — without ever becoming bouncy, slow, or distracting.
 
-> **Cross-Skill Cooperation:** If `swiftui-specialist` is installed, defer `@Animatable` macro details and animation invalidation best practices to it.
+> **Authoritative Apple Resource Routing:**
+> 1. If `swiftui-specialist` is installed, defer `@Animatable` macro details and animation invalidation best practices to it.
+> 2. Consult Apple HIG: `developer.apple.com/tutorials/data/design/human-interface-guidelines/motion.md` and `playing-haptics.md`.
 
 ---
 
@@ -16,12 +18,12 @@ Use `lickable feel` to make interactions feel unmistakably tactile and responsiv
 
 ## Audit & Refinement Checklist
 
-### 1. Value-Scoped Animations (Never Implicit Bare `.animation`)
-- Always bind `.animation(.snappy, value: state)` to the exact equatable state that changed, or wrap mutations in `withAnimation(.snappy) { ... }`.
+### 1. Value-Scoped Animations (`LK-P01`)
+- Always bind `.animation(.snappy, value: state)` to the exact equatable state that changed, or wrap mutations in `withAnimation(.snappy) { ... }`. Never use bare implicit `.animation(_:)` without `value:`.
 - Never animate unrelated layout changes caused by async data arrival on first appear (guard initial hydration so lists don't fly in from `(0, 0)` on launch).
 
-### 2. Crisp Numeric & Text Transitions
-- Apply `.contentTransition(.numericText(countsDown: ...))` + `.monospacedDigit()` on live counters, timers, progress percentages, page counts, and financial/metric readouts so digits roll smoothly without shifting horizontal width.
+### 2. Crisp Numeric & Text Transitions (`LK-T02`)
+- Apply `.contentTransition(.numericText(countsDown: ...))` + `.monospacedDigit()` on live counters, timers, progress percentages, and financial/metric readouts so digits roll smoothly without shifting horizontal width.
 - Pair with `.animation(.snappy(duration: 0.25), value: count)`.
 
 ### 3. Symbol & Icon Vitality
@@ -31,13 +33,13 @@ Use `lickable feel` to make interactions feel unmistakably tactile and responsiv
   - Never leave looping `.pulse` or `.variableColor` animations running indefinitely on calm utility screens (violates Restraint).
 
 ### 4. Interactive Gestures & Direct Manipulation
-- Prefer native SwiftUI interactive primitives first: `.swipeActions`, `.contextMenu`, `.refreshable`, `.draggable` / `.dropDestination`, iOS 27 `reorderable()` / `swipeActionsContainer()` (consult `swiftui-whats-new-27` when installed).
+- Prefer native SwiftUI interactive primitives first: `.swipeActions`, `.contextMenu`, `.refreshable`, `.draggable` / `.dropDestination` (and `reorderable()` / `swipeActionsContainer()` on iOS 27 — consult `swiftui-whats-new-27` when installed).
 - When building a custom gesture inside a `BRAND.md` Signature Moment:
   - Track drag continuously with 1:1 finger follow + gentle rubber-banding past bounds.
   - Project release velocity so quick flicks commit naturally instead of snapping back.
   - Always remain interruptible mid-flight.
 
-### 5. Declarative Haptics (`.sensoryFeedback`)
+### 5. Declarative Haptics (`.sensoryFeedback` — `LK-S09`)
 Replace legacy `UIImpactFeedbackGenerator` / `UINotificationFeedbackGenerator` calls with declarative SwiftUI `.sensoryFeedback`:
 - `.sensoryFeedback(.selection, trigger: selectedFilter)` — subtle detent on filter/picker changes
 - `.sensoryFeedback(.impact(flexibility: .soft, intensity: 0.7), trigger: toggleState)` — tactile confirmation on primary switches or swipe commits
@@ -45,10 +47,10 @@ Replace legacy `UIImpactFeedbackGenerator` / `UINotificationFeedbackGenerator` c
 - `.sensoryFeedback(.warning, trigger: errorCount)` — validation error or destructive guard
 - **Restraint:** Never trigger haptics on passive appearance, scroll ticks, or background sync updates.
 
-### 6. Modern `@Animatable` (No Nested `AnimatablePair` Boilerplate)
-- Replace verbose `AnimatablePair` chains on custom shapes/modifiers with SwiftUI's `@Animatable` macro (marking non-animated stored properties with `@AnimatableIgnored`).
+### 6. Modern `@Animatable` (`LK-S10` — iOS 26+ Only)
+- On projects targeting **iOS 26+**, replace verbose nested `AnimatablePair` chains on custom shapes/modifiers with SwiftUI's `@Animatable` macro (marking non-animated stored properties with `@AnimatableIgnored`). On iOS 17–18 targets, `AnimatablePair` remains valid.
 
-### 7. `Reduce Motion` Parity (Mandatory)
+### 7. `Reduce Motion` Parity (`LK-X03` — Mandatory)
 Inspect `@Environment(\.accessibilityReduceMotion) private var reduceMotion`:
 - Every spatial slide, zoom, spring bounce, or matched-geometry flyout must have a clean **cross-dissolve or instant fallback** when `reduceMotion` is `true`.
 - Essential state changes must remain clearly communicated without motion (color/checkmark/text update + optional gentle haptic).

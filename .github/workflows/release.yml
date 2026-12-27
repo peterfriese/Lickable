@@ -1,0 +1,54 @@
+name: Release Universal macOS CLI
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Swift tests
+        working-directory: cli
+        run: swift test
+
+      - name: Build universal macOS binary (arm64 + x86_64)
+        working-directory: cli
+        run: |
+          swift build -c release --arch arm64 --arch x86_64
+          BIN=".build/apple/Products/Release/lickable"
+          file "$BIN"
+          "$BIN" --version
+          "$BIN" detect --self-test
+
+      - name: Package tarball & SHA-256 checksum
+        id: package
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          if [ -z "$TAG" ] || [ "$TAG" = "$GITHUB_REF_NAME" ]; then
+            TAG="$(./cli/.build/apple/Products/Release/lickable --version | head -n1)"
+          fi
+          TARBALL="lickable-${TAG}-macos-universal.tar.gz"
+          mkdir -p dist
+          tar -czf "dist/${TARBALL}" -C cli/.build/apple/Products/Release lickable
+          (cd dist && shasum -a 256 "${TARBALL}" > "${TARBALL}.sha256")
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "tarball=${TARBALL}" >> "$GITHUB_OUTPUT"
+          cat "dist/${TARBALL}.sha256"
+
+      - name: Publish GitHub Release assets
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/${{ steps.package.outputs.tarball }}
+            dist/${{ steps.package.outputs.tarball }}.sha256
+          generate_release_notes: true

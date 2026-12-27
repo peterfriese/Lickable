@@ -1,13 +1,14 @@
 {
   "name": "lickable",
   "displayName": "Lickable",
-  "version": "0.1.0",
-  "description": "Cross-cutting Apple-native SwiftUI design, audit, and polish skill for iOS, iPadOS, and iPhone Duo (iOS 26/27 & Liquid Glass). Enforces canonical Apple HIG craft, restraint over invented chrome, and live Simulator verification.",
+  "version": "0.2.0",
+  "description": "Cross-cutting Apple-native SwiftUI design, AST audit, and polish toolkit for iOS 17/18+ through iOS 26/27 & Liquid Glass (with iPadOS and opt-in iPhone Duo support). Enforces canonical Apple HIG craft, restraint over invented chrome, SwiftSyntax rule packs (Licks), and live Simulator verification.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
-    "Run a Lickable audit on this SwiftUI app across iPhone and iPhone Duo simulators",
+    "Run lickable doctor to discover Xcode docs, Simulators, and available Apple tools",
+    "Run a Lickable audit on this SwiftUI app using AST detection and live Simulator checks",
     "Critique the current screen against Lickable's Cupertino Craft Floor and Restraint rubric",
-    "Initialize Lickable PRODUCT.md and BRAND.md contracts for this iOS app"
+    "Initialize Lickable PRODUCT.md, BRAND.md, and .lickable/env.json for this iOS app"
   ],
   "author": {
     "name": "Peter Friese",

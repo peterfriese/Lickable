@@ -3,4 +3,9 @@
 *.swo
 *~
 .lickable/tmp/
+.lickable/env.json
+.build/
+.swiftpm/
+cli/.build/
+cli/.swiftpm/
 /tmp/

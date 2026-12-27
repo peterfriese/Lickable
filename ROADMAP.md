@@ -86,7 +86,7 @@ Instead of duplicating Apple APIs or letting rules drift behind new Xcode releas
 ### Tier 1 — Local On-Disk Xcode & Installed Apple Skills (Offline, Zero Latency)
 Discovered automatically by `lickable doctor`:
 1. **Xcode Bundled Documentation:**
-   `$(xcode-select -p)/../../PlugIns/IDEIntelligenceChat.framework/Versions/A/Resources/AdditionalDocumentation/*.md`
+   `$(xcode-select -p)/../PlugIns/IDEIntelligenceChat.framework/Versions/A/Resources/AdditionalDocumentation/*.md`
    *(Ships directly inside Xcode — e.g., `SwiftUI-Implementing-Liquid-Glass-Design.md`, `SwiftUI-New-Toolbar-Features.md`, `WidgetKit-Implementing-Liquid-Glass-Design.md`, `SwiftUI-Styled-Text-Editing.md`, `Implementing-Assistive-Access-in-iOS.md`, `AppIntents-Updates.md`.)*
 2. **Installed Apple & Specialist Agent Skills:**
    Scan `~/.agents/skills/`, `~/.claude/skills/`, `~/.gemini/config/plugins/`, and Xcode-exported skill directories for:
