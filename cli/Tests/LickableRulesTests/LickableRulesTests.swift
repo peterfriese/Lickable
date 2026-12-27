@@ -1509,4 +1509,124 @@ struct LickableRulesTests {
         """
         #expect(!ruleIDs(in: cleanDeferredHandlersAndStaticCacheExempt).contains("LK-P08"))
     }
+
+    @Test("InlineTipFooterRule LK-R01 detects inline tips across SwiftUI containers while exempting gratuity, TipKit, and dialogs")
+    func inlineTipFooterRuleCoverage() {
+        let scrollViewTip = """
+        import SwiftUI
+        struct ArticleView: View {
+            var body: some View {
+                ScrollView {
+                    Text("Article content")
+                    Text("Tip: Swipe left to archive — Got it")
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: scrollViewTip).contains("LK-R01"))
+
+        let lazyVStackAndSafeAreaTips = """
+        import SwiftUI
+        struct FeedView: View {
+            var body: some View {
+                ScrollView {
+                    LazyVStack {
+                        Label("Quick tip: Double-tap to zoom", systemImage: "lightbulb")
+                    }
+                }
+                .safeAreaInset(edge: .bottom) {
+                    Text("Pro tip: Hold any card to reorder")
+                }
+            }
+        }
+        """
+        let multiFindings = RuleEngine().scanSource(lazyVStackAndSafeAreaTips, fileName: "FeedView.swift", project: project())
+            .findings.filter { $0.ruleID == "LK-R01" }
+        #expect(multiFindings.count == 2)
+
+        let splitTipBanner = """
+        import SwiftUI
+        struct SyncBannerView: View {
+            @State private var showTip = true
+            var body: some View {
+                HStack {
+                    VStack(alignment: .leading) {
+                        Text("Tip: Changes sync automatically with iCloud.")
+                    }
+                    Spacer()
+                    Button {
+                        showTip = false
+                    } label: {
+                        Text("Got it")
+                    }
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: splitTipBanner).contains("LK-R01"))
+
+        let sectionFooterDismissibleGestureTip = """
+        import SwiftUI
+        struct NotesListView: View {
+            var body: some View {
+                List {
+                    Section {
+                        Text("Note 1")
+                    } footer: {
+                        HStack {
+                            Text("Swipe left to archive any note.")
+                            Spacer()
+                            Button("Got it") {}
+                        }
+                    }
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: sectionFooterDismissibleGestureTip).contains("LK-R01"))
+
+        let cleanExemptions = """
+        import SwiftUI
+        import TipKit
+
+        struct ReceiptAndTipKitView: View {
+            struct ArchiveTip: Tip {
+                var title: Text { Text("Tip: Swipe left to archive") }
+                var message: Text? { Text("Pro tip: Hold to reorder") }
+            }
+
+            let formattedTip = "$4.50"
+            @State private var showAlert = false
+
+            var body: some View {
+                List {
+                    Text("Tip: $5.00")
+                    Text("Tip: 18%")
+                    Text("Tip: ¥500")
+                    Text("Tip: 5.00")
+                    Text("Tip: Included")
+                    Text("Tip: \\(formattedTip)")
+                    Text("Tip: Household budget")
+                    TipView(ArchiveTip())
+                }
+                .alert("Notice", isPresented: $showAlert) {
+                    Button("Got it") {}
+                } message: {
+                    Text("Tip: Swipe left to archive items.")
+                }
+            }
+        }
+
+        struct OnboardingSheetView: View {
+            let dismiss: () -> Void
+            var body: some View {
+                VStack {
+                    Text("Swipe left to organize your tasks.")
+                    Button("Got it") { dismiss() }
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: cleanExemptions).contains("LK-R01"))
+    }
 }
