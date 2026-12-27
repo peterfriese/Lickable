@@ -1231,4 +1231,130 @@ struct LickableRulesTests {
         """
         #expect(!ruleIDs(in: nonModalSheetCompoundExempt).contains("LK-K03"))
     }
+
+    @Test("LK-M01 detects vague OK/Confirm/Yes labels across confirmation dialogs, multi-button or question alerts, and label closures while exempting informational OK alerts and cancel roles")
+    func vagueDialogCopyRuleCoverage() {
+        let confirmationDialogOK = """
+        import SwiftUI
+        struct DeleteSheetView: View {
+            @State private var showConfirm = false
+            var body: some View {
+                Button("Delete") { showConfirm = true }
+                    .confirmationDialog("Are you sure?", isPresented: $showConfirm) {
+                        Button("OK") {}
+                        Button("Delete Entry", role: .destructive) {}
+                    }
+            }
+        }
+        """
+        #expect(ruleIDs(in: confirmationDialogOK).contains("LK-M01"))
+
+        let multiButtonAlertOK = """
+        import SwiftUI
+        struct ArchiveView: View {
+            @State private var showAlert = false
+            var body: some View {
+                Text("Archive")
+                    .alert("Archive Conversation", isPresented: $showAlert) {
+                        Button("Cancel", role: .cancel) {}
+                        Button("OK") {}
+                    }
+            }
+        }
+        """
+        #expect(ruleIDs(in: multiButtonAlertOK).contains("LK-M01"))
+
+        let questionAlertOK = """
+        import SwiftUI
+        struct DiscardView: View {
+            @State private var showAlert = false
+            var body: some View {
+                Text("Draft")
+                    .alert("Discard changes?", isPresented: $showAlert) {
+                        Button("OK") {}
+                    }
+            }
+        }
+        """
+        #expect(ruleIDs(in: questionAlertOK).contains("LK-M01"))
+
+        let labelClosureAndConfirm = """
+        import SwiftUI
+        struct ConfirmActionView: View {
+            @State private var showDialog = false
+            var body: some View {
+                Text("Transfer")
+                    .confirmationDialog("Transfer Funds", isPresented: $showDialog) {
+                        Button {
+                        } label: {
+                            Text("Confirm")
+                        }
+                    }
+            }
+        }
+        """
+        #expect(ruleIDs(in: labelClosureAndConfirm).contains("LK-M01"))
+
+        let actionTrailingLabelClosure = """
+        import SwiftUI
+        struct SubmitActionView: View {
+            @State private var showAlert = false
+            var body: some View {
+                Text("Form")
+                    .alert("Send Invite", isPresented: $showAlert) {
+                        Button(action: {}) {
+                            Label("Yes", systemImage: "checkmark")
+                        }
+                    }
+            }
+        }
+        """
+        #expect(ruleIDs(in: actionTrailingLabelClosure).contains("LK-M01"))
+
+        let informationalAlertOKExempt = """
+        import SwiftUI
+        struct ExportView: View {
+            @State private var showDone = false
+            var body: some View {
+                Text("Report")
+                    .alert("Export Complete", isPresented: $showDone) {
+                        Button("OK") {}
+                    } message: {
+                        Text("Your report was saved to Files.")
+                    }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: informationalAlertOKExempt).contains("LK-M01"))
+
+        let cancelRoleOKExempt = """
+        import SwiftUI
+        struct ErrorRetryView: View {
+            @State private var showError = false
+            var body: some View {
+                Text("Sync")
+                    .alert("Couldn't Sync", isPresented: $showError) {
+                        Button("Retry") {}
+                        Button("OK", role: .cancel) {}
+                    }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: cancelRoleOKExempt).contains("LK-M01"))
+
+        let specificVerbButtonsExempt = """
+        import SwiftUI
+        struct CleanDialogView: View {
+            @State private var showConfirm = false
+            var body: some View {
+                Button("OK") { showConfirm = true }
+                    .confirmationDialog("Delete Draft?", isPresented: $showConfirm) {
+                        Button("Delete Draft", role: .destructive) {}
+                        Button("Keep Editing", role: .cancel) {}
+                    }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: specificVerbButtonsExempt).contains("LK-M01"))
+    }
 }
