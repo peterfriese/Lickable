@@ -5,7 +5,7 @@ class Lickable < Formula
   license "Apache-2.0"
 
   url "https://github.com/peterfriese/Lickable/releases/download/v#{version}/lickable-#{version}-macos-universal.tar.gz"
-  sha256 "REPLACE_WITH_RELEASE_SHA256"
+  sha256 "b17ba54d24a0f12d032d568cfb0849e5211e39dcc0b8dfc6f6fa4d000dfe12f6"
 
   depends_on :macos
 
