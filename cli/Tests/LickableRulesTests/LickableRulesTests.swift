@@ -1058,4 +1058,177 @@ struct LickableRulesTests {
         """
         #expect(!ruleIDs(in: thumbnailRowExempt, project: project(duo: true)).contains("LK-D02"))
     }
+
+    @Test("SheetFormWithoutNavStackRule (LK-K03) flags modal Form presentations and standalone sheet views while exempting NavigationStack and non-sheet views")
+    func sheetFormWithoutNavStackCases() {
+        let standaloneSheetStruct = """
+        import SwiftUI
+        struct EditNoteSheet: View {
+            @State private var title = ""
+            var body: some View {
+                Form {
+                    TextField("Title", text: $title)
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: standaloneSheetStruct).contains("LK-K03"))
+
+        let presentationDetentsView = """
+        import SwiftUI
+        struct QuickAddView: View {
+            @State private var title = ""
+            var body: some View {
+                Form {
+                    TextField("Title", text: $title)
+                }
+                .presentationDetents([.medium, .large])
+            }
+        }
+        """
+        #expect(ruleIDs(in: presentationDetentsView).contains("LK-K03"))
+
+        let sheetWithOnDismissAndContent = """
+        import SwiftUI
+        struct HostView: View {
+            @State private var isPresented = false
+            var body: some View {
+                Button("Open") { isPresented = true }
+                    .sheet(isPresented: $isPresented) {
+                        print("dismissed")
+                    } content: {
+                        Form {
+                            Text("Edit")
+                        }
+                    }
+            }
+        }
+        """
+        #expect(ruleIDs(in: sheetWithOnDismissAndContent).contains("LK-K03"))
+
+        let fullScreenCoverWithSameFileView = """
+        import SwiftUI
+        struct HostView: View {
+            @State private var isPresented = false
+            var body: some View {
+                Button("Open") { isPresented = true }
+                    .fullScreenCover(isPresented: $isPresented) {
+                        ComposerFormView()
+                    }
+            }
+        }
+        struct ComposerFormView: View {
+            var body: some View {
+                Form {
+                    Text("Compose")
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: fullScreenCoverWithSameFileView).contains("LK-K03"))
+
+        let nestedSheetDoesNotHideOuterForm = """
+        import SwiftUI
+        struct HostView: View {
+            @State private var showOuter = false
+            @State private var showInner = false
+            var body: some View {
+                Button("Open") { showOuter = true }
+                    .sheet(isPresented: $showOuter) {
+                        Form {
+                            Button("More") { showInner = true }
+                        }
+                        .sheet(isPresented: $showInner) {
+                            NavigationStack {
+                                Text("Details")
+                            }
+                        }
+                    }
+            }
+        }
+        """
+        #expect(ruleIDs(in: nestedSheetDoesNotHideOuterForm).contains("LK-K03"))
+
+        let wrappedSheetStructExempt = """
+        import SwiftUI
+        struct EditNoteSheet: View {
+            @State private var title = ""
+            var body: some View {
+                NavigationStack {
+                    formContent
+                        .navigationTitle("Edit Note")
+                }
+                .interactiveDismissDisabled(!title.isEmpty)
+            }
+            private var formContent: some View {
+                Form {
+                    TextField("Title", text: $title)
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: wrappedSheetStructExempt).contains("LK-K03"))
+
+        let callerWrappedSheetExempt = """
+        import SwiftUI
+        struct HostView: View {
+            @State private var isPresented = false
+            var body: some View {
+                Button("Open") { isPresented = true }
+                    .sheet(isPresented: $isPresented) {
+                        NavigationStack {
+                            EditNoteSheet()
+                        }
+                    }
+            }
+        }
+        struct EditNoteSheet: View {
+            var body: some View {
+                Form {
+                    Text("Edit")
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: callerWrappedSheetExempt).contains("LK-K03"))
+
+        let pushedSettingsFormWithChildSheetExempt = """
+        import SwiftUI
+        struct SettingsView: View {
+            @State private var showSubSheet = false
+            var body: some View {
+                Form {
+                    Button("Advanced") { showSubSheet = true }
+                }
+                .sheet(isPresented: $showSubSheet) {
+                    NavigationStack {
+                        Text("Advanced")
+                    }
+                    .presentationDetents([.medium])
+                    .interactiveDismissDisabled(true)
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: pushedSettingsFormWithChildSheetExempt).contains("LK-K03"))
+
+        let nonModalSheetCompoundExempt = """
+        import SwiftUI
+        struct BalanceSheetView: View {
+            var body: some View {
+                Form {
+                    Text("Assets")
+                }
+            }
+        }
+        struct SpreadsheetView: View {
+            var body: some View {
+                Form {
+                    Text("Cells")
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: nonModalSheetCompoundExempt).contains("LK-K03"))
+    }
 }
