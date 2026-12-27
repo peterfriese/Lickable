@@ -15,6 +15,9 @@ struct LickableCLI: AsyncParsableCommand {
             DoctorCommand.self,
             IgnoresCommand.self,
             ContextCommand.self,
+            CompareCommand.self,
+            InstallCommand.self,
+            UpdateCommand.self,
         ],
         defaultSubcommand: nil
     )

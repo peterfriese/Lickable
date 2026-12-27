@@ -11,6 +11,7 @@ let package = Package(
         .library(name: "LickableCore", targets: ["LickableCore"]),
         .library(name: "LickableDiscovery", targets: ["LickableDiscovery"]),
         .library(name: "LickableRules", targets: ["LickableRules"]),
+        .library(name: "LickableMedia", targets: ["LickableMedia"]),
     ],
     dependencies: [
         .package(url: "https://github.com/swiftlang/swift-syntax.git", from: "600.0.0"),
@@ -35,12 +36,19 @@ let package = Package(
                 .product(name: "SwiftParser", package: "swift-syntax"),
             ]
         ),
+        .target(
+            name: "LickableMedia",
+            dependencies: [
+                "LickableCore"
+            ]
+        ),
         .executableTarget(
             name: "LickableCLI",
             dependencies: [
                 "LickableCore",
                 "LickableDiscovery",
                 "LickableRules",
+                "LickableMedia",
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
             ]
         ),
@@ -55,6 +63,10 @@ let package = Package(
         .testTarget(
             name: "LickableRulesTests",
             dependencies: ["LickableRules", "LickableCore"]
+        ),
+        .testTarget(
+            name: "LickableMediaTests",
+            dependencies: ["LickableMedia", "LickableCore"]
         ),
     ]
 )

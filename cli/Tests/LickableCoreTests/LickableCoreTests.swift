@@ -163,4 +163,65 @@ struct LickableCoreTests {
         let occurrences = gitignoreContents.components(separatedBy: ".lickable/env.json").count - 1
         #expect(occurrences == 1)
     }
+
+    @Test("HarnessInstaller detects and installs across Antigravity, Claude, Cursor, Codex, and OpenCode")
+    func multiHarnessInstaller() throws {
+        let tmpHome = FileManager.default.temporaryDirectory
+            .appendingPathComponent("lickable-home-\(UUID().uuidString)")
+        let tmpSource = FileManager.default.temporaryDirectory
+            .appendingPathComponent("lickable-src-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: tmpHome.appendingPathComponent(".gemini"), withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: tmpHome.appendingPathComponent(".claude"), withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: tmpHome.appendingPathComponent(".cursor"), withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: tmpHome.appendingPathComponent(".codex"), withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: tmpHome.appendingPathComponent(".config/opencode"), withIntermediateDirectories: true)
+
+        try FileManager.default.createDirectory(at: tmpSource.appendingPathComponent("skills/lickable"), withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: tmpSource.appendingPathComponent("rules"), withIntermediateDirectories: true)
+        try "# Lickable".write(to: tmpSource.appendingPathComponent("skills/lickable/SKILL.md"), atomically: true, encoding: .utf8)
+        try "# Rules".write(to: tmpSource.appendingPathComponent("rules/AGENTS.md"), atomically: true, encoding: .utf8)
+
+        defer {
+            try? FileManager.default.removeItem(at: tmpHome)
+            try? FileManager.default.removeItem(at: tmpSource)
+        }
+
+        let detected = HarnessInstaller.detectHarnesses(homeDirectory: tmpHome.path)
+        #expect(Set(detected) == Set(AgentHarness.allCases))
+
+        let dryReport = try HarnessInstaller.install(
+            sourceRoot: tmpSource.path,
+            harnesses: detected,
+            homeDirectory: tmpHome.path,
+            mode: .symlink,
+            dryRun: true
+        )
+        #expect(dryReport.actions.allSatisfy { $0.status == "planned" })
+        #expect(!FileManager.default.fileExists(atPath: "\(tmpHome.path)/.claude/skills/lickable"))
+
+        let liveReport = try HarnessInstaller.install(
+            sourceRoot: tmpSource.path,
+            harnesses: detected,
+            homeDirectory: tmpHome.path,
+            mode: .symlink,
+            dryRun: false
+        )
+        #expect(liveReport.actions.count == 5)
+        #expect(FileManager.default.fileExists(atPath: "\(tmpHome.path)/.gemini/config/plugins/lickable/skills/lickable/SKILL.md"))
+        #expect(FileManager.default.fileExists(atPath: "\(tmpHome.path)/.claude/skills/lickable/SKILL.md"))
+        #expect(FileManager.default.fileExists(atPath: "\(tmpHome.path)/.cursor/skills/lickable/SKILL.md"))
+        #expect(FileManager.default.fileExists(atPath: "\(tmpHome.path)/.cursor/rules/lickable.mdc"))
+        #expect(FileManager.default.fileExists(atPath: "\(tmpHome.path)/.agents/skills/lickable/SKILL.md"))
+        #expect(FileManager.default.fileExists(atPath: "\(tmpHome.path)/.config/opencode/skills/lickable/SKILL.md"))
+
+        // Idempotent re-run (update)
+        let rerun = try HarnessInstaller.install(
+            sourceRoot: tmpSource.path,
+            harnesses: detected,
+            homeDirectory: tmpHome.path,
+            mode: .copy,
+            dryRun: false
+        )
+        #expect(rerun.actions.count == 5)
+    }
 }

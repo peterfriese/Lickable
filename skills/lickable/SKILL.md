@@ -86,7 +86,8 @@ Read **only** the reference playbook(s) needed for the requested pass. Never loa
 ### Verify
 | Command | Load First | Supporting Reference |
 | :--- | :--- | :--- |
-| **`compare`** — live Simulator A/B visual comparison with paired screenshots and tradeoff review | `references/compare.md` | `references/craft-principles.md` |
+| **`compare`** — live Simulator A/B visual comparison via native CoreGraphics contact sheets + HTML gallery | `references/compare.md` | `scripts/lickable compare`, `references/craft-principles.md` |
+| **`live`** — temporary `#if DEBUG` in-app SwiftUI variant switcher with clean automatic teardown | `references/live.md` | `references/compare.md` |
 
 ---
 
