@@ -1629,4 +1629,164 @@ struct LickableRulesTests {
         """
         #expect(!ruleIDs(in: cleanExemptions).contains("LK-R01"))
     }
+
+    @Test("CenteredMediaRowRule LK-T01 flags centered leading-media rows outside List/ForEach while exempting top-aligned, trailing-accessory, toolbar, and single-line rows")
+    func centeredMediaRowRuleCoverage() {
+        let standaloneAndContainerRows = """
+        import SwiftUI
+
+        struct StandaloneCardRow: View {
+            var body: some View {
+                HStack(alignment: .center) {
+                    Image(systemName: "doc.text")
+                        .resizable()
+                        .frame(width: 48, height: 64)
+                    VStack(alignment: .leading) {
+                        Text("Long article headline that wraps across multiple lines")
+                        Text("Subtitle summary")
+                    }
+                }
+            }
+        }
+
+        struct AsyncScrollRow: View {
+            let url = URL(string: "https://example.com/thumb.png")
+            var body: some View {
+                ScrollView {
+                    LazyVStack {
+                        HStack(spacing: 12) {
+                            AsyncImage(url: url) { image in
+                                image.resizable()
+                            } placeholder: {
+                                ProgressView()
+                            }
+                            .frame(width: 56, height: 56)
+
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Podcast Episode")
+                                Label("38 min", systemImage: "clock")
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        struct ZStackArtworkRow: View {
+            var body: some View {
+                HStack {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 8).fill(.blue.opacity(0.15))
+                        Image(systemName: "waveform")
+                    }
+                    .frame(width: 44, height: 44)
+                    VStack(alignment: .leading) {
+                        Text("Audio Note")
+                        HStack {
+                            Text("Today")
+                            Text("2:14")
+                        }
+                    }
+                }
+            }
+        }
+        """
+        let findings = RuleEngine().scanSource(
+            standaloneAndContainerRows,
+            fileName: "MediaRows.swift",
+            project: project()
+        ).findings.filter { $0.ruleID == "LK-T01" }
+        #expect(findings.count == 3)
+
+        let cleanRows = """
+        import SwiftUI
+
+        struct CleanMediaRows: View {
+            let isOnline: Bool
+            var body: some View {
+                VStack {
+                    // Explicitly top-aligned media row wrapped in an outer centered HStack
+                    HStack {
+                        HStack(alignment: .top, spacing: 12) {
+                            Image(systemName: "doc.text")
+                            VStack(alignment: .leading) {
+                                Text("Headline")
+                                Text("Subtitle")
+                            }
+                        }
+                        Spacer()
+                        Button("Open") {}
+                    }
+
+                    // Baseline-aligned media row
+                    HStack(alignment: .firstTextBaseline) {
+                        Image(systemName: "star")
+                        VStack(alignment: .leading) {
+                            Text("Headline")
+                            Text("Subtitle")
+                        }
+                    }
+
+                    // Disclosure row with trailing chevron (no leading media)
+                    HStack {
+                        VStack(alignment: .leading) {
+                            Text("Account Settings")
+                            Text("Manage notifications and privacy")
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                    }
+
+                    // Single-line mutually exclusive conditional inside VStack
+                    HStack {
+                        Image(systemName: "wifi")
+                        VStack(alignment: .leading) {
+                            if isOnline {
+                                Text("Connected")
+                            } else {
+                                Text("Offline")
+                            }
+                        }
+                    }
+
+                    // Leading action Button (not artwork thumbnail)
+                    HStack {
+                        Button {
+                        } label: {
+                            Image(systemName: "play.fill")
+                        }
+                        VStack(alignment: .leading) {
+                            Text("Track Name")
+                            Text("Artist Name")
+                        }
+                    }
+
+                    // Two side-by-side VStack columns
+                    HStack {
+                        VStack {
+                            Image(systemName: "photo")
+                            Text("Caption")
+                        }
+                        VStack {
+                            Text("Title")
+                            Text("Subtitle")
+                        }
+                    }
+                }
+                .toolbar {
+                    ToolbarItem(placement: .principal) {
+                        HStack {
+                            Image(systemName: "folder")
+                            VStack {
+                                Text("Inbox")
+                                Text("12 messages")
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: cleanRows).contains("LK-T01"))
+    }
 }
