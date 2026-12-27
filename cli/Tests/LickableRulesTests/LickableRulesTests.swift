@@ -625,4 +625,61 @@ struct LickableRulesTests {
         let visionFindings = ruleIDs(in: visionSource, project: visionProj)
         #expect(Set(["LK-VIS01", "LK-VIS02", "LK-VIS03"]).isSubset(of: visionFindings))
     }
+
+    @Test("LK-A01 resolves stored, computed, and local columns bindings while allowing adaptive columns")
+    func fixedColumnGridResolvesBindings() {
+        let fixedStored = """
+        import SwiftUI
+        struct FixedStoredGrid: View {
+            private let columns = [GridItem(.fixed(160)), GridItem(.fixed(160))]
+            var body: some View {
+                LazyVGrid(columns: columns) {
+                    Text("Card")
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: fixedStored).contains("LK-A01"))
+
+        let fixedComputed = """
+        import SwiftUI
+        struct FixedComputedGrid: View {
+            private var columns: [GridItem] {
+                Array(repeating: GridItem(.flexible()), count: 3)
+            }
+            var body: some View {
+                LazyVGrid(columns: self.columns) {
+                    Text("Card")
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: fixedComputed).contains("LK-A01"))
+
+        let fixedLocal = """
+        import SwiftUI
+        struct FixedLocalGrid: View {
+            var body: some View {
+                let cols: [GridItem] = [.init(.fixed(120)), .init(.fixed(120))]
+                LazyVGrid(columns: cols) {
+                    Text("Card")
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: fixedLocal).contains("LK-A01"))
+
+        let adaptiveStored = """
+        import SwiftUI
+        struct AdaptiveStoredGrid: View {
+            private let columns = [GridItem(.adaptive(minimum: 180), spacing: 16)]
+            var body: some View {
+                LazyVGrid(columns: columns) {
+                    Text("Card")
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: adaptiveStored).contains("LK-A01"))
+    }
 }
