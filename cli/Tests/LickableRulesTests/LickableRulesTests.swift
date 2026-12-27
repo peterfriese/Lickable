@@ -2710,4 +2710,74 @@ struct LickableRulesTests {
             )
         }
     }
+
+    @Test("LK-X06 detects uncombined 4+ element row/card stacks and Card/Row structs while exempting grouped rows and structural screen stacks")
+    func uncombinedComplexRowRuleCoverage() {
+        let inlineUncombinedRow = """
+        import SwiftUI
+        struct ReportFeedView: View {
+            var body: some View {
+                VStack {
+                    HStack {
+                        Image(systemName: "doc")
+                        Text("Quarterly Report")
+                        Text("Updated today")
+                        Text("42 pages")
+                    }
+                    .onTapGesture {}
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: inlineUncombinedRow).contains("LK-X06"))
+
+        let cardStructFourElements = """
+        import SwiftUI
+        struct SummaryCard: View {
+            var body: some View {
+                HStack {
+                    Image(systemName: "chart.bar")
+                    VStack(alignment: .leading) {
+                        Text("Revenue")
+                        Text("$12,400")
+                        Text("+8% MoM")
+                    }
+                }
+            }
+        }
+        """
+        #expect(ruleIDs(in: cardStructFourElements).contains("LK-X06"))
+
+        let groupedInlineRow = """
+        import SwiftUI
+        struct CleanReportFeedView: View {
+            var body: some View {
+                VStack {
+                    HStack {
+                        Image(systemName: "doc")
+                        Text("Quarterly Report")
+                        Text("Updated today")
+                        Text("42 pages")
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: groupedInlineRow).contains("LK-X06"))
+
+        let smallThreeElementRow = """
+        import SwiftUI
+        struct CompactRowView: View {
+            var body: some View {
+                HStack {
+                    Image(systemName: "doc")
+                    Text("Title")
+                    Text("Subtitle")
+                }
+            }
+        }
+        """
+        #expect(!ruleIDs(in: smallThreeElementRow).contains("LK-X06"))
+    }
 }
