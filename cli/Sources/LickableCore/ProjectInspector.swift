@@ -286,9 +286,19 @@ public enum ProjectInspector {
                     rationale: dict["rationale"] ?? ""
                 )
             }
+            let soulBlend: [SoulBlendEntry] = (fm.objectLists["soul_blend"] ?? []).compactMap { dict in
+                guard let id = dict["id"], !id.isEmpty else { return nil }
+                let weight = dict["weight"].flatMap(Double.init) ?? 0.25
+                let role = dict["role"].flatMap { $0.isEmpty ? nil : $0 }
+                return SoulBlendEntry(id: id, weight: weight, role: role)
+            }
+            let rawSoul = fm.scalars["soul"]?.trimmingCharacters(in: .whitespacesAndNewlines)
+            let normalizedSoul = (rawSoul?.isEmpty == false) ? rawSoul : nil
             return BrandContract(
                 filePath: url.path,
                 cupertinoNeighbors: fm.lists["cupertino_neighbors"] ?? [],
+                soul: normalizedSoul,
+                soulBlend: soulBlend,
                 accentColor: fm.scalars["accent_color"],
                 typographyDesign: fm.scalars["typography_design"],
                 signatureMoments: moments

@@ -128,9 +128,23 @@ public struct ProductContract: Sendable, Equatable, Codable {
     }
 }
 
+public struct SoulBlendEntry: Sendable, Equatable, Codable {
+    public let id: String
+    public let weight: Double
+    public let role: String?
+
+    public init(id: String, weight: Double, role: String? = nil) {
+        self.id = id
+        self.weight = weight
+        self.role = role
+    }
+}
+
 public struct BrandContract: Sendable, Equatable, Codable {
     public let filePath: String
     public let cupertinoNeighbors: [String]
+    public let soul: String?
+    public let soulBlend: [SoulBlendEntry]
     public let accentColor: String?
     public let typographyDesign: String?
     public let signatureMoments: [SignatureMoment]
@@ -138,12 +152,16 @@ public struct BrandContract: Sendable, Equatable, Codable {
     public init(
         filePath: String,
         cupertinoNeighbors: [String] = [],
+        soul: String? = nil,
+        soulBlend: [SoulBlendEntry] = [],
         accentColor: String? = nil,
         typographyDesign: String? = nil,
         signatureMoments: [SignatureMoment] = []
     ) {
         self.filePath = filePath
         self.cupertinoNeighbors = cupertinoNeighbors
+        self.soul = soul
+        self.soulBlend = soulBlend
         self.accentColor = accentColor
         self.typographyDesign = typographyDesign
         self.signatureMoments = signatureMoments

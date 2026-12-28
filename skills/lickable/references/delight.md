@@ -12,7 +12,7 @@ Use `lickable delight` to elevate an app from "cleanly native" to **genuinely un
 
 ## Pre-Flight: Verify the Signature Budget
 
-1. Read `BRAND.md` (`scripts/lickable context`). Identify the exact 1–2 `signature_moments` and their owning Swift files.
+1. Read `BRAND.md` (`scripts/lickable context`). Identify the exact 1–2 `signature_moments`, their owning Swift files, and any active **Soul** (load `scripts/lickable soul show <id>` for authentic Signature Moment archetypes and anti-caricature guardrails).
 2. If the user asks to elevate a screen that is *not* a documented Signature Moment, either confirm they want to designate it as one (staying within the max-2 budget) or route them to `lickable polish` / `lickable feel`.
 
 ---

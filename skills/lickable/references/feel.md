@@ -3,7 +3,7 @@
 Use `lickable feel` to make interactions feel unmistakably tactile and responsive — fluid Apple springs, continuous numeric/state transitions, purposeful haptics, and full `Reduce Motion` parity — without ever becoming bouncy, slow, or distracting.
 
 > **Authoritative Apple Resource Routing:**
-> 1. If `swiftui-specialist` is installed, defer `@Animatable` macro details and animation invalidation best practices to it.
+> 1. If `swiftui-specialist` is installed, defer `@Animatable` macro details and animation invalidation best practices to it. If `BRAND.md` declares a **Soul**, align spring curves and `.sensoryFeedback` posture with its `feel` guidance (`scripts/lickable soul show <id>`).
 > 2. Consult Apple HIG: `developer.apple.com/tutorials/data/design/human-interface-guidelines/motion.md` and `playing-haptics.md`.
 
 ---

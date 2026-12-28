@@ -40,6 +40,7 @@ Present a crisp 10-line summary of what exists in code today, highlighting:
 
 ## Step 3: Write or Update `BRAND.md` (and `PRODUCT.md` if Missing)
 
-- Use the structured YAML frontmatter templates defined in `references/init.md` (`schema_version: 1`, `cupertino_neighbors`, `accent_color`, `typography_design`, `signature_moments`).
+- Use the structured YAML frontmatter templates defined in `references/init.md` (`schema_version: 1`, `cupertino_neighbors`, optional `soul`, `accent_color`, `typography_design`, `signature_moments`).
+- Optionally extract the app's observed design philosophy into a reusable Original Soul (`.lickable/souls/<id>.md` or `--global`) via `references/soul.md`.
 - Keep `BRAND.md` **under ~100 lines**, timeless, and free of brittle pixel measurements or screen checklists.
 - Run `scripts/lickable context` afterward to confirm the CLI parses every frontmatter field cleanly.

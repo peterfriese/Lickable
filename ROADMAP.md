@@ -386,6 +386,20 @@ Instead of a rigid single priority list, playbooks route each verification step 
 
 ---
 
+### Milestone 6 — `v1.2.0`: Design Souls (Standards, Blends & Custom Originals) ✅ *(Shipped)*
+**Goal:** Pair Lickable's deterministic rule packs (**Licks**) with intentional aesthetic philosophy (**Soul**) — giving every SwiftUI app an unmistakable Layer B identity without ever violating Layer A (the Cupertino Craft Floor).
+
+- **12 Built-In Designer Standards (`skills/lickable/souls/*.md`):**
+  - **Jony Ive** (Apple, LoveFrom), **Dieter Rams** (Braun, Vitsœ), **Ludwig Mies van der Rohe** (Bauhaus, IIT), **Matias Duarte** (Danger, Palm, Google), **Susan Kare** (Apple Macintosh, NeXT), **Massimo Vignelli** (Unimark, Vignelli Associates), **Kenya Hara** (MUJI, Nippon Design Center), **Jesper Kouthoofd** (Teenage Engineering), **Edward Tufte** (Yale, Graphics Press), **Bill Atkinson** (Apple), **Charles & Ray Eames** (Herman Miller, Vitra), and **Don Norman** (Apple Fellow, Nielsen Norman Group).
+  - Each profile documents companies & iconic works, 5 normalized design axes, SwiftUI defaults, pass-specific guidance, Signature Moment archetypes, Anti-Caricature Guardrails, and a 3-question Critique Lens.
+- **Custom Originals & Blends (`references/soul.md` + `BRAND.md`):**
+  - Users can apply any Standard, blend two influences with explicit layer ownership (`soul_blend:`), or compose/extract reusable **Originals** in `.lickable/souls/` (team-shared) or `~/.config/lickable/souls/` (personal global house style).
+- **Swift CLI & Playbook Integration (`lickable soul` + `LickableCore`):**
+  - Added `SoulCatalog` with Project > Global > Standard > Embedded precedence, nested YAML map support in `FrontmatterParser`, `BRAND.md` `soul` / `soul_blend` parsing & safe upsert, `lickable context` Soul reporting, and `lickable soul list|show|use|blend|compose|validate`.
+  - Wired progressive-disclosure Soul hooks across `init`, `shape`, `palette`, `typeset`, `feel`, `delight`, `distill`, `clarify`, `document`, `critique`, `compare`, and `live`.
+
+---
+
 ## Summary of Immediate Next Actions (Start of M1)
 
 1. Generalize `rules/AGENTS.md`, `SKILL.md`, and existing playbooks to remove PageOne over-fitting, gate iOS 26+ & iPhone Duo cleanly, and add the 3-tier Apple HIG / Xcode `.md` routing section.

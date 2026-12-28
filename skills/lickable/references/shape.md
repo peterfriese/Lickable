@@ -10,7 +10,7 @@ Use `lickable shape` **before writing SwiftUI views** for a new feature, screen,
 
 ## Pre-Flight
 
-1. Run `scripts/lickable context` (or inspect `PRODUCT.md` & `BRAND.md`) to confirm `min_ios_version`, `targets_ipad`, `targets_iphone_duo`, `offline_posture`, Cupertino Neighbors, and Signature Moments.
+1. Run `scripts/lickable context` (or inspect `PRODUCT.md` & `BRAND.md`) to confirm `min_ios_version`, `targets_ipad`, `targets_iphone_duo`, `offline_posture`, Cupertino Neighbors, active **Soul** (if declared, check its `shape` guidance via `scripts/lickable soul show <id>`), and Signature Moments.
 2. State the single primary user job this screen/flow accomplishes in one sentence.
 
 ---

@@ -23,6 +23,7 @@ Native does **not** mean generic. Apple's own flagship apps (Books, Music, Journ
 4. **Tactile Motion & Haptics:** Purposeful `.sensoryFeedback(...)`, continuous interactive gestures, fluid spring curves, and `.contentTransition(.numericText())`.
 5. **Empty States & Copy Voice:** Warm, concise, domain-authentic `ContentUnavailableView` states and microcopy that speaks like a thoughtful human, never a corporate tooltip.
 6. **1–2 Signature Moments:** Every memorable app has at most one or two bespoke hero moments (e.g., an atmospheric Now Playing canvas, a tactile workout ring summary, an interactive route map card, or a live audio waveform). Document them explicitly in `BRAND.md` so audits protect them while keeping surrounding chrome canonical.
+7. **Design Soul (Optional Aesthetic Philosophy):** A project may declare a **Soul** in `BRAND.md` — choosing from 12 built-in designer **Standards** (Ive, Rams, Mies, Duarte, Kare, Vignelli, Hara, Kouthoofd, Tufte, Atkinson, Eames, Norman), blending two, or defining a custom **Original** (`references/soul.md`). A Soul guides every Layer B choice while strictly honoring Layer A and refusing visual caricature.
 
 ---
 

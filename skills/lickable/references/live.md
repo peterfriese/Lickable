@@ -8,7 +8,7 @@ Use `lickable live` when static screenshots aren't enough — e.g., when compari
 
 ## Step 1: Define 2–3 Clean Variants
 
-Keep every variant scoped to a single screen or component (e.g., `Variant A: Current`, `Variant B: Editorial Serif`, `Variant C: Compact Density`). Never mix unrelated structural refactors into a live comparison.
+Keep every variant scoped to a single screen or component (e.g., `Variant A: Current`, `Variant B: Editorial Serif`, `Variant C: Compact Density` — or auditioning 2–3 **Design Souls** such as `Dieter Rams` vs. `Matias Duarte` vs. `Susan Kare` via `references/soul.md`). Never mix unrelated structural refactors into a live comparison.
 
 ## Step 2: Drop In the Temporary `#if DEBUG` Variant Harness
 

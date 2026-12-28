@@ -12,6 +12,7 @@ struct LickableCLI: AsyncParsableCommand {
             DetectCommand.self,
             ContrastCommand.self,
             LicksCommand.self,
+            SoulCommand.self,
             DoctorCommand.self,
             IgnoresCommand.self,
             ContextCommand.self,

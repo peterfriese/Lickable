@@ -6,7 +6,8 @@
 
 - **Deployment-Target Aware Floor:** Base native craft rules apply from **iOS 17/18+** upward. **Liquid Glass** rules auto-enable on **iOS 26+**, **iPhone Duo** rules activate when opted in via `PRODUCT.md`, and **macOS / watchOS / visionOS** platform Licks auto-enable when detected in `.xcodeproj`, `Package.swift`, or `PRODUCT.md`.
 - **Swift-Native CLI (`cli/`):** Single-pass `swift-syntax` AST engine (**65 rules across 9 composable Licks**), Asset Catalog WCAG 2.1 contrast engine, CoreGraphics/CoreText A/B contact sheet compositor + single-file HTML gallery, concurrent modular tool discovery (`lickable doctor`), SARIF 2.1.0 output, and multi-harness installer (`lickable install`).
-- **Roadmap:** See [ROADMAP.md](./ROADMAP.md) (M1–M4 complete!).
+- **Licks & Soul:** **65 deterministic AST/contrast rules across 9 composable Licks** enforce Layer A (the Cupertino Craft Floor), while **12 built-in Designer Souls (Standards)** — Jony Ive, Dieter Rams, Mies van der Rohe, Matias Duarte, Susan Kare, Massimo Vignelli, Kenya Hara, Jesper Kouthoofd, Edward Tufte, Bill Atkinson, Charles & Ray Eames, and Don Norman — plus **blends** and custom **Originals** shape Layer B (authored identity).
+- **Roadmap:** See [ROADMAP.md](./ROADMAP.md) (M1–M6 complete!).
 
 ---
 
@@ -53,6 +54,7 @@ swift build --package-path cli -c release
 | `lickable detect [path]` | Single-pass `swift-syntax` AST + Asset Catalog scanner (**65 rules across 9 composable Licks**). Supports `--format markdown\|json\|sarif`, `--severity`, `--strict`, `--ios-version`, `--licks`, `--include-tests`, `--include-previews`, `--self-test`. |
 | `lickable contrast [path]` | Parses `Assets.xcassets/**/*.colorset/Contents.json` and computes WCAG 2.1 AA/AAA ratios across Light, Dark, Elevated Dark, and High Contrast against Apple semantic grounds (`--format markdown\|json`, `--min-ratio`, `--strict`). |
 | `lickable licks [path]` | Lists all 9 composable **Licks** (`core-ios`, `liquid-glass`, `iphone-duo`, `accessibility`, `restraint`, `asset-contrast`, `macos`, `watchos`, `visionos`), active status, and included rules. |
+| `lickable soul [list\|show\|use\|blend\|compose\|validate]` | Browse **12 built-in designer Standards** and custom **Originals**, inspect full SwiftUI defaults & anti-caricature guardrails, apply or blend Souls in `BRAND.md`, scaffold custom project/global Originals, and validate Soul files. |
 | `lickable doctor [path]` | Runs 10 concurrent modular `ToolProbe`s (Xcode, `AdditionalDocumentation`, iOS/watchOS/visionOS Simulators, FlowDeck, RocketSim, PhoneRig MCP, Xcode MCP, Sosumi, cooperating Apple skills, Swift linters + custom `.lickable/probes.json`). Supports `--json` and `--write-env`. |
 | `lickable ignores [list\|add\|verify\|prune]` | Manages structured suppressions in `.lickable/ignores.json` with required rationale and optional `BRAND.md` Signature Moment link, plus AST-backed stale-ignore pruning. |
 | `lickable context [path]` | Emits a token-efficient project + adapter summary (`PRODUCT.md` + `BRAND.md` frontmatter + platforms + active Licks + available tools) for AI coding sessions. |
@@ -62,11 +64,11 @@ swift build --package-path cli -c release
 
 ---
 
-## Full Playbook Vocabulary (22 Playbooks + 3 Platform Overlays)
+## Full Playbook Vocabulary (23 Playbooks + 12 Designer Souls + 3 Platform Overlays)
 
 | Lifecycle | Commands |
 | :--- | :--- |
-| **Setup** | `init`, `document`, `doctor`, `licks`, `ignores`, `context` |
+| **Setup** | `init`, `soul`, `document`, `doctor`, `licks`, `ignores`, `context` |
 | **Plan** | `shape` |
 | **Review** | `audit`, `critique` |
 | **Refine** | `distill`, `clarify`, `onboard`, `extract`, `palette`, `typeset`, `glass`, `adapt`, `feel`, `delight`, `optimize`, `polish`, `harden`, `surfaces` |
@@ -111,7 +113,8 @@ Lickable/
 └── skills/
     └── lickable/
         ├── SKILL.md
-        ├── references/           # 22 lifecycle playbooks + platforms/{macos,watchos,visionos}.md
+        ├── references/           # 23 lifecycle playbooks + platforms/{macos,watchos,visionos}.md
+        ├── souls/                # 12 built-in Designer Standard Souls (Ive, Rams, Mies, Duarte, …)
         └── scripts/
             └── lickable          # Self-bootstrapping universal macOS shim
 ```

@@ -3,7 +3,7 @@
 Use `lickable palette` to audit and tune an app's colors across **Light**, **Dark**, **Elevated Dark** (sheets/popovers), and **Increased Contrast** — grounded in exact mathematical WCAG 2.1 contrast ratios from `Assets.xcassets`.
 
 > **Authoritative Apple Resource Routing:**
-> 1. Run `scripts/lickable contrast "<project_root>"` first for exact Asset Catalog WCAG AA/AAA ratios.
+> 1. Run `scripts/lickable contrast "<project_root>"` first for exact Asset Catalog WCAG AA/AAA ratios, and check `BRAND.md` for an active **Soul** (`scripts/lickable soul show <id>`) to align accent strategy (`palette` guidance) without breaking WCAG AA.
 > 2. Consult Apple HIG: `developer.apple.com/tutorials/data/design/human-interface-guidelines/color.md`, `dark-mode.md`, `accessibility.md`.
 
 ---

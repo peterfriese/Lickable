@@ -3,7 +3,7 @@
 Use `lickable clarify` to sharpen every visible and spoken word in a screen or flow — button titles, navigation titles, alerts, empty states, VoiceOver labels, and String Catalog localization hygiene.
 
 > **Authoritative Apple Resource Routing:**
-> 1. Load `swiftui-specialist` (localization reference) if installed.
+> 1. Load `swiftui-specialist` (localization reference) if installed. If `BRAND.md` declares a **Soul**, match its `clarify` voice guidance (`scripts/lickable soul show <id>`).
 > 2. Consult Apple HIG: `developer.apple.com/tutorials/data/design/human-interface-guidelines/writing.md`, `alerts.md`, `action-sheets.md`, `inclusion.md`.
 
 ---

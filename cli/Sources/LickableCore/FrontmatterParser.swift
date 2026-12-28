@@ -4,15 +4,18 @@ public struct ParsedFrontmatter: Sendable, Equatable {
     public var scalars: [String: String]
     public var lists: [String: [String]]
     public var objectLists: [String: [[String: String]]]
+    public var maps: [String: [String: String]]
 
     public init(
         scalars: [String: String] = [:],
         lists: [String: [String]] = [:],
-        objectLists: [String: [[String: String]]] = [:]
+        objectLists: [String: [[String: String]]] = [:],
+        maps: [String: [String: String]] = [:]
     ) {
         self.scalars = scalars
         self.lists = lists
         self.objectLists = objectLists
+        self.maps = maps
     }
 
     public func bool(for key: String) -> Bool? {
@@ -22,6 +25,11 @@ public struct ParsedFrontmatter: Sendable, Equatable {
         case "false", "no", "0": return false
         default: return nil
         }
+    }
+
+    public func int(for key: String) -> Int? {
+        guard let raw = scalars[key] else { return nil }
+        return Int(raw.trimmingCharacters(in: .whitespaces))
     }
 }
 
@@ -44,21 +52,28 @@ public enum FrontmatterParser {
         var currentObject: [String: String]?
         var currentObjects: [[String: String]] = []
         var currentSimpleList: [String] = []
+        var currentBlockHasListItems = false
 
         func flushBlock() {
             guard let key = currentBlockKey else { return }
-            if let obj = currentObject, !obj.isEmpty {
-                currentObjects.append(obj)
+            if currentBlockHasListItems {
+                if let obj = currentObject, !obj.isEmpty {
+                    currentObjects.append(obj)
+                    currentObject = nil
+                }
+                if !currentObjects.isEmpty {
+                    result.objectLists[key] = currentObjects
+                    currentObjects = []
+                } else if !currentSimpleList.isEmpty {
+                    result.lists[key] = currentSimpleList
+                    currentSimpleList = []
+                }
+            } else if let obj = currentObject, !obj.isEmpty {
+                result.maps[key] = obj
                 currentObject = nil
             }
-            if !currentObjects.isEmpty {
-                result.objectLists[key] = currentObjects
-                currentObjects = []
-            } else if !currentSimpleList.isEmpty {
-                result.lists[key] = currentSimpleList
-                currentSimpleList = []
-            }
             currentBlockKey = nil
+            currentBlockHasListItems = false
         }
 
         for rawLine in yamlLines {
@@ -89,6 +104,7 @@ public enum FrontmatterParser {
                 }
             } else if currentBlockKey != nil {
                 if trimmed.hasPrefix("- ") {
+                    currentBlockHasListItems = true
                     let afterDash = String(trimmed.dropFirst(2)).trimmingCharacters(in: .whitespaces)
                     if let colonIdx = afterDash.firstIndex(of: ":") {
                         if let existing = currentObject, !existing.isEmpty {
@@ -112,6 +128,19 @@ public enum FrontmatterParser {
         }
         flushBlock()
         return result
+    }
+
+    public static func body(markdown: String) -> String {
+        let normalized = markdown.replacingOccurrences(of: "\r\n", with: "\n")
+        let lines = normalized.components(separatedBy: "\n")
+        guard lines.first?.trimmingCharacters(in: .whitespaces) == "---",
+              let closingIndex = lines.dropFirst().firstIndex(where: {
+                  $0.trimmingCharacters(in: .whitespaces) == "---"
+              }) else {
+            return normalized
+        }
+        let bodyLines = lines.dropFirst(closingIndex + 1)
+        return bodyLines.joined(separator: "\n").trimmingCharacters(in: .newlines)
     }
 
     private static func stripInlineComment(_ line: String) -> String {

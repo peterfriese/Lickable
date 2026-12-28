@@ -27,6 +27,11 @@ struct ContextCommand: AsyncParsableCommand {
         let activeLicks: [String]
         let signatureMoments: [SignatureMoment]
         let cupertinoNeighbors: [String]
+        let soul: String?
+        let soulName: String?
+        let soulLineage: String?
+        let soulFilePath: String?
+        let soulBlend: [SoulBlendEntry]
         let accentColor: String?
         let typographyDesign: String?
         let hasProductContract: Bool
@@ -51,6 +56,14 @@ struct ContextCommand: AsyncParsableCommand {
             projectContext: project
         )
 
+        let resolvedSoul: SoulDefinition?
+        if let declaredSoul = project.brandContract?.soul,
+           declaredSoul.lowercased() != "pure" {
+            resolvedSoul = SoulCatalog.resolve(id: declaredSoul, projectRoot: project.rootPath)
+        } else {
+            resolvedSoul = nil
+        }
+
         let payload = ContextPayload(
             appName: project.appName,
             minIOSVersion: project.minIOSVersion.description,
@@ -62,6 +75,11 @@ struct ContextCommand: AsyncParsableCommand {
             activeLicks: activeLicks,
             signatureMoments: project.brandContract?.signatureMoments ?? [],
             cupertinoNeighbors: project.brandContract?.cupertinoNeighbors ?? [],
+            soul: project.brandContract?.soul,
+            soulName: resolvedSoul?.name,
+            soulLineage: resolvedSoul?.lineage,
+            soulFilePath: resolvedSoul?.filePath,
+            soulBlend: project.brandContract?.soulBlend ?? [],
             accentColor: project.brandContract?.accentColor,
             typographyDesign: project.brandContract?.typographyDesign,
             hasProductContract: project.productContract != nil,
@@ -89,6 +107,20 @@ struct ContextCommand: AsyncParsableCommand {
         print("- **Contracts:** PRODUCT.md (`\(payload.hasProductContract ? "present" : "missing")`) · BRAND.md (`\(payload.hasBrandContract ? "present" : "missing")`) · Ignores: `\(payload.ignoreCount)`\(payload.hasLegacyDesignMD ? " · ⚠️ legacy DESIGN.md" : "")")
         if !payload.cupertinoNeighbors.isEmpty {
             print("- **Cupertino Neighbors:** \(payload.cupertinoNeighbors.joined(separator: ", "))")
+        }
+        if let soulID = payload.soul, !soulID.isEmpty {
+            var soulSummary = "`\(soulID)`"
+            if let name = payload.soulName {
+                soulSummary += " (**\(name)**)"
+            }
+            if !payload.soulBlend.isEmpty {
+                let blendDesc = payload.soulBlend.map { "`\($0.id)` (\(Int(($0.weight * 100).rounded()))%)" }.joined(separator: ", ")
+                soulSummary += " + blend \(blendDesc)"
+            }
+            if let path = payload.soulFilePath {
+                soulSummary += " · `\(path)`"
+            }
+            print("- **Design Soul:** \(soulSummary)")
         }
         if let accent = payload.accentColor {
             print("- **Brand Tokens:** Accent `\(accent)` · Typography `\(payload.typographyDesign ?? "default")`")

@@ -16,7 +16,7 @@ Use `lickable typeset` to refine typography hierarchy, Dynamic Type scaling, rea
 - Use `@ScaledMetric(relativeTo: .body)` for custom icon badges, spacing, or leading thumbnails that should scale proportionally with text.
 
 ### 2. Authored Typography Voice (Within Native Hierarchy)
-- Pair Apple's Dynamic Type scale deliberately with `.fontDesign(.default | .serif | .rounded | .monospaced)` matching `BRAND.md`:
+- Pair Apple's Dynamic Type scale deliberately with `.fontDesign(.default | .serif | .rounded | .monospaced)` matching `BRAND.md` and any declared **Soul** (`scripts/lickable soul show <id>` → `typeset` guidance & `swiftui_defaults`):
   - `.serif` for editorial/reading titles (while keeping controls & forms in crisp SF Pro `.default`)
   - `.rounded` for friendly wellness/consumer metrics
   - `.monospaced` / `.monospacedDigit()` for code, timers, prices, and live metrics (`LK-T02`)

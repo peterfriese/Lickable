@@ -42,7 +42,8 @@ Keep the interview crisp (3–5 focused questions max, pre-filling what `lickabl
 1. **Apple Neighbor Reference:** Which 1–2 Apple flagship apps feel closest in tone and density? (e.g., *Books*, *Notes*, *Reminders*, *Mail*, *Music*, *Journal*, *Fitness*, *Freeform*, *Stocks*, *Health*).
 2. **Target Platforms & Form Factors:** Confirm minimum iOS version (e.g., iOS 18.0 vs. iOS 26.0+), whether iPad Split View / Stage Manager is targeted, and whether **iPhone Duo** is explicitly in scope.
 3. **Connectivity Posture:** Is the app `offline-first` (works locally by default; no persistent global `Offline` toolbar badges), `hybrid`, or `online-required` (honest connectivity status is user-critical)?
-4. **Brand Voice & Signature Moments (Max 2):** Confirm the single brand accent color, typography voice (`.default`, `.serif`, `.rounded`, or 1 editorial font), and at most **1–2 Signature Moments** that earn bespoke visual/tactile craft.
+4. **Design Soul (Optional):** Ask if they want to anchor the app's aesthetic in one of Lickable's **12 built-in Standards** (`jony-ive`, `dieter-rams`, `mies-van-der-rohe`, `matias-duarte`, `susan-kare`, `massimo-vignelli`, `kenya-hara`, `jesper-kouthoofd`, `edward-tufte`, `bill-atkinson`, `charles-and-ray-eames`, `don-norman`), blend two (e.g., `dieter-rams:75 susan-kare:25`), author a custom **Original** (`references/soul.md`), or keep `"pure"` Cupertino Craft Floor.
+5. **Brand Voice & Signature Moments (Max 2):** Confirm the single brand accent color, typography voice (`.default`, `.serif`, `.rounded`, `.monospaced`, or 1 editorial font), and at most **1–2 Signature Moments** that earn bespoke visual/tactile craft.
 
 ---
 
@@ -82,6 +83,11 @@ offline_posture: "offline-first" # "offline-first" | "hybrid" | "online-required
 ---
 schema_version: 1
 cupertino_neighbors: ["Notes", "Reminders"]
+soul: "pure"                   # "pure" | Standard ID (e.g. "dieter-rams") | custom Original ID
+# soul_blend:                  # optional secondary influence with explicit layer ownership
+#   - id: "susan-kare"
+#     weight: 0.25
+#     role: "iconography & empty-state warmth"
 accent_color: "AccentColor"
 typography_design: "default"   # "default" | "serif" | "rounded" | "monospaced"
 signature_moments:

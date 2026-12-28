@@ -35,7 +35,7 @@ Use `lickable distill` when a screen feels busy, heavy, noisy, or overly decorat
 - Collapse pinned bottom sheet save bars (`.safeAreaInset(edge: .bottom)`) into canonical top-bar `.confirmationAction` (`LK-S08`).
 
 ### 6. Preserve Documented Signature Moments
-- Check `BRAND.md` before deleting anything expressive. Protect the 1–2 documented Signature Moments — distill the *surrounding chrome* so those moments stand out even more.
+- Check `BRAND.md` before deleting anything expressive. Protect the 1–2 documented Signature Moments and honor the active **Soul**'s `distill` guidance (`references/soul.md`) — distill the *surrounding chrome* so those moments stand out even more.
 
 ### 7. Verify Visually Before & After
 - Capture a **Before** and **After** Simulator screenshot (Light + Dark) and summarize exactly what was removed and why every user capability remains cleanly reachable.

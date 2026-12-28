@@ -8,7 +8,7 @@ For interactive live tapping directly inside the running Simulator (scrolling, s
 
 ## When to Use `compare`
 
-- **Good fit:** Genuine craft/brand tradeoffs where both Variant A and Variant B pass the Cupertino Craft Floor.
+- **Good fit:** Genuine craft/brand tradeoffs — including auditioning two **Design Souls** side-by-side (e.g., `Dieter Rams` vs. `Matias Duarte`, see `references/soul.md`) — where both Variant A and Variant B pass the Cupertino Craft Floor.
 - **Not needed:** Clear canonical violations (e.g., hardcoded hex ground vs. semantic `List(.insetGrouped)` — just fix the violation directly).
 
 ---

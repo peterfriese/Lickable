@@ -10,7 +10,7 @@ Never score against generic web checklists (like adding inline tips, persistent 
 
 ## Inputs Before Critiquing
 
-1. Read `PRODUCT.md` and `BRAND.md` (or run `scripts/lickable context`) to confirm deployment target (`min_ios_version`), `offline_posture` (`offline-first` vs. `hybrid` vs. `online-required`), Apple neighbor references, and 1–2 Signature Moments.
+1. Read `PRODUCT.md` and `BRAND.md` (or run `scripts/lickable context`) to confirm deployment target (`min_ios_version`), `offline_posture` (`offline-first` vs. `hybrid` vs. `online-required`), Apple neighbor references, active **Soul** (if declared, load its profile via `scripts/lickable soul show <id>`), and 1–2 Signature Moments.
 2. Inspect **both** the SwiftUI source code **and** live Simulator screenshots (Light, Dark, Elevated Dark, AX Dynamic Type, plus iPad or unfolded iPhone Duo when targeted). If live screenshots aren't available yet, capture them first via the verification adapter or note clearly that the critique is code-only.
 
 ---
@@ -22,7 +22,7 @@ Score each pillar from **1** (fights the platform) to **5** (indistinguishable f
 | # | Pillar | What 5/5 Looks Like |
 | :--- | :--- | :--- |
 | 1 | **Clarity** | Instant visual hierarchy; primary content dominates; semantic Dynamic Type; crisp contrast (≥4.5:1 text, ≥3:1 controls) in Light, Dark, and Elevated Dark. |
-| 2 | **Deference** | Chrome recedes so content shines; native navigation/lists/forms carry structure; authored identity lives in accent, type voice, empty states, and 1–2 Signature Moments. |
+| 2 | **Deference** | Chrome recedes so content shines; native navigation/lists/forms carry structure; authored identity (and any declared **Soul** in `BRAND.md`) lives in accent, type voice, empty states, and 1–2 Signature Moments — zero Soul cosplay that breaks Layer A. |
 | 3 | **Materials & Liquid Glass** | *(On iOS 26+:)* Glass floats strictly over content in navigation/control layers (`GlassEffectContainer`), bare SF Symbols inside glass controls, zero stacked blurs, high-contrast media overlays. *(On iOS 17–18:)* Semantic materials and clear foreground contrast over variable media. |
 | 4 | **Direct Manipulation & Feel** | Tactile, reversible gestures (swipe actions, drag, interactive dismiss); zero-jump state transitions; purposeful `.sensoryFeedback`; responsive press states. |
 | 5 | **Adaptivity & Continuity** | Continuous reflow across compact iPhone and any targeted regular widths (iPad Split View / opt-in iPhone Duo) via `AnyLayout`, `ViewThatFits`, adaptive grids; zero `UIScreen.main`/`UIDevice` branching; safe-area clean. |
@@ -65,6 +65,9 @@ Every actionable critique item MUST have:
 #### `LK-02` [Medium · Accessibility] Move status pill below title & top-align thumbnail
 - **Where:** `EpisodeRowView.swift:24-61` (visible in AX2 screenshot)
 - **Fix:** Switch row `HStack` to `alignment: .top`, move the status pill to the bottom metadata stack, and switch badge foreground/background to solid WCAG AA contrast.
+
+### Optional Soul Coherence Check (When `BRAND.md` Declares a `soul`)
+If the project declares a `soul` (other than `"pure"`), append a brief **Soul Coherence** note answering the Soul's 3 *Critique Lens* questions and confirming zero **Anti-Caricature Guardrail** violations.
 
 ### What's Already Working (Protect These)
 - <Explicitly call out 2–3 things done well — especially `BRAND.md` Signature Moments — so subsequent polish passes don't accidentally flatten them.>
