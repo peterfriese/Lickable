@@ -247,4 +247,95 @@ struct LickableCoreTests {
         let ctx = ProjectInspector.inspect(path: tmpDir.path)
         #expect(ctx.platforms == [.ios, .ipados, .macos, .watchos, .visionos])
     }
+
+    @Test("ProjectInspector discovers monorepo xcodeproj and Package.swift up to depth 3 while skipping ignored directories")
+    func monorepoBoundedDiscovery() throws {
+        let tmpDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("lickable-monorepo-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: tmpDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: tmpDir) }
+
+        // Ignored directories should never win discovery
+        let showcaseProj = tmpDir.appendingPathComponent("showcase/Demo.xcodeproj")
+        try FileManager.default.createDirectory(at: showcaseProj, withIntermediateDirectories: true)
+        try "buildSettings = { IPHONEOS_DEPLOYMENT_TARGET = 17.0; };"
+            .write(to: showcaseProj.appendingPathComponent("project.pbxproj"), atomically: true, encoding: .utf8)
+
+        let nodeProj = tmpDir.appendingPathComponent("node_modules/Dep.xcodeproj")
+        try FileManager.default.createDirectory(at: nodeProj, withIntermediateDirectories: true)
+        try "buildSettings = { IPHONEOS_DEPLOYMENT_TARGET = 16.0; };"
+            .write(to: nodeProj.appendingPathComponent("project.pbxproj"), atomically: true, encoding: .utf8)
+
+        // Real monorepo app lives at depth 2: apps/apple/Sofia.xcodeproj
+        let nestedProj = tmpDir.appendingPathComponent("apps/apple/Sofia.xcodeproj")
+        try FileManager.default.createDirectory(at: nestedProj, withIntermediateDirectories: true)
+        let sofiaPbx = """
+        buildSettings = {
+            IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+            MACOSX_DEPLOYMENT_TARGET = 26.0;
+            TARGETED_DEVICE_FAMILY = "1,2";
+        };
+        """
+        try sofiaPbx.write(to: nestedProj.appendingPathComponent("project.pbxproj"), atomically: true, encoding: .utf8)
+
+        let ctx = ProjectInspector.inspect(path: tmpDir.path)
+        #expect(ctx.appName == "Sofia")
+        #expect(ctx.minIOSVersion == SemanticVersion(major: 26, minor: 0))
+        #expect(ctx.detectedFromBuildFiles == SemanticVersion(major: 26, minor: 0))
+        #expect(ctx.liquidGlassEnabled == true)
+        #expect(ctx.targetsIPad == true)
+        #expect(ctx.platforms == [.ios, .ipados, .macos])
+
+        // Verify depth 0 wins over depth 2 when present
+        let rootProj = tmpDir.appendingPathComponent("RootApp.xcodeproj")
+        try FileManager.default.createDirectory(at: rootProj, withIntermediateDirectories: true)
+        try "buildSettings = { IPHONEOS_DEPLOYMENT_TARGET = 18.0; };"
+            .write(to: rootProj.appendingPathComponent("project.pbxproj"), atomically: true, encoding: .utf8)
+
+        let rootCtx = ProjectInspector.inspect(path: tmpDir.path)
+        #expect(rootCtx.appName == "RootApp")
+        #expect(rootCtx.minIOSVersion == SemanticVersion(major: 18, minor: 0))
+
+        // Verify Package.swift fallback at depth 2 (ignoring showcase/Package.swift)
+        let spmDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("lickable-monorepo-spm-\(UUID().uuidString)")
+        let spmShowcase = spmDir.appendingPathComponent("showcase")
+        let spmNested = spmDir.appendingPathComponent("packages/CoreKit")
+        try FileManager.default.createDirectory(at: spmShowcase, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: spmNested, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: spmDir) }
+
+        try "platforms: [.iOS(.v17)]"
+            .write(to: spmShowcase.appendingPathComponent("Package.swift"), atomically: true, encoding: .utf8)
+        try "platforms: [.iOS(.v26), .macOS(.v15)]"
+            .write(to: spmNested.appendingPathComponent("Package.swift"), atomically: true, encoding: .utf8)
+
+        let spmCtx = ProjectInspector.inspect(path: spmDir.path)
+        #expect(spmCtx.minIOSVersion == SemanticVersion(major: 26, minor: 0))
+        #expect(spmCtx.liquidGlassEnabled == true)
+        #expect(spmCtx.platforms == [.ios, .macos])
+
+        // Verify depth 4 is out of bounds
+        let deepDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("lickable-monorepo-deep-\(UUID().uuidString)")
+        let deepProj = deepDir.appendingPathComponent("a/b/c/d/TooDeep.xcodeproj")
+        try FileManager.default.createDirectory(at: deepProj, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: deepDir) }
+        try "buildSettings = { IPHONEOS_DEPLOYMENT_TARGET = 26.0; };"
+            .write(to: deepProj.appendingPathComponent("project.pbxproj"), atomically: true, encoding: .utf8)
+
+        let deepCtx = ProjectInspector.inspect(path: deepDir.path)
+        #expect(deepCtx.detectedFromBuildFiles == nil)
+        #expect(deepCtx.minIOSVersion == SemanticVersion(major: 18, minor: 0))
+
+        // Verify depth 3 is discovered
+        let depth3Proj = deepDir.appendingPathComponent("a/b/c/Depth3.xcodeproj")
+        try FileManager.default.createDirectory(at: depth3Proj, withIntermediateDirectories: true)
+        try "buildSettings = { IPHONEOS_DEPLOYMENT_TARGET = 26.0; };"
+            .write(to: depth3Proj.appendingPathComponent("project.pbxproj"), atomically: true, encoding: .utf8)
+
+        let depth3Ctx = ProjectInspector.inspect(path: deepDir.path)
+        #expect(depth3Ctx.appName == "Depth3")
+        #expect(depth3Ctx.minIOSVersion == SemanticVersion(major: 26, minor: 0))
+    }
 }

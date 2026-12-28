@@ -83,13 +83,20 @@ public enum ProjectInspector {
         var detectedPlatforms: Set<PlatformTarget> = []
     }
 
+    private static let skippedBuildDiscoveryDirs: Set<String> = [
+        ".git", "node_modules", ".build", ".swiftpm", "DerivedData",
+        "Pods", "Carthage", "SourcePackages", "showcase",
+    ]
+    private static let maxBuildDiscoveryDepth = 3
+
     private static func inspectBuildFiles(in rootPath: String) -> BuildFileInfo {
         let fm = FileManager.default
         let rootURL = URL(fileURLWithPath: rootPath)
         var info = BuildFileInfo()
 
-        // 1. Check .xcodeproj/project.pbxproj up to depth 2
-        if let pbxprojURL = findFirstPbxproj(in: rootURL, fm: fm) {
+        // 1. Check .xcodeproj/project.pbxproj up to depth 3 (breadth-first so shallower wins)
+        let pbxprojURL = findFirstPbxproj(in: rootURL, maxDepth: maxBuildDiscoveryDepth, fm: fm)
+        if let pbxprojURL {
             info.projectName = pbxprojURL
                 .deletingLastPathComponent()
                 .deletingPathExtension()
@@ -125,9 +132,24 @@ public enum ProjectInspector {
             }
         }
 
-        // 2. Fallback / supplement from Package.swift
-        let packageSwiftURL = rootURL.appendingPathComponent("Package.swift")
-        if let contents = try? String(contentsOf: packageSwiftURL, encoding: .utf8) {
+        // 2. Fallback / supplement from Package.swift (root first; bounded BFS if no .xcodeproj was found)
+        let rootPackageSwiftURL = rootURL.appendingPathComponent("Package.swift")
+        let packageSwiftURL: URL?
+        if fm.fileExists(atPath: rootPackageSwiftURL.path) {
+            packageSwiftURL = rootPackageSwiftURL
+        } else if pbxprojURL == nil {
+            packageSwiftURL = findFirstEntry(
+                in: rootURL,
+                maxDepth: maxBuildDiscoveryDepth,
+                fm: fm,
+                matching: { $0.lastPathComponent == "Package.swift" ? $0 : nil }
+            )
+        } else {
+            packageSwiftURL = nil
+        }
+
+        if let packageSwiftURL,
+           let contents = try? String(contentsOf: packageSwiftURL, encoding: .utf8) {
             if info.minIOSVersion == nil {
                 let vMatches = extractMatches(
                     pattern: #"\.iOS\s*\(\s*(?:\.v([0-9]+)|"([0-9]+(?:\.[0-9]+)?)")\s*\)"#,
@@ -146,38 +168,54 @@ public enum ProjectInspector {
         return info
     }
 
-    private static func findFirstPbxproj(in rootURL: URL, fm: FileManager) -> URL? {
-        let skipped: Set<String> = [".git", ".build", "DerivedData", "Pods", "Carthage", "SourcePackages", "node_modules"]
-        guard let topEntries = try? fm.contentsOfDirectory(
-            at: rootURL,
-            includingPropertiesForKeys: [.isDirectoryKey],
-            options: [.skipsHiddenFiles]
-        ) else {
-            return nil
+    private static func findFirstPbxproj(in rootURL: URL, maxDepth: Int, fm: FileManager) -> URL? {
+        findFirstEntry(in: rootURL, maxDepth: maxDepth, fm: fm) { entry in
+            guard entry.pathExtension == "xcodeproj" else { return nil }
+            let pbx = entry.appendingPathComponent("project.pbxproj")
+            return fm.fileExists(atPath: pbx.path) ? pbx : nil
         }
+    }
 
-        for entry in topEntries.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) {
-            if entry.pathExtension == "xcodeproj" {
-                let pbx = entry.appendingPathComponent("project.pbxproj")
-                if fm.fileExists(atPath: pbx.path) { return pbx }
-            }
-        }
+    private static func findFirstEntry(
+        in rootURL: URL,
+        maxDepth: Int,
+        fm: FileManager,
+        matching: (URL) -> URL?
+    ) -> URL? {
+        var queue: [(url: URL, depth: Int)] = [(rootURL, 0)]
+        var index = 0
+        while index < queue.count {
+            let (dir, depth) = queue[index]
+            index += 1
 
-        for entry in topEntries.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) {
-            guard !skipped.contains(entry.lastPathComponent),
-                  (try? entry.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true else {
+            guard let entries = try? fm.contentsOfDirectory(
+                at: dir,
+                includingPropertiesForKeys: [.isDirectoryKey],
+                options: [.skipsHiddenFiles]
+            ) else {
                 continue
             }
-            guard let subEntries = try? fm.contentsOfDirectory(
-                at: entry,
-                includingPropertiesForKeys: nil,
-                options: [.skipsHiddenFiles]
-            ) else { continue }
-            for sub in subEntries.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) {
-                if sub.pathExtension == "xcodeproj" {
-                    let pbx = sub.appendingPathComponent("project.pbxproj")
-                    if fm.fileExists(atPath: pbx.path) { return pbx }
+
+            let sorted = entries.sorted { $0.lastPathComponent < $1.lastPathComponent }
+            for entry in sorted {
+                if skippedBuildDiscoveryDirs.contains(entry.lastPathComponent) {
+                    continue
                 }
+                if let match = matching(entry) {
+                    return match
+                }
+            }
+
+            guard depth < maxDepth else { continue }
+            for entry in sorted {
+                let name = entry.lastPathComponent
+                guard !skippedBuildDiscoveryDirs.contains(name),
+                      entry.pathExtension != "xcodeproj",
+                      entry.pathExtension != "xcworkspace",
+                      (try? entry.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true else {
+                    continue
+                }
+                queue.append((entry, depth + 1))
             }
         }
         return nil

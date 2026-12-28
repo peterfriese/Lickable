@@ -2780,4 +2780,280 @@ struct LickableRulesTests {
         """
         #expect(!ruleIDs(in: smallThreeElementRow).contains("LK-X06"))
     }
+
+    @Test("LK-MAC02 ignores proxy wrapper calls and iOS-only Share Extension paths while flagging direct unguarded modifiers")
+    func macOSIOSOnlyModifierProxyAndExtensionRefinements() {
+        let macProj = ProjectContext(rootPath: "/tmp/Sofia", appName: "Sofia", platforms: [.ios, .macos])
+
+        let proxySource = """
+        import SwiftUI
+        struct ReaderView: View {
+            let content = Text("Hello")
+            var body: some View {
+                NavigationStack {
+                    content.platform.statusBarHidden(true)
+                    platform.navigationBarTitleDisplayMode(.inline)
+                    Text("Body")
+                        .compat.navigationBarBackButtonHidden(true)
+                }
+                .platform.navigationBarTitleDisplayMode(.inline)
+                #if os(iOS)
+                .navigationBarTitleDisplayMode(.large)
+                #endif
+            }
+        }
+        """
+        let proxyFindings = RuleEngine()
+            .scanSource(proxySource, fileName: "Sofia/ReaderView.swift", project: macProj)
+            .findings.filter { $0.ruleID == "LK-MAC02" }
+        #expect(proxyFindings.isEmpty)
+
+        let unguardedSource = """
+        import SwiftUI
+        struct AboutView: View {
+            let view = Text("About")
+            var body: some View {
+                VStack {
+                    view.navigationBarTitleDisplayMode(.inline)
+                    Text("Footer").statusBarHidden(true)
+                }
+            }
+        }
+        """
+        let unguardedFindings = RuleEngine()
+            .scanSource(unguardedSource, fileName: "Sofia/AboutView.swift", project: macProj)
+            .findings.filter { $0.ruleID == "LK-MAC02" }
+        #expect(unguardedFindings.count == 2)
+
+        for extPath in [
+            "SofiaShare/Sources/ShareSheetView.swift",
+            "apps/apple/SofiaShare/Sources/ShareSheetView.swift",
+            "ShareExtension/ShareView.swift",
+        ] {
+            let extFindings = RuleEngine()
+                .scanSource(unguardedSource, fileName: extPath, project: macProj)
+                .findings.filter { $0.ruleID == "LK-MAC02" }
+            #expect(extFindings.isEmpty, "Expected no LK-MAC02 findings for \(extPath)")
+        }
+
+        for nonExtPath in [
+            "Packages/Share/Sources/ShareView.swift",
+            "Shared/AboutView.swift",
+        ] {
+            let nonExtFindings = RuleEngine()
+                .scanSource(unguardedSource, fileName: nonExtPath, project: macProj)
+                .findings.filter { $0.ruleID == "LK-MAC02" }
+            #expect(nonExtFindings.count == 2, "Expected LK-MAC02 findings for \(nonExtPath)")
+        }
+    }
+
+    @Test("LK-S01 allows scrollContentBackground(.hidden) on TextEditor while flagging List and Form")
+    func scrollContentBackgroundTextEditorExemption() {
+        let cleanTextEditor = """
+        import SwiftUI
+        struct ItemInspectorView: View {
+            @State private var notes = ""
+            var body: some View {
+                VStack {
+                    TextEditor(text: $notes)
+                        .textEditorStyle(.plain)
+                        .scrollContentBackground(.hidden)
+                        .padding(8)
+                    TextEditor(text: $notes)
+                        .scrollContentBackground(.hidden)
+                }
+            }
+        }
+        """
+        let cleanFindings = RuleEngine()
+            .scanSource(cleanTextEditor, fileName: "ItemInspectorView.swift", project: project())
+            .findings.filter { $0.ruleID == "LK-S01" }
+        #expect(cleanFindings.isEmpty)
+
+        let flaggedContainers = """
+        import SwiftUI
+        struct BadBackgroundsView: View {
+            @State private var notes = ""
+            var body: some View {
+                VStack {
+                    List { Text("Row") }
+                        .scrollContentBackground(.hidden)
+                    Form {
+                        TextEditor(text: $notes)
+                    }
+                    .scrollContentBackground(.hidden)
+                    TextEditor(text: $notes)
+                        .background(
+                            List { Text("Nested") }
+                                .scrollContentBackground(.hidden)
+                        )
+                }
+            }
+        }
+        """
+        let flaggedFindings = RuleEngine()
+            .scanSource(flaggedContainers, fileName: "BadBackgroundsView.swift", project: project())
+            .findings.filter { $0.ruleID == "LK-S01" }
+        #expect(flaggedFindings.count == 3)
+    }
+
+    @Test("LK-P08 exempts Task and allocations inside control action closures while flagging body-evaluated work")
+    func sideEffectInBodyActionClosureRefinements() {
+        let cleanActionClosures = """
+        import SwiftUI
+        struct ArtifactCollectionView: View {
+            let canUndo = true
+            var body: some View {
+                VStack {
+                    UndoToast(message: "Archived") {
+                        Task { await undoLastAction() }
+                    }
+                    UndoToast(message: "Deleted") {
+                        let formatter = DateFormatter()
+                        print(formatter.string(from: .now))
+                        Task { await undoLastAction() }
+                    }
+                    UndoToast(message: "Moved") {
+                        if canUndo {
+                            Task { await undoLastAction() }
+                        }
+                    }
+                }
+            }
+            func undoLastAction() async {}
+        }
+        """
+        let cleanFindings = RuleEngine()
+            .scanSource(cleanActionClosures, fileName: "ArtifactCollectionView.swift", project: project())
+            .findings.filter { $0.ruleID == "LK-P08" }
+        #expect(cleanFindings.isEmpty)
+
+        let customButtonLabelFlagged = """
+        import SwiftUI
+        struct CustomButtonView: View {
+            var body: some View {
+                CustomButton {
+                    Task { await save() }
+                } label: {
+                    let _ = DateFormatter()
+                    Text("Save")
+                }
+            }
+            func save() async {}
+        }
+        """
+        let customButtonFindings = RuleEngine()
+            .scanSource(customButtonLabelFlagged, fileName: "CustomButtonView.swift", project: project())
+            .findings.filter { $0.ruleID == "LK-P08" }
+        #expect(customButtonFindings.count == 1)
+
+        let stillFlaggedBodyWork = """
+        import SwiftUI
+        struct BadBodyWorkView: View {
+            let items = [1, 2, 3]
+            var body: some View {
+                CustomCard {
+                    let _ = JSONDecoder()
+                    Text("Hi")
+                }
+                VStack {
+                    Task { await load() }
+                }
+                let _ = Task { }
+                let _ = items.map { _ in Task { } }
+            }
+            func load() async {}
+        }
+        """
+        let badFindings = RuleEngine()
+            .scanSource(stillFlaggedBodyWork, fileName: "BadBodyWorkView.swift", project: project())
+            .findings.filter { $0.ruleID == "LK-P08" }
+        #expect(badFindings.count == 4)
+    }
+
+    @Test("LK-S06 accepts contentShape inside Button label closure outside List")
+    func plainButtonStyleLabelContentShape() {
+        let cleanButtons = """
+        import SwiftUI
+        struct SettingsRowsView: View {
+            var body: some View {
+                VStack {
+                    Button {
+                        selectTheme()
+                    } label: {
+                        HStack {
+                            Text("System")
+                            Spacer()
+                        }
+                        .padding(.vertical, 10)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+
+                    Button(action: selectTheme) {
+                        Text("Compact")
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+
+                    Button(action: selectTheme, label: {
+                        Text("Labeled")
+                            .contentShape(.rect)
+                    })
+                    .buttonStyle(.plain)
+                }
+            }
+            func selectTheme() {}
+        }
+        """
+        let cleanFindings = RuleEngine()
+            .scanSource(cleanButtons, fileName: "SettingsRowsView.swift", project: project())
+            .findings.filter { $0.ruleID == "LK-S06" }
+        #expect(cleanFindings.isEmpty)
+
+        let flaggedButtons = """
+        import SwiftUI
+        struct FlaggedButtonsView: View {
+            var body: some View {
+                VStack {
+                    Button {
+                        selectTheme()
+                    } label: {
+                        HStack {
+                            Text("Missing Shape")
+                            Spacer()
+                        }
+                    }
+                    .buttonStyle(.plain)
+
+                    List {
+                        Button {
+                            selectTheme()
+                        } label: {
+                            Text("Inside List")
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    VStack {
+                        Button {
+                            selectTheme()
+                        } label: {
+                            Text("Inner")
+                                .contentShape(Rectangle())
+                        }
+                        Text("Outer")
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            func selectTheme() {}
+        }
+        """
+        let flaggedFindings = RuleEngine()
+            .scanSource(flaggedButtons, fileName: "FlaggedButtonsView.swift", project: project())
+            .findings.filter { $0.ruleID == "LK-S06" }
+        #expect(flaggedFindings.count == 3)
+    }
 }

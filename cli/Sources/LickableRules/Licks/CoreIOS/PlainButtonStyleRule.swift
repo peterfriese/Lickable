@@ -35,8 +35,9 @@ public struct PlainButtonStyleRule: LickableRule {
                 let chained = SyntaxHelpers.chainedModifierNames(around: node)
                 let inList = SyntaxHelpers.isInsideCall(["List"], node: node)
 
-                // If outside a List and .contentShape is explicitly set, allow it cleanly.
-                if !inList && chained.contains("contentShape") {
+                // If outside a List and .contentShape is explicitly set on the Button chain
+                // or inside the Button's label closure, allow it cleanly.
+                if !inList && (chained.contains("contentShape") || Self.hasContentShapeInButtonLabel(node: node)) {
                     return .visitChildren
                 }
 
@@ -44,6 +45,39 @@ public struct PlainButtonStyleRule: LickableRule {
                     findings.append(finding)
                 }
                 return .visitChildren
+            }
+
+            private static func hasContentShapeInButtonLabel(node: FunctionCallExprSyntax) -> Bool {
+                var expr: ExprSyntax? = node.calledExpression.as(MemberAccessExprSyntax.self)?.base
+                while let current = expr {
+                    if let call = current.as(FunctionCallExprSyntax.self) {
+                        if SyntaxHelpers.calleeName(of: call) == "Button" {
+                            return buttonLabelContainsContentShape(in: call)
+                        }
+                        expr = call.calledExpression.as(MemberAccessExprSyntax.self)?.base
+                    } else if let member = current.as(MemberAccessExprSyntax.self) {
+                        expr = member.base
+                    } else {
+                        return false
+                    }
+                }
+                return false
+            }
+
+            private static func buttonLabelContainsContentShape(in buttonCall: FunctionCallExprSyntax) -> Bool {
+                if let labelTrailing = buttonCall.additionalTrailingClosures.first(where: { $0.label.text == "label" }) {
+                    return SyntaxHelpers.containsDescendantCall(named: ["contentShape"], in: labelTrailing.closure)
+                }
+                if let labelArg = SyntaxHelpers.argument(labeled: "label", in: buttonCall) {
+                    return SyntaxHelpers.containsDescendantCall(named: ["contentShape"], in: labelArg)
+                }
+                let hasActionOrIntentArg = buttonCall.arguments.contains { arg in
+                    arg.label?.text == "action" || arg.label?.text == "intent"
+                }
+                if hasActionOrIntentArg, let trailing = buttonCall.trailingClosure {
+                    return SyntaxHelpers.containsDescendantCall(named: ["contentShape"], in: trailing)
+                }
+                return false
             }
         }
 

@@ -213,6 +213,43 @@ private final class BodySideEffectFinder: SyntaxVisitor {
         "synchronize",
     ]
 
+    private static let knownSyncOrCollectionCalls: Set<String> = [
+        "withAnimation",
+        "withTransaction",
+        "autoreleasepool",
+        "withCheckedContinuation",
+        "withCheckedThrowingContinuation",
+        "withUnsafePointer",
+        "withUnsafeMutablePointer",
+        "withUnsafeBytes",
+        "withUnsafeMutableBytes",
+        "map",
+        "compactMap",
+        "flatMap",
+        "filter",
+        "reduce",
+        "forEach",
+        "sorted",
+        "first",
+        "contains",
+        "allSatisfy",
+    ]
+
+    private static let knownViewBuilderContainers: Set<String> = [
+        "VStack", "HStack", "ZStack",
+        "LazyVStack", "LazyHStack", "LazyVGrid", "LazyHGrid",
+        "Grid", "GridRow",
+        "List", "Form", "Section", "Group", "GroupBox",
+        "ScrollView", "ScrollViewReader",
+        "NavigationStack", "NavigationSplitView", "NavigationView", "NavigationLink",
+        "TabView", "Tab",
+        "ForEach",
+        "GeometryReader", "ViewThatFits", "TimelineView", "Canvas",
+        "ControlGroup", "Menu", "DisclosureGroup", "LabeledContent",
+        "GlassEffectContainer",
+        "WindowGroup", "Settings", "DocumentGroup",
+    ]
+
     private static let fileManagerSideEffectMethods: Set<String> = [
         "createFile",
         "removeItem",
@@ -299,7 +336,7 @@ private final class BodySideEffectFinder: SyntaxVisitor {
             }
             walk(arg.expression)
         }
-        if let trailing = node.trailingClosure {
+        if let trailing = node.trailingClosure, !isLikelyActionClosure(trailing, on: node) {
             walk(trailing)
         }
         for extra in node.additionalTrailingClosures {
@@ -309,6 +346,99 @@ private final class BodySideEffectFinder: SyntaxVisitor {
             walk(extra.closure)
         }
         return .skipChildren
+    }
+
+    private func isLikelyActionClosure(_ closure: ClosureExprSyntax, on call: FunctionCallExprSyntax) -> Bool {
+        if call.calledExpression.is(ClosureExprSyntax.self) {
+            return false
+        }
+        if let name = SyntaxHelpers.calleeName(of: call),
+           Self.knownSyncOrCollectionCalls.contains(name) {
+            return false
+        }
+        let hasLabelClosure = call.additionalTrailingClosures.contains { $0.label.text == "label" }
+            || call.arguments.contains { $0.label?.text == "label" }
+        if hasLabelClosure {
+            return true
+        }
+        if let member = call.calledExpression.as(MemberAccessExprSyntax.self),
+           member.declName.baseName.text != "init" {
+            return false
+        }
+        if let name = SyntaxHelpers.calleeName(of: call),
+           Self.knownViewBuilderContainers.contains(name) {
+            return false
+        }
+        if containsDiscardVariableBinding(in: closure.statements) {
+            return false
+        }
+        return containsImperativeActionStatement(in: closure.statements)
+    }
+
+    private func containsDiscardVariableBinding(in statements: CodeBlockItemListSyntax) -> Bool {
+        for item in statements {
+            if let varDecl = item.item.as(VariableDeclSyntax.self),
+               varDecl.bindings.contains(where: { $0.pattern.trimmedDescription == "_" }) {
+                return true
+            }
+        }
+        return false
+    }
+
+    private func containsImperativeActionStatement(in statements: CodeBlockItemListSyntax) -> Bool {
+        for item in statements {
+            let expr: ExprSyntax?
+            if let e = item.item.as(ExprSyntax.self) {
+                expr = e
+            } else if let exprStmt = item.item.as(ExpressionStmtSyntax.self) {
+                expr = exprStmt.expression
+            } else {
+                expr = nil
+            }
+            guard let rawExpr = expr else { continue }
+            let unwrapped = unwrapImperativeWrappers(rawExpr)
+            if let call = unwrapped.as(FunctionCallExprSyntax.self),
+               isImperativeSideEffectCall(call) {
+                return true
+            }
+            if let seq = unwrapped.as(SequenceExprSyntax.self),
+               seq.elements.contains(where: { $0.is(AssignmentExprSyntax.self) }) {
+                return true
+            }
+            if let infix = unwrapped.as(InfixOperatorExprSyntax.self),
+               infix.operator.is(AssignmentExprSyntax.self) {
+                return true
+            }
+            if let ifExpr = unwrapped.as(IfExprSyntax.self) {
+                if containsImperativeActionStatement(in: ifExpr.body.statements) {
+                    return true
+                }
+                if case .codeBlock(let elseBlock) = ifExpr.elseBody,
+                   containsImperativeActionStatement(in: elseBlock.statements) {
+                    return true
+                }
+            }
+        }
+        return false
+    }
+
+    private func unwrapImperativeWrappers(_ expr: ExprSyntax) -> ExprSyntax {
+        if let tryExpr = expr.as(TryExprSyntax.self) {
+            return unwrapImperativeWrappers(tryExpr.expression)
+        }
+        if let awaitExpr = expr.as(AwaitExprSyntax.self) {
+            return unwrapImperativeWrappers(awaitExpr.expression)
+        }
+        return expr
+    }
+
+    private func isImperativeSideEffectCall(_ node: FunctionCallExprSyntax) -> Bool {
+        let called = unwrapGenericSpecialization(node.calledExpression)
+        if let directName = directTypeOrFunctionName(of: called),
+           Self.expensiveAllocationTypes.contains(directName) {
+            return false
+        }
+        return isSideEffectCall(node)
     }
 
     private func isSideEffectCall(_ node: FunctionCallExprSyntax) -> Bool {

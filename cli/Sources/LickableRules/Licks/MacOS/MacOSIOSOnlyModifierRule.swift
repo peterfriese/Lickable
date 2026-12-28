@@ -18,9 +18,20 @@ public struct MacOSIOSOnlyModifierRule: LickableRule {
         "navigationBarBackButtonHidden",
     ]
 
+    private static let proxyNamespaces: Set<String> = [
+        "platform",
+        "platformProxy",
+        "compat",
+        "compatibility",
+    ]
+
     public init() {}
 
     public func evaluate(in context: FileContext) -> [Finding] {
+        if Self.isIOSOnlyShareExtensionPath(context.relativePath) {
+            return []
+        }
+
         final class Visitor: SyntaxVisitor {
             let rule: MacOSIOSOnlyModifierRule
             let context: FileContext
@@ -37,13 +48,27 @@ public struct MacOSIOSOnlyModifierRule: LickableRule {
                       MacOSIOSOnlyModifierRule.iosOnlyModifiers.contains(name) else {
                     return .visitChildren
                 }
-                if Self.isInsideIOSCompilerCondition(node: node) {
+                if Self.isProxyWrapperCall(node: node) || Self.isInsideIOSCompilerCondition(node: node) {
                     return .visitChildren
                 }
                 if let finding = context.makeFinding(rule: rule, node: node) {
                     findings.append(finding)
                 }
                 return .visitChildren
+            }
+
+            private static func isProxyWrapperCall(node: FunctionCallExprSyntax) -> Bool {
+                guard let member = node.calledExpression.as(MemberAccessExprSyntax.self),
+                      let base = member.base else {
+                    return false
+                }
+                if let baseMember = base.as(MemberAccessExprSyntax.self) {
+                    return MacOSIOSOnlyModifierRule.proxyNamespaces.contains(baseMember.declName.baseName.text)
+                }
+                if let baseDecl = base.as(DeclReferenceExprSyntax.self) {
+                    return MacOSIOSOnlyModifierRule.proxyNamespaces.contains(baseDecl.baseName.text)
+                }
+                return false
             }
 
             private static func isInsideIOSCompilerCondition(node: some SyntaxProtocol) -> Bool {
@@ -64,5 +89,24 @@ public struct MacOSIOSOnlyModifierRule: LickableRule {
         let visitor = Visitor(rule: self, context: context)
         visitor.walk(context.tree)
         return visitor.findings
+    }
+
+    private static func isIOSOnlyShareExtensionPath(_ relativePath: String) -> Bool {
+        let dirComponents = relativePath
+            .split(separator: "/")
+            .dropLast()
+            .map(String.init)
+        return dirComponents.contains { component in
+            let lower = component.lowercased()
+            if lower == "shareextension"
+                || lower == "shareext"
+                || lower.hasSuffix("shareextension")
+                || lower.hasSuffix("shareext") {
+                return true
+            }
+            // Host-prefixed Share Extension targets such as `SofiaShare/`.
+            // Keep bare `Share/` and `Shared/` out of this heuristic.
+            return component.hasSuffix("Share") && component.count > 5
+        }
     }
 }

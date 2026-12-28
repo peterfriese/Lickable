@@ -31,10 +31,30 @@ public struct ScrollContentBackgroundHiddenRule: LickableRule {
                       firstArg.declName.baseName.text == "hidden" else {
                     return .visitChildren
                 }
+                if Self.isAttachedToTextEditor(node: node) {
+                    return .visitChildren
+                }
                 if let finding = context.makeFinding(rule: rule, node: node) {
                     findings.append(finding)
                 }
                 return .visitChildren
+            }
+
+            private static func isAttachedToTextEditor(node: FunctionCallExprSyntax) -> Bool {
+                var expr: ExprSyntax? = node.calledExpression.as(MemberAccessExprSyntax.self)?.base
+                while let current = expr {
+                    if let call = current.as(FunctionCallExprSyntax.self) {
+                        if SyntaxHelpers.calleeName(of: call) == "TextEditor" {
+                            return true
+                        }
+                        expr = call.calledExpression.as(MemberAccessExprSyntax.self)?.base
+                    } else if let member = current.as(MemberAccessExprSyntax.self) {
+                        expr = member.base
+                    } else {
+                        return false
+                    }
+                }
+                return false
             }
         }
 
