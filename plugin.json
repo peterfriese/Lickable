@@ -1,7 +1,7 @@
 {
   "name": "lickable",
   "displayName": "Lickable",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Cross-cutting Apple-native SwiftUI design, AST audit, WCAG contrast, visual A/B comparison, and craft toolkit for iOS 17/18+ through iOS 26/27 & Liquid Glass, iPadOS, opt-in iPhone Duo, macOS, watchOS, and visionOS.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
