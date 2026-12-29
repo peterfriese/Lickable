@@ -633,7 +633,7 @@ def main() -> int:
             ("Phase 2 · Materials & AX", film_root / "phase2-materials-ax" / "01-home-light.png", (0.15, 0.39, 0.92)),
             ("With Lickable", media_root / "02-lickable-makeover" / "01-home-light.png", (0.06, 0.72, 0.51)),
         ],
-        media_root / "studio-filmstrip-light.png",
+        media_root / "tapenote-filmstrip-framed.png",
         "",
     )
 
@@ -644,7 +644,7 @@ def main() -> int:
             ("Unassisted Redesign", media_root / "01-unassisted-redesign" / "01-home-light.png", (0.15, 0.39, 0.92)),
             ("With Lickable", media_root / "02-lickable-makeover" / "01-home-light.png", (0.06, 0.72, 0.51)),
         ],
-        media_root / "three-way-home-light.png",
+        media_root / "tapenote-home-framed.png",
         "",
     )
     three_detail_ok = render_multi_panel_strip(
@@ -653,7 +653,7 @@ def main() -> int:
             ("Unassisted Redesign", media_root / "01-unassisted-redesign" / "04-detail-light.png", (0.15, 0.39, 0.92)),
             ("With Lickable", media_root / "02-lickable-makeover" / "04-detail-light.png", (0.06, 0.72, 0.51)),
         ],
-        media_root / "three-way-detail-light.png",
+        media_root / "tapenote-detail-framed.png",
         "",
     )
     three_ax3_ok = render_multi_panel_strip(
@@ -662,7 +662,7 @@ def main() -> int:
             ("Unassisted Redesign", media_root / "01-unassisted-redesign" / "03-home-ax3.png", (0.15, 0.39, 0.92)),
             ("With Lickable", media_root / "02-lickable-makeover" / "03-home-ax3.png", (0.06, 0.72, 0.51)),
         ],
-        media_root / "three-way-ax3.png",
+        media_root / "tapenote-ax3-framed.png",
         "",
     )
 

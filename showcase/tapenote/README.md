@@ -20,7 +20,7 @@ To answer that honestly—testing **taste and soul**, not just linter scores—w
 
 Instead of one black-box rewrite, Arm B ran Lickable's phased studio pipeline and captured live Simulator renders between phases—feeding Phase 2's actual screenshots back into Phase 3 so the agent could inspect its own rendered pixels like a design studio critique:
 
-![TapeNote 4-Stage Studio Filmstrip — Sloppy Baseline through Phase 3 Lickable Makeover](./media/studio-filmstrip-light.png)
+![TapeNote 4-Stage Studio Filmstrip — Sloppy Baseline through Phase 3 Lickable Makeover](./media/tapenote-filmstrip-framed.png)
 
 1. **`00 · Sloppy Baseline` (`70 findings · 49/100 · AX 4.35`):** Authentically generated without Lickable from an unconstrained vibe-coding prompt ([prompts.md](./prompts.md))—neon indigo/magenta hero box with truncated `"Offline Mode • Local..."`, `"Pro Tip: ... [Got it]"` card, rainbow hashtag badges, and a glowing red FAB colliding with the mini-player.
 2. **`Phase 1 · Distill & Clarify` (`0 findings · 100/100`):** Authored `PRODUCT.md` (`offline-first`, iOS 26+) and `BRAND.md` (Dieter Rams / Braun meets Apple Voice Memos, 2 explicit Signature Moments). Stripped all invented chrome into canonical `NavigationStack` + `List(.insetGrouped)` + top-bar sheet actions.
@@ -32,13 +32,13 @@ Instead of one black-box rewrite, Arm B ran Lickable's phased studio pipeline an
 ## 2. Three-Way Visual Proof: Sloppy vs. Unassisted vs. Lickable
 
 ### Library Home (Light)
-![TapeNote Library Home — Sloppy vs Unassisted vs Lickable](./media/three-way-home-light.png)
+![TapeNote Library Home — Sloppy vs Unassisted vs Lickable](./media/tapenote-home-framed.png)
 
 ### Waveform Detail Instrument (Light)
-![TapeNote Waveform Detail — Sloppy vs Unassisted vs Lickable](./media/three-way-detail-light.png)
+![TapeNote Waveform Detail — Sloppy vs Unassisted vs Lickable](./media/tapenote-detail-framed.png)
 
 ### Dynamic Type AX3 Stress Test *(Where Unassisted Collapses)*
-![TapeNote Dynamic Type AX3 — Sloppy vs Unassisted vs Lickable](./media/three-way-ax3.png)
+![TapeNote Dynamic Type AX3 — Sloppy vs Unassisted vs Lickable](./media/tapenote-ax3-framed.png)
 
 Look closely at the **AX3** strip:
 - **`00-sloppy`** implodes (`"Tape / Note"`, `"Rec..."`, `"Hou..."`, `"Shibu... / 0:00 / / 3:34"`).

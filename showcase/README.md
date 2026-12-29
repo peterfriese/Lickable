@@ -78,7 +78,7 @@ Greenfield scaffolds are only half the test. In [tapenote/README.md](./tapenote/
 | **`01-unassisted-redesign`** *(No Lickable)* | 11/11 PASS | 73 | 0 tokens | 49 / 100 | 0.00 *(14/14 `<44pt`)* | **0 / 14** *(0–7 · 0–7)* |
 | **`02-lickable-makeover`** *(With Lickable)* | **11/11 PASS** | **0** | **28/28 PASS** | **100 / 100** | **100.00** *(0 `<44pt`)* | **14 / 14** *(7–0 · 7–0)* |
 
-![TapeNote 4-Stage Studio Filmstrip — Sloppy Baseline to Lickable Makeover](./tapenote/media/studio-filmstrip-light.png)
+![TapeNote 4-Stage Studio Filmstrip — Sloppy Baseline to Lickable Makeover](./tapenote/media/tapenote-filmstrip-framed.png)
 
 - **Take the Blind Pepsi Challenge yourself:** [`tapenote/media/blind-pepsi-challenge/review-gallery.html`](./tapenote/media/blind-pepsi-challenge/review-gallery.html) *(generated via `lickable compare --blind`)*
 - **Read the full TapeNote Makeover Case Study:** [`tapenote/README.md`](./tapenote/README.md)
