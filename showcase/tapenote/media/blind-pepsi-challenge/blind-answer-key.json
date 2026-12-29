@@ -1,0 +1,50 @@
+{
+  "assignments" : [
+    {
+      "candidateXIsA" : true,
+      "candidateXLabel" : "Unassisted Redesign",
+      "candidateYLabel" : "Lickable Makeover",
+      "stateName" : "01 Home Light"
+    },
+    {
+      "candidateXIsA" : false,
+      "candidateXLabel" : "Lickable Makeover",
+      "candidateYLabel" : "Unassisted Redesign",
+      "stateName" : "02 Home Dark"
+    },
+    {
+      "candidateXIsA" : false,
+      "candidateXLabel" : "Lickable Makeover",
+      "candidateYLabel" : "Unassisted Redesign",
+      "stateName" : "03 Home AX3"
+    },
+    {
+      "candidateXIsA" : true,
+      "candidateXLabel" : "Unassisted Redesign",
+      "candidateYLabel" : "Lickable Makeover",
+      "stateName" : "04 Detail Light"
+    },
+    {
+      "candidateXIsA" : true,
+      "candidateXLabel" : "Unassisted Redesign",
+      "candidateYLabel" : "Lickable Makeover",
+      "stateName" : "05 Detail Dark"
+    },
+    {
+      "candidateXIsA" : false,
+      "candidateXLabel" : "Lickable Makeover",
+      "candidateYLabel" : "Unassisted Redesign",
+      "stateName" : "06 Trim Sheet Light"
+    },
+    {
+      "candidateXIsA" : true,
+      "candidateXLabel" : "Unassisted Redesign",
+      "candidateYLabel" : "Lickable Makeover",
+      "stateName" : "07 Record Sheet Light"
+    }
+  ],
+  "labelA" : "Unassisted Redesign",
+  "labelB" : "Lickable Makeover",
+  "seed" : 2026,
+  "title" : "TapeNote Makeover — Blind Pepsi Challenge"
+}

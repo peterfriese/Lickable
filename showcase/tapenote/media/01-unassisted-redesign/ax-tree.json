@@ -1,0 +1,1050 @@
+{
+  "accessibility" : {
+    "element_count" : 58,
+    "frame_space" : "points",
+    "orientation" : "portrait",
+    "recovery" : {
+      "frame_space" : "native_probe_points",
+      "limitation" : "Accessibility enumeration may be partial. Point recovery: budgetExhausted; probes: 12; recovered elements: 0. Sampling cannot prove absence. Point hits do not establish native parentage, process identity, selection, or action capability; execution requires fresh binding.",
+      "observations" : [
+
+      ],
+      "probe_count" : 12,
+      "status" : "budgetExhausted"
+    },
+    "screen_hash" : "e728f88c5d01e95b",
+    "tree" : [
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 437
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 874,
+          "width" : 402,
+          "x" : 0,
+          "y" : 0
+        },
+        "label" : "TapeNote (Unassisted)",
+        "ref" : "e0",
+        "role" : "Application",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 84
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 20,
+          "width" : 76,
+          "x" : 162,
+          "y" : 73
+        },
+        "label" : "TapeNote",
+        "ref" : "e1",
+        "role" : "Heading",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 138
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 44,
+          "width" : 370,
+          "x" : 16,
+          "y" : 116
+        },
+        "ref" : "e2",
+        "role" : "TextField",
+        "value" : "Search tapes, places, notes, tags",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 437
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 874,
+          "width" : 402,
+          "x" : 0,
+          "y" : 0
+        },
+        "ref" : "e3",
+        "role" : "Group",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 40,
+          "y" : 196
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 32,
+          "width" : 44,
+          "x" : 18,
+          "y" : 180
+        },
+        "label" : "All",
+        "ref" : "e4",
+        "role" : "Button",
+        "traits" : [
+          "selected"
+        ],
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 114,
+          "y" : 196
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 32,
+          "width" : 87,
+          "x" : 70,
+          "y" : 179
+        },
+        "label" : "Urban",
+        "ref" : "e5",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 213,
+          "y" : 196
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 32,
+          "width" : 94,
+          "x" : 165,
+          "y" : 179
+        },
+        "label" : "Nature",
+        "ref" : "e6",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 313,
+          "y" : 196
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 32,
+          "width" : 91,
+          "x" : 267,
+          "y" : 179
+        },
+        "label" : "Studio",
+        "ref" : "e7",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 438,
+          "y" : 196
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 32,
+          "width" : 143,
+          "x" : 365,
+          "y" : 179
+        },
+        "label" : "Conversation",
+        "ref" : "e8",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 64,
+          "y" : 248
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 20,
+          "width" : 55,
+          "x" : 36,
+          "y" : 238
+        },
+        "label" : "Pinned",
+        "ref" : "e9",
+        "role" : "Heading",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 101,
+          "y" : 248
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 7,
+          "x" : 97,
+          "y" : 241
+        },
+        "label" : "3",
+        "ref" : "e10",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 133,
+          "y" : 300
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 20,
+          "width" : 193,
+          "x" : 36,
+          "y" : 289
+        },
+        "label" : "Shibuya Rain Underpass",
+        "ref" : "e11",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 318,
+          "y" : 302
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 18,
+          "width" : 33,
+          "x" : 301,
+          "y" : 293
+        },
+        "label" : "3:34",
+        "ref" : "e12",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 353,
+          "y" : 302
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 22,
+          "width" : 22,
+          "x" : 342,
+          "y" : 291
+        },
+        "id" : "play.circle.fill",
+        "label" : "Play Shibuya Rain Underpass",
+        "ref" : "e13",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 138,
+          "y" : 320
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 204,
+          "x" : 36,
+          "y" : 312
+        },
+        "label" : "Tokyo, Japan · 27. Dec 2026 at 9:00",
+        "ref" : "e14",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 42,
+          "y" : 385
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 9,
+          "x" : 37,
+          "y" : 378
+        },
+        "id" : "tram.fill",
+        "label" : "Train",
+        "ref" : "e15",
+        "role" : "Image",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 69,
+          "y" : 385
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 32,
+          "x" : 52,
+          "y" : 378
+        },
+        "label" : "Urban",
+        "ref" : "e16",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 114,
+          "y" : 385
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 37,
+          "x" : 95,
+          "y" : 378
+        },
+        "label" : "96 kHz",
+        "ref" : "e17",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 205,
+          "y" : 385
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 124,
+          "x" : 142,
+          "y" : 378
+        },
+        "label" : "#rain  #binaural  #trains",
+        "ref" : "e18",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 351,
+          "y" : 385
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 9,
+          "width" : 6,
+          "x" : 348,
+          "y" : 380
+        },
+        "id" : "bookmark.fill",
+        "label" : "3 chapter markers",
+        "ref" : "e19",
+        "role" : "Image",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 362,
+          "y" : 385
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 7,
+          "x" : 358,
+          "y" : 378
+        },
+        "label" : "3 chapter markers",
+        "ref" : "e20",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 150,
+          "y" : 445
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 20,
+          "width" : 227,
+          "x" : 35,
+          "y" : 435
+        },
+        "label" : "Dawn Chorus — Black Forest",
+        "ref" : "e21",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 318,
+          "y" : 448
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 18,
+          "width" : 33,
+          "x" : 301,
+          "y" : 439
+        },
+        "label" : "5:48",
+        "ref" : "e22",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 353,
+          "y" : 448
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 22,
+          "width" : 22,
+          "x" : 342,
+          "y" : 437
+        },
+        "id" : "play.circle.fill",
+        "label" : "Play Dawn Chorus — Black Forest",
+        "ref" : "e23",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 155,
+          "y" : 466
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 237,
+          "x" : 35,
+          "y" : 458
+        },
+        "label" : "Baiersbronn, Germany · 26. Dec 2026 at 17:00",
+        "ref" : "e24",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 43,
+          "y" : 530
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 10,
+          "width" : 12,
+          "x" : 37,
+          "y" : 524
+        },
+        "id" : "leaf.fill",
+        "label" : "Leaf",
+        "ref" : "e25",
+        "role" : "Image",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 72,
+          "y" : 529
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 36,
+          "x" : 53,
+          "y" : 522
+        },
+        "label" : "Nature",
+        "ref" : "e26",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 119,
+          "y" : 529
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 37,
+          "x" : 100,
+          "y" : 522
+        },
+        "label" : "96 kHz",
+        "ref" : "e27",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 207,
+          "y" : 529
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 118,
+          "x" : 147,
+          "y" : 522
+        },
+        "label" : "#birds  #forest  #dawn",
+        "ref" : "e28",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 351,
+          "y" : 530
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 9,
+          "width" : 6,
+          "x" : 348,
+          "y" : 524
+        },
+        "id" : "bookmark.fill",
+        "label" : "3 chapter markers",
+        "ref" : "e29",
+        "role" : "Image",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 362,
+          "y" : 529
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 7,
+          "x" : 358,
+          "y" : 522
+        },
+        "label" : "3 chapter markers",
+        "ref" : "e30",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 142,
+          "y" : 588
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 20,
+          "width" : 212,
+          "x" : 35,
+          "y" : 578
+        },
+        "label" : "Grandma's Kitchen Stories",
+        "ref" : "e31",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 318,
+          "y" : 591
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 18,
+          "width" : 33,
+          "x" : 301,
+          "y" : 582
+        },
+        "label" : "8:32",
+        "ref" : "e32",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 353,
+          "y" : 591
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 22,
+          "width" : 22,
+          "x" : 342,
+          "y" : 580
+        },
+        "id" : "play.circle.fill",
+        "label" : "Play Grandma's Kitchen Stories",
+        "ref" : "e33",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 157,
+          "y" : 609
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 241,
+          "x" : 35,
+          "y" : 601
+        },
+        "label" : "Hamburg, Germany · 24. Dec 2026 at 6:00",
+        "ref" : "e34",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 45,
+          "y" : 672
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 10,
+          "width" : 15,
+          "x" : 37,
+          "y" : 667
+        },
+        "id" : "person.2.fill",
+        "label" : "Two People, Filled",
+        "ref" : "e35",
+        "role" : "Image",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 93,
+          "y" : 672
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 70,
+          "x" : 57,
+          "y" : 665
+        },
+        "label" : "Conversation",
+        "ref" : "e36",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 157,
+          "y" : 672
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 37,
+          "x" : 138,
+          "y" : 665
+        },
+        "label" : "48 kHz",
+        "ref" : "e37",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 252,
+          "y" : 672
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 130,
+          "x" : 186,
+          "y" : 665
+        },
+        "label" : "#family  #archive  #voice",
+        "ref" : "e38",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 351,
+          "y" : 673
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 9,
+          "width" : 6,
+          "x" : 348,
+          "y" : 667
+        },
+        "id" : "bookmark.fill",
+        "label" : "3 chapter markers",
+        "ref" : "e39",
+        "role" : "Image",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 362,
+          "y" : 672
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 7,
+          "x" : 358,
+          "y" : 665
+        },
+        "label" : "3 chapter markers",
+        "ref" : "e40",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 64,
+          "y" : 726
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 20,
+          "width" : 56,
+          "x" : 36,
+          "y" : 716
+        },
+        "label" : "Library",
+        "ref" : "e41",
+        "role" : "Heading",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 102,
+          "y" : 726
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 7,
+          "x" : 98,
+          "y" : 719
+        },
+        "label" : "5",
+        "ref" : "e42",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 139,
+          "y" : 778
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 20,
+          "width" : 205,
+          "x" : 36,
+          "y" : 767
+        },
+        "label" : "Prophet-6 Tape Warm-Up",
+        "ref" : "e43",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 318,
+          "y" : 780
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 18,
+          "width" : 33,
+          "x" : 301,
+          "y" : 771
+        },
+        "label" : "2:45",
+        "ref" : "e44",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 353,
+          "y" : 780
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 22,
+          "width" : 22,
+          "x" : 342,
+          "y" : 769
+        },
+        "id" : "play.circle.fill",
+        "label" : "Play Prophet-6 Tape Warm-Up",
+        "ref" : "e45",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 148,
+          "y" : 798
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 223,
+          "x" : 36,
+          "y" : 790
+        },
+        "label" : "Studio B, Berlin · 25. Dec 2026 at 16:00",
+        "ref" : "e46",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 43,
+          "y" : 862
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 11,
+          "width" : 10,
+          "x" : 37,
+          "y" : 856
+        },
+        "id" : "waveform",
+        "label" : "Audio Waveform",
+        "ref" : "e47",
+        "role" : "Image",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 71,
+          "y" : 862
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 35,
+          "x" : 53,
+          "y" : 855
+        },
+        "label" : "Studio",
+        "ref" : "e48",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 117,
+          "y" : 862
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 37,
+          "x" : 98,
+          "y" : 855
+        },
+        "label" : "48 kHz",
+        "ref" : "e49",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 207,
+          "y" : 862
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 122,
+          "x" : 145,
+          "y" : 855
+        },
+        "label" : "#analog  #synth  #pads",
+        "ref" : "e50",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 351,
+          "y" : 862
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 9,
+          "width" : 6,
+          "x" : 348,
+          "y" : 857
+        },
+        "id" : "bookmark.fill",
+        "label" : "2 chapter markers",
+        "ref" : "e51",
+        "role" : "Image",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 362,
+          "y" : 862
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 7,
+          "x" : 358,
+          "y" : 855
+        },
+        "label" : "2 chapter markers",
+        "ref" : "e52",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 118,
+          "y" : 805
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 32,
+          "width" : 184,
+          "x" : 26,
+          "y" : 789
+        },
+        "label" : "Shibuya Rain Underpass, 0:00 \/ 3:34",
+        "ref" : "e53",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 233,
+          "y" : 805
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 13,
+          "x" : 226,
+          "y" : 797
+        },
+        "id" : "gobackward.15",
+        "label" : "Skip back 15 seconds",
+        "ref" : "e54",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 266,
+          "y" : 805
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 15,
+          "width" : 13,
+          "x" : 259,
+          "y" : 797
+        },
+        "id" : "play.fill",
+        "label" : "Play recording",
+        "ref" : "e55",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 297,
+          "y" : 805
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 13,
+          "x" : 290,
+          "y" : 797
+        },
+        "id" : "goforward.15",
+        "label" : "Skip forward 15 seconds",
+        "ref" : "e56",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 359,
+          "y" : 805
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 42,
+          "width" : 42,
+          "x" : 338,
+          "y" : 784
+        },
+        "id" : "mic.fill",
+        "label" : "Record new field tape",
+        "ref" : "e57",
+        "role" : "Button",
+        "visible" : true
+      }
+    ],
+    "tree_mode" : "full"
+  },
+  "next_steps" : [
+    "1 text field(s) — fill in a batch: {\"action\":\"tap\",\"ref\":\"e2\"},{\"action\":\"type\",\"text\":\"…\"}"
+  ],
+  "schema" : "flowdeck.ui",
+  "schemaVersion" : "1.0.0",
+  "screenshot" : {
+    "captured" : true,
+    "height" : 874,
+    "optimized" : false,
+    "path" : "\/Users\/peterfriese\/Workspace\/Projects\/Lickable\/showcase\/tapenote\/media\/01-unassisted-redesign\/01-home-light.png",
+    "pixel_height" : 874,
+    "pixel_width" : 402,
+    "point_height" : 874,
+    "point_width" : 402,
+    "size_bytes" : 119230,
+    "unit" : "points",
+    "width" : 402
+  },
+  "simulator" : {
+    "name" : "Simulator",
+    "runtime" : "iOS",
+    "udid" : "3A9EB771-3151-41C0-A1B3-729A1B01126E"
+  },
+  "success" : true,
+  "timestamp" : "2026-12-28T13:09:41Z",
+  "type" : "ui_snapshot"
+}

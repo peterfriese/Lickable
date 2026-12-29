@@ -1,0 +1,413 @@
+{
+  "accessibility" : {
+    "element_count" : 14,
+    "frame_space" : "points",
+    "orientation" : "portrait",
+    "recovery" : {
+      "frame_space" : "native_probe_points",
+      "limitation" : "Accessibility enumeration may be partial. Point recovery: budgetExhausted; probes: 34; recovered elements: 8. Sampling cannot prove absence. Point hits do not establish native parentage, process identity, selection, or action capability; execution requires fresh binding.",
+      "observations" : [
+        {
+          "frame" : {
+            "height" : 36.666666666666657,
+            "width" : 94.666666666666657,
+            "x" : 153.66666666666666,
+            "y" : 13.999999999999996
+          },
+          "label" : "Dynamic Island, Empty",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 201,
+            "y" : 46.791667938232422
+          },
+          "role" : "GenericElement",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 54,
+            "width" : 94,
+            "x" : 197,
+            "y" : 795
+          },
+          "label" : "Timer",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 201,
+            "y" : 832.5
+          },
+          "reported_value" : "0",
+          "role" : "RadioButton",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 54,
+            "width" : 94,
+            "x" : 111,
+            "y" : 795
+          },
+          "label" : "Brews",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 125.39999999999999,
+            "y" : 832.5
+          },
+          "reported_value" : "1",
+          "role" : "RadioButton",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 32,
+            "width" : 74,
+            "x" : 164,
+            "y" : 294.33333333333337
+          },
+          "label" : "Chemex",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 201,
+            "y" : 309.83333333333337
+          },
+          "reported_value" : "0",
+          "role" : "RadioButton",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 32,
+            "width" : 74,
+            "x" : 16,
+            "y" : 294.33333333333337
+          },
+          "label" : "All",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 62.600000000000001,
+            "y" : 309.83333333333337
+          },
+          "reported_value" : "1",
+          "role" : "RadioButton",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 32,
+            "width" : 74,
+            "x" : 90,
+            "y" : 294.33333333333337
+          },
+          "label" : "V60",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 131.80000000000001,
+            "y" : 309.83333333333337
+          },
+          "reported_value" : "0",
+          "role" : "RadioButton",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 32,
+            "width" : 74,
+            "x" : 238,
+            "y" : 294.33333333333337
+          },
+          "label" : "AeroPress",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 244.25,
+            "y" : 309.83333333333337
+          },
+          "reported_value" : "0",
+          "role" : "RadioButton",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 32,
+            "width" : 74,
+            "x" : 312,
+            "y" : 294.33333333333337
+          },
+          "label" : "Espresso",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 316.33333333333337,
+            "y" : 309.83333333333337
+          },
+          "reported_value" : "0",
+          "role" : "RadioButton",
+          "scope_binding" : "unbound"
+        }
+      ],
+      "probe_count" : 34,
+      "status" : "budgetExhausted"
+    },
+    "screen_hash" : "f14598ac1ee23a3f",
+    "tree" : [
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 437
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 874,
+          "width" : 402,
+          "x" : 0,
+          "y" : 0
+        },
+        "label" : "RoastLog",
+        "ref" : "e0",
+        "role" : "Application",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 364,
+          "y" : 84
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 36,
+          "width" : 36,
+          "x" : 346,
+          "y" : 66
+        },
+        "label" : "Log Brew",
+        "ref" : "e1",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 91,
+          "y" : 140
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 40,
+          "width" : 150,
+          "x" : 15,
+          "y" : 119
+        },
+        "label" : "RoastLog",
+        "ref" : "e2",
+        "role" : "Heading",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 437
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 874,
+          "width" : 402,
+          "x" : 0,
+          "y" : 0
+        },
+        "ref" : "e3",
+        "role" : "Group",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 80,
+          "y" : 209
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 42,
+          "width" : 87,
+          "x" : 36,
+          "y" : 187
+        },
+        "label" : "Total Brews, 6",
+        "ref" : "e4",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 190,
+          "y" : 208
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 42,
+          "width" : 79,
+          "x" : 150,
+          "y" : 187
+        },
+        "label" : "Avg Rating, 4.5",
+        "ref" : "e5",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 298,
+          "y" : 208
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 42,
+          "width" : 68,
+          "x" : 264,
+          "y" : 187
+        },
+        "label" : "Favorites, 3",
+        "ref" : "e6",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 310
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 31,
+          "width" : 370,
+          "x" : 16,
+          "y" : 294
+        },
+        "ref" : "e7",
+        "role" : "TabGroup",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 374
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 40,
+          "width" : 370,
+          "x" : 16,
+          "y" : 353
+        },
+        "label" : "6 Brews",
+        "ref" : "e8",
+        "role" : "Heading",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 469
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 149,
+          "width" : 370,
+          "x" : 16,
+          "y" : 393
+        },
+        "label" : "Ethiopia Worka Sakaro, Favorite, La Cabra, V60, 18g → 300g · 1:16.7, 2:55, Bergamot, white peach, jasmine tea finish, 5 out of 5 stars",
+        "ref" : "e9",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 618
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 149,
+          "width" : 370,
+          "x" : 16,
+          "y" : 543
+        },
+        "label" : "Colombia Pink Bourbon, Favorite, Tim Wendelboe, V60, 15g → 250g · 1:16.7, 2:40, Red currant, blood orange, syrupy body, 5 out of 5 stars",
+        "ref" : "e10",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 768
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 149,
+          "width" : 370,
+          "x" : 16,
+          "y" : 692
+        },
+        "label" : "Kenya Nyeri Karindundu, April Coffee, Chemex, 30g → 500g · 1:16.7, 4:15, Blackberry jam, hibiscus, crisp acidity, 4 out of 5 stars",
+        "ref" : "e11",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 918
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 149,
+          "width" : 370,
+          "x" : 16,
+          "y" : 842
+        },
+        "label" : "Guatemala Huehuetenango, Onyx Coffee Lab, AeroPress, 16g → 240g · 1:15.0, 2:05, Milk chocolate, toasted hazelnut, caramel, 4 out of 5 stars",
+        "ref" : "e12",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 833
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 83,
+          "width" : 402,
+          "x" : 0,
+          "y" : 791
+        },
+        "label" : "Tab Bar",
+        "ref" : "e13",
+        "role" : "Group",
+        "visible" : true
+      }
+    ],
+    "tree_mode" : "full"
+  },
+  "schema" : "flowdeck.ui",
+  "schemaVersion" : "1.0.0",
+  "screenshot" : {
+    "captured" : true,
+    "height" : 874,
+    "optimized" : false,
+    "path" : "\/Users\/peterfriese\/Workspace\/Projects\/Lickable\/showcase\/roastlog\/media\/with\/01-home-light.png",
+    "pixel_height" : 874,
+    "pixel_width" : 402,
+    "point_height" : 874,
+    "point_width" : 402,
+    "size_bytes" : 97413,
+    "unit" : "points",
+    "width" : 402
+  },
+  "simulator" : {
+    "name" : "Simulator",
+    "runtime" : "iOS",
+    "udid" : "3A9EB771-3151-41C0-A1B3-729A1B01126E"
+  },
+  "success" : true,
+  "timestamp" : "2026-12-27T23:58:32Z",
+  "type" : "ui_snapshot"
+}

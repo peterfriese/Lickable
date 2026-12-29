@@ -1,0 +1,411 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		04CB9C1C6B3CA097AB55B77D /* BrewTimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC4140E4373857E0756D1DE2 /* BrewTimerView.swift */; };
+		07DC0B968E88873368630226 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5D50C426C1BB1AFEE7BD46E6 /* Assets.xcassets */; };
+		08BF9EF6D0A7BD16D4599BC3 /* BrewTimerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA584861A1184B7543E357E7 /* BrewTimerModel.swift */; };
+		3044B6507215242DF4911ACD /* LogBrewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94BAE6F97A9CC6D52D27C9A2 /* LogBrewSheet.swift */; };
+		428C1ED48F280178ABCC1B83 /* RoastTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DAAB243E093EEF11BFE0104 /* RoastTheme.swift */; };
+		45429C339341C184F6A3D5D1 /* JournalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78666F3DCEB844A39EA0FE22 /* JournalView.swift */; };
+		4F9E9667F94BE94D1208BF95 /* StarRatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD0897303AE4308007328670 /* StarRatingView.swift */; };
+		8CA5BE1FBA4844FFCBB7ADE6 /* MethodBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07582EFB8A488D7F6CB0B596 /* MethodBadge.swift */; };
+		92CFA5FA9998A31A35C6A5A2 /* Brew.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6667EDD24678C0CCCBE1C09 /* Brew.swift */; };
+		AA1857A120072D97111B3332 /* TimerRecipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63E5E9410DC4FE1D98FE1CB0 /* TimerRecipe.swift */; };
+		BB9E0028C43D75D2AB7EA62A /* RoastLogApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ABA36D2EB1DC369BF7F4FBE /* RoastLogApp.swift */; };
+		C55BD5AB5107F13660ADC680 /* BrewDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A707992BF733BE7F3E5609DF /* BrewDetailView.swift */; };
+		E3245B0175FD65AD1A0C159F /* BrewStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D43FC0172900709E0048B3E2 /* BrewStore.swift */; };
+		E41F2132BA5BA476A32815A7 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE2DDBC8C24464015749DA2E /* ContentView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		07582EFB8A488D7F6CB0B596 /* MethodBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MethodBadge.swift; sourceTree = "<group>"; };
+		0DAAB243E093EEF11BFE0104 /* RoastTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoastTheme.swift; sourceTree = "<group>"; };
+		5D50C426C1BB1AFEE7BD46E6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		63E5E9410DC4FE1D98FE1CB0 /* TimerRecipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerRecipe.swift; sourceTree = "<group>"; };
+		78666F3DCEB844A39EA0FE22 /* JournalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalView.swift; sourceTree = "<group>"; };
+		8ABA36D2EB1DC369BF7F4FBE /* RoastLogApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoastLogApp.swift; sourceTree = "<group>"; };
+		8D6F46FF91E267D60D42C0A9 /* RoastLog.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RoastLog.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		94BAE6F97A9CC6D52D27C9A2 /* LogBrewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogBrewSheet.swift; sourceTree = "<group>"; };
+		A707992BF733BE7F3E5609DF /* BrewDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewDetailView.swift; sourceTree = "<group>"; };
+		AD0897303AE4308007328670 /* StarRatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarRatingView.swift; sourceTree = "<group>"; };
+		AE2DDBC8C24464015749DA2E /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		CA584861A1184B7543E357E7 /* BrewTimerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewTimerModel.swift; sourceTree = "<group>"; };
+		D43FC0172900709E0048B3E2 /* BrewStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewStore.swift; sourceTree = "<group>"; };
+		F6667EDD24678C0CCCBE1C09 /* Brew.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brew.swift; sourceTree = "<group>"; };
+		FC4140E4373857E0756D1DE2 /* BrewTimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewTimerView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1F3CE1936043893284C82DDC /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				AE2DDBC8C24464015749DA2E /* ContentView.swift */,
+				8ABA36D2EB1DC369BF7F4FBE /* RoastLogApp.swift */,
+				538CA5141A7A29D419CC9641 /* Models */,
+				6E54D40FF5DF4EB23EA6EC29 /* Store */,
+				BC6DC99BDE23BF7AC312869E /* Theme */,
+				D4E95B6CF01FF0E1125FFB51 /* Views */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		22A33649103729EF9E225BF2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8D6F46FF91E267D60D42C0A9 /* RoastLog.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		47DD88BD957C76CCE865DF8B = {
+			isa = PBXGroup;
+			children = (
+				8CF5B00CBCB452A9989899E0 /* Resources */,
+				1F3CE1936043893284C82DDC /* Sources */,
+				22A33649103729EF9E225BF2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		538CA5141A7A29D419CC9641 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F6667EDD24678C0CCCBE1C09 /* Brew.swift */,
+				63E5E9410DC4FE1D98FE1CB0 /* TimerRecipe.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		6E54D40FF5DF4EB23EA6EC29 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				D43FC0172900709E0048B3E2 /* BrewStore.swift */,
+				CA584861A1184B7543E357E7 /* BrewTimerModel.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		8CF5B00CBCB452A9989899E0 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				5D50C426C1BB1AFEE7BD46E6 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		BC6DC99BDE23BF7AC312869E /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				0DAAB243E093EEF11BFE0104 /* RoastTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		BF4E3DC8EBC5D76FD047801E /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				07582EFB8A488D7F6CB0B596 /* MethodBadge.swift */,
+				AD0897303AE4308007328670 /* StarRatingView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		D4E95B6CF01FF0E1125FFB51 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A707992BF733BE7F3E5609DF /* BrewDetailView.swift */,
+				FC4140E4373857E0756D1DE2 /* BrewTimerView.swift */,
+				78666F3DCEB844A39EA0FE22 /* JournalView.swift */,
+				94BAE6F97A9CC6D52D27C9A2 /* LogBrewSheet.swift */,
+				BF4E3DC8EBC5D76FD047801E /* Components */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		10F15F534AA38092790AF915 /* RoastLog */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DDC65C83056376AAF246D6C1 /* Build configuration list for PBXNativeTarget "RoastLog" */;
+			buildPhases = (
+				634856CCE913E82955163C6A /* Sources */,
+				0752B8EE467576119DEAA40D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RoastLog;
+			packageProductDependencies = (
+			);
+			productName = RoastLog;
+			productReference = 8D6F46FF91E267D60D42C0A9 /* RoastLog.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		37CE88184439F478331FAC48 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 86E8DB2FB7C398F106D49595 /* Build configuration list for PBXProject "RoastLog" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 47DD88BD957C76CCE865DF8B;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 22A33649103729EF9E225BF2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				10F15F534AA38092790AF915 /* RoastLog */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0752B8EE467576119DEAA40D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				07DC0B968E88873368630226 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		634856CCE913E82955163C6A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				92CFA5FA9998A31A35C6A5A2 /* Brew.swift in Sources */,
+				C55BD5AB5107F13660ADC680 /* BrewDetailView.swift in Sources */,
+				E3245B0175FD65AD1A0C159F /* BrewStore.swift in Sources */,
+				08BF9EF6D0A7BD16D4599BC3 /* BrewTimerModel.swift in Sources */,
+				04CB9C1C6B3CA097AB55B77D /* BrewTimerView.swift in Sources */,
+				E41F2132BA5BA476A32815A7 /* ContentView.swift in Sources */,
+				45429C339341C184F6A3D5D1 /* JournalView.swift in Sources */,
+				3044B6507215242DF4911ACD /* LogBrewSheet.swift in Sources */,
+				8CA5BE1FBA4844FFCBB7ADE6 /* MethodBadge.swift in Sources */,
+				BB9E0028C43D75D2AB7EA62A /* RoastLogApp.swift in Sources */,
+				428C1ED48F280178ABCC1B83 /* RoastTheme.swift in Sources */,
+				4F9E9667F94BE94D1208BF95 /* StarRatingView.swift in Sources */,
+				AA1857A120072D97111B3332 /* TimerRecipe.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		04171E692DFE6A2E30C8F635 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "RoastLog (Base)";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		50E71FC43B2BD5E0CD5B5EBF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.lickable.showcase.roastlog.without;
+				PRODUCT_NAME = RoastLog;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A2D09F00303DC0821856CB96 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.lickable.showcase.roastlog.without;
+				PRODUCT_NAME = RoastLog;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BC4EB3409A6BABDCF2BEA538 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "RoastLog (Base)";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		86E8DB2FB7C398F106D49595 /* Build configuration list for PBXProject "RoastLog" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				04171E692DFE6A2E30C8F635 /* Debug */,
+				BC4EB3409A6BABDCF2BEA538 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DDC65C83056376AAF246D6C1 /* Build configuration list for PBXNativeTarget "RoastLog" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A2D09F00303DC0821856CB96 /* Debug */,
+				50E71FC43B2BD5E0CD5B5EBF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 37CE88184439F478331FAC48 /* Project object */;
+}

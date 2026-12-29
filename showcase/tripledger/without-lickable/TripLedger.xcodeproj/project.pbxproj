@@ -1,0 +1,399 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1EBCB72D5F57F302887C798D /* AddExpenseSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD94998DB68A8DDF4BBC6BBA /* AddExpenseSheet.swift */; };
+		2143C115CA950E6C2F86E1E9 /* RecordSettlementSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90EF997A2A35E794D274D0B7 /* RecordSettlementSheet.swift */; };
+		2950CE49066C271944982276 /* ExpensesOverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE6F8749DBE5D160F52F67E3 /* ExpensesOverviewView.swift */; };
+		2EB2C8065E5EE117EA62C167 /* ExpenseRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848FAFA86ECCC4B04386C824 /* ExpenseRowView.swift */; };
+		48B3F68391B8FBEA0AA6DE9C /* TripModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06C9B8F163671D56D9D46FDC /* TripModels.swift */; };
+		5359664542B002FC0991A5F3 /* BalancesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0E1AD660B35CABD674B97A /* BalancesView.swift */; };
+		7D17FBC9AFD573F2FE2354E5 /* TripTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69EFAE4614A168567536FC01 /* TripTheme.swift */; };
+		85A0E83D8FF57729174F40E9 /* TripStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FC0E9F73C48FC99DC9A5EBE /* TripStore.swift */; };
+		9EAC76AF4BF5E946179C92E6 /* TripLedgerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67590CB2A50A2AA38F97BB89 /* TripLedgerApp.swift */; };
+		C870B33421FF1F1326413D41 /* CurrencyFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8DDD478ECC5CC541F2F685 /* CurrencyFormatting.swift */; };
+		CBEC7B0DAC19D1CEE5608E69 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 35A60644069818A454F319F2 /* Assets.xcassets */; };
+		DB7B02109BA2A123F7111602 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 590DC66D5A1A88AB8D0DBD38 /* ContentView.swift */; };
+		F1E9203126E4A00A6FDC3190 /* ExpenseDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA0E5E90F17381A258A9FB19 /* ExpenseDetailView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		06C9B8F163671D56D9D46FDC /* TripModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripModels.swift; sourceTree = "<group>"; };
+		06E1CD3AC71CA0D2607E2C9A /* TripLedger.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TripLedger.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0B0E1AD660B35CABD674B97A /* BalancesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BalancesView.swift; sourceTree = "<group>"; };
+		2FC0E9F73C48FC99DC9A5EBE /* TripStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripStore.swift; sourceTree = "<group>"; };
+		35A60644069818A454F319F2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		590DC66D5A1A88AB8D0DBD38 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		67590CB2A50A2AA38F97BB89 /* TripLedgerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripLedgerApp.swift; sourceTree = "<group>"; };
+		69EFAE4614A168567536FC01 /* TripTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripTheme.swift; sourceTree = "<group>"; };
+		848FAFA86ECCC4B04386C824 /* ExpenseRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseRowView.swift; sourceTree = "<group>"; };
+		90EF997A2A35E794D274D0B7 /* RecordSettlementSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordSettlementSheet.swift; sourceTree = "<group>"; };
+		CE6F8749DBE5D160F52F67E3 /* ExpensesOverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpensesOverviewView.swift; sourceTree = "<group>"; };
+		DC8DDD478ECC5CC541F2F685 /* CurrencyFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyFormatting.swift; sourceTree = "<group>"; };
+		DD94998DB68A8DDF4BBC6BBA /* AddExpenseSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddExpenseSheet.swift; sourceTree = "<group>"; };
+		FA0E5E90F17381A258A9FB19 /* ExpenseDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseDetailView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		41154F919A2BEA52188EBFE0 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				DD94998DB68A8DDF4BBC6BBA /* AddExpenseSheet.swift */,
+				0B0E1AD660B35CABD674B97A /* BalancesView.swift */,
+				FA0E5E90F17381A258A9FB19 /* ExpenseDetailView.swift */,
+				848FAFA86ECCC4B04386C824 /* ExpenseRowView.swift */,
+				CE6F8749DBE5D160F52F67E3 /* ExpensesOverviewView.swift */,
+				90EF997A2A35E794D274D0B7 /* RecordSettlementSheet.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		86705E6E74E648190DD3D848 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				2FC0E9F73C48FC99DC9A5EBE /* TripStore.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		92E561FD530D28B77DBB91B6 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				590DC66D5A1A88AB8D0DBD38 /* ContentView.swift */,
+				67590CB2A50A2AA38F97BB89 /* TripLedgerApp.swift */,
+				AA1D0F018B044FC76EC15D41 /* Models */,
+				86705E6E74E648190DD3D848 /* Store */,
+				FCAF2C7B9074EDAA0FE00A10 /* Theme */,
+				41154F919A2BEA52188EBFE0 /* Views */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		9F711ABFCB1CA3F385B3F7F6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				06E1CD3AC71CA0D2607E2C9A /* TripLedger.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AA1D0F018B044FC76EC15D41 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				DC8DDD478ECC5CC541F2F685 /* CurrencyFormatting.swift */,
+				06C9B8F163671D56D9D46FDC /* TripModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		B5A7F431469F4428C90E03FA /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				35A60644069818A454F319F2 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		E7F69BA075F63C74D2579570 = {
+			isa = PBXGroup;
+			children = (
+				B5A7F431469F4428C90E03FA /* Resources */,
+				92E561FD530D28B77DBB91B6 /* Sources */,
+				9F711ABFCB1CA3F385B3F7F6 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FCAF2C7B9074EDAA0FE00A10 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				69EFAE4614A168567536FC01 /* TripTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4624D74B52459BF0F6B0CBBA /* TripLedger */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 037341DA9E1B7078606D1B47 /* Build configuration list for PBXNativeTarget "TripLedger" */;
+			buildPhases = (
+				DB4684CCD3202781D8FE6211 /* Sources */,
+				CC370B7C7274B252EFB9CC07 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TripLedger;
+			packageProductDependencies = (
+			);
+			productName = TripLedger;
+			productReference = 06E1CD3AC71CA0D2607E2C9A /* TripLedger.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B5551EBA769A210E3A4BA470 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 15C87EEAADD01B9259D1026F /* Build configuration list for PBXProject "TripLedger" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E7F69BA075F63C74D2579570;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9F711ABFCB1CA3F385B3F7F6 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4624D74B52459BF0F6B0CBBA /* TripLedger */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CC370B7C7274B252EFB9CC07 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CBEC7B0DAC19D1CEE5608E69 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DB4684CCD3202781D8FE6211 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1EBCB72D5F57F302887C798D /* AddExpenseSheet.swift in Sources */,
+				5359664542B002FC0991A5F3 /* BalancesView.swift in Sources */,
+				DB7B02109BA2A123F7111602 /* ContentView.swift in Sources */,
+				C870B33421FF1F1326413D41 /* CurrencyFormatting.swift in Sources */,
+				F1E9203126E4A00A6FDC3190 /* ExpenseDetailView.swift in Sources */,
+				2EB2C8065E5EE117EA62C167 /* ExpenseRowView.swift in Sources */,
+				2950CE49066C271944982276 /* ExpensesOverviewView.swift in Sources */,
+				2143C115CA950E6C2F86E1E9 /* RecordSettlementSheet.swift in Sources */,
+				9EAC76AF4BF5E946179C92E6 /* TripLedgerApp.swift in Sources */,
+				48B3F68391B8FBEA0AA6DE9C /* TripModels.swift in Sources */,
+				85A0E83D8FF57729174F40E9 /* TripStore.swift in Sources */,
+				7D17FBC9AFD573F2FE2354E5 /* TripTheme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		10B31C7892803887583A2F95 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "TripLedger (Base)";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		73BE3A458B23A7BCFD347F94 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.lickable.showcase.tripledger.without;
+				PRODUCT_NAME = TripLedger;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E5B3D2F66B3422F24FADEF3C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.lickable.showcase.tripledger.without;
+				PRODUCT_NAME = TripLedger;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F21E3549153F6CE8E7537CBA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "TripLedger (Base)";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		037341DA9E1B7078606D1B47 /* Build configuration list for PBXNativeTarget "TripLedger" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				73BE3A458B23A7BCFD347F94 /* Debug */,
+				E5B3D2F66B3422F24FADEF3C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		15C87EEAADD01B9259D1026F /* Build configuration list for PBXProject "TripLedger" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F21E3549153F6CE8E7537CBA /* Debug */,
+				10B31C7892803887583A2F95 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B5551EBA769A210E3A4BA470 /* Project object */;
+}

@@ -1,0 +1,496 @@
+{
+  "accessibility" : {
+    "element_count" : 17,
+    "frame_space" : "points",
+    "orientation" : "portrait",
+    "recovery" : {
+      "frame_space" : "native_probe_points",
+      "limitation" : "Accessibility enumeration may be partial. Point recovery: budgetExhausted; probes: 47; recovered elements: 10. Sampling cannot prove absence. Point hits do not establish native parentage, process identity, selection, or action capability; execution requires fresh binding.",
+      "observations" : [
+        {
+          "frame" : {
+            "height" : 40.666666666666671,
+            "width" : 318,
+            "x" : 16,
+            "y" : 119.66666666666667
+          },
+          "label" : "Kyoto Autumn 2026",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 106.5,
+            "y" : 140.25
+          },
+          "role" : "Heading",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 36,
+            "width" : 41.333333333333314,
+            "x" : 287.33333333333331,
+            "y" : 66
+          },
+          "label" : "Filter Category",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 295.5,
+            "y" : 88.5
+          },
+          "role" : "Button",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 36,
+            "width" : 37.333333333333314,
+            "x" : 344.66666666666663,
+            "y" : 66
+          },
+          "label" : "Add Expense",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 363.33333333333326,
+            "y" : 84
+          },
+          "role" : "Button",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 54,
+            "width" : 94,
+            "x" : 197,
+            "y" : 795
+          },
+          "label" : "Balances",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 201,
+            "y" : 832.5
+          },
+          "reported_value" : "0",
+          "role" : "RadioButton",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 54,
+            "width" : 94,
+            "x" : 111,
+            "y" : 795
+          },
+          "label" : "Expenses",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 125.39999999999999,
+            "y" : 832.5
+          },
+          "reported_value" : "1",
+          "role" : "RadioButton",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 32,
+            "width" : 69.200000000000017,
+            "x" : 166.40000000000001,
+            "y" : 499
+          },
+          "label" : "Jonas",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 201,
+            "y" : 514.5
+          },
+          "reported_value" : "0",
+          "role" : "RadioButton",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 32,
+            "width" : 69.200000000000003,
+            "x" : 28,
+            "y" : 499
+          },
+          "label" : "All",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 72.200000000000003,
+            "y" : 514.5
+          },
+          "reported_value" : "1",
+          "role" : "RadioButton",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 32,
+            "width" : 69.200000000000003,
+            "x" : 97.200000000000003,
+            "y" : 499
+          },
+          "label" : "Maya",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 136.59999999999999,
+            "y" : 514.5
+          },
+          "reported_value" : "0",
+          "role" : "RadioButton",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 32,
+            "width" : 69.199999999999989,
+            "x" : 235.60000000000002,
+            "y" : 499
+          },
+          "label" : "Priya",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 241.25,
+            "y" : 514.5
+          },
+          "reported_value" : "0",
+          "role" : "RadioButton",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 32,
+            "width" : 69.199999999999989,
+            "x" : 304.80000000000001,
+            "y" : 499
+          },
+          "label" : "Sam",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 308.33333333333337,
+            "y" : 514.5
+          },
+          "reported_value" : "0",
+          "role" : "RadioButton",
+          "scope_binding" : "unbound"
+        }
+      ],
+      "probe_count" : 47,
+      "status" : "budgetExhausted"
+    },
+    "screen_hash" : "5ca59e8e55a7f63",
+    "tree" : [
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 437
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 874,
+          "width" : 402,
+          "x" : 0,
+          "y" : 0
+        },
+        "label" : "TripLedger",
+        "ref" : "e0",
+        "role" : "Application",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 115
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 106,
+          "width" : 402,
+          "x" : 0,
+          "y" : 62
+        },
+        "id" : "Kyoto Autumn 2026",
+        "ref" : "e1",
+        "role" : "Group",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 437
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 874,
+          "width" : 402,
+          "x" : 0,
+          "y" : 0
+        },
+        "ref" : "e2",
+        "role" : "Group",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 196
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 18,
+          "width" : 330,
+          "x" : 36,
+          "y" : 187
+        },
+        "label" : "4 travelers · EUR, You are owed 451,25 €",
+        "ref" : "e3",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 111,
+          "y" : 245
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 51,
+          "width" : 149,
+          "x" : 36,
+          "y" : 219
+        },
+        "label" : "Total Trip Spend, 1.853,00 €",
+        "ref" : "e4",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 310,
+          "y" : 240
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 41,
+          "width" : 111,
+          "x" : 254,
+          "y" : 219
+        },
+        "label" : "Your Share (Maya), 463,25 €",
+        "ref" : "e5",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 295
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 18,
+          "width" : 330,
+          "x" : 36,
+          "y" : 286
+        },
+        "label" : "Maya (You), owed 451,25 €",
+        "ref" : "e6",
+        "role" : "GenericElement",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 321
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 18,
+          "width" : 330,
+          "x" : 36,
+          "y" : 312
+        },
+        "label" : "Jonas, owes 39,25 €",
+        "ref" : "e7",
+        "role" : "GenericElement",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 347
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 18,
+          "width" : 330,
+          "x" : 36,
+          "y" : 338
+        },
+        "label" : "Priya, owes 96,75 €",
+        "ref" : "e8",
+        "role" : "GenericElement",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 373
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 18,
+          "width" : 330,
+          "x" : 36,
+          "y" : 364
+        },
+        "label" : "Sam, owes 315,25 €",
+        "ref" : "e9",
+        "role" : "GenericElement",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 427
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 52,
+          "width" : 370,
+          "x" : 16,
+          "y" : 401
+        },
+        "label" : "View Balances & Settle Up",
+        "ref" : "e10",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 515
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 31,
+          "width" : 346,
+          "x" : 28,
+          "y" : 499
+        },
+        "ref" : "e11",
+        "role" : "TabGroup",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 578
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 40,
+          "width" : 370,
+          "x" : 16,
+          "y" : 558
+        },
+        "label" : "15. Nov",
+        "ref" : "e12",
+        "role" : "Heading",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 657
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 117,
+          "width" : 370,
+          "x" : 16,
+          "y" : 598
+        },
+        "label" : "Gion Ramen & Highballs, Dining, 118,50 €, paid by Priya, Split equally (4), 15. Nov",
+        "ref" : "e13",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 753
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 40,
+          "width" : 370,
+          "x" : 16,
+          "y" : 733
+        },
+        "label" : "14. Nov",
+        "ref" : "e14",
+        "role" : "Heading",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 832
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 117,
+          "width" : 370,
+          "x" : 16,
+          "y" : 773
+        },
+        "label" : "7-Eleven Snacks & ICOCA Top-Ups, Groceries, 52,00 €, paid by Sam, Split equally (4), 14. Nov",
+        "ref" : "e15",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 833
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 83,
+          "width" : 402,
+          "x" : 0,
+          "y" : 791
+        },
+        "label" : "Tab Bar",
+        "ref" : "e16",
+        "role" : "Group",
+        "visible" : true
+      }
+    ],
+    "tree_mode" : "full"
+  },
+  "schema" : "flowdeck.ui",
+  "schemaVersion" : "1.0.0",
+  "screenshot" : {
+    "captured" : true,
+    "height" : 874,
+    "optimized" : false,
+    "path" : "\/Users\/peterfriese\/Workspace\/Projects\/Lickable\/showcase\/tripledger\/media\/with\/01-home-light.png",
+    "pixel_height" : 874,
+    "pixel_width" : 402,
+    "point_height" : 874,
+    "point_width" : 402,
+    "size_bytes" : 99502,
+    "unit" : "points",
+    "width" : 402
+  },
+  "simulator" : {
+    "name" : "Simulator",
+    "runtime" : "iOS",
+    "udid" : "3A9EB771-3151-41C0-A1B3-729A1B01126E"
+  },
+  "success" : true,
+  "timestamp" : "2026-12-27T23:56:29Z",
+  "type" : "ui_snapshot"
+}

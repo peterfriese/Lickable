@@ -1,0 +1,805 @@
+{
+  "accessibility" : {
+    "element_count" : 39,
+    "frame_space" : "points",
+    "orientation" : "portrait",
+    "recovery" : {
+      "frame_space" : "native_probe_points",
+      "limitation" : "Accessibility enumeration may be partial. Point recovery: budgetExhausted; probes: 40; recovered elements: 5. Sampling cannot prove absence. Point hits do not establish native parentage, process identity, selection, or action capability; execution requires fresh binding.",
+      "observations" : [
+        {
+          "frame" : {
+            "height" : 40.666666666666671,
+            "width" : 318,
+            "x" : 16,
+            "y" : 119.66666666666667
+          },
+          "label" : "Kyoto Autumn 2026",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 106.5,
+            "y" : 139.25000381469727
+          },
+          "role" : "Heading",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 36,
+            "width" : 30,
+            "x" : 23,
+            "y" : 66
+          },
+          "label" : "Trip Options",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 38,
+            "y" : 84
+          },
+          "role" : "PopUpButton",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 36,
+            "width" : 36,
+            "x" : 346,
+            "y" : 66
+          },
+          "id" : "addExpenseToolbarButton",
+          "label" : "Add Expense",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 364,
+            "y" : 84
+          },
+          "role" : "Button",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 54,
+            "width" : 94,
+            "x" : 197,
+            "y" : 795
+          },
+          "label" : "Balances",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 201,
+            "y" : 832.5
+          },
+          "reported_value" : "0",
+          "role" : "RadioButton",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 54,
+            "width" : 94,
+            "x" : 111,
+            "y" : 795
+          },
+          "label" : "Expenses",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 125.39999999999999,
+            "y" : 832.5
+          },
+          "reported_value" : "1",
+          "role" : "RadioButton",
+          "scope_binding" : "unbound"
+        }
+      ],
+      "probe_count" : 40,
+      "status" : "budgetExhausted"
+    },
+    "screen_hash" : "e81c8ab5675dd35d",
+    "tree" : [
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 437
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 874,
+          "width" : 402,
+          "x" : 0,
+          "y" : 0
+        },
+        "label" : "TripLedger (Base)",
+        "ref" : "e0",
+        "role" : "Application",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 115
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 106,
+          "width" : 402,
+          "x" : 0,
+          "y" : 62
+        },
+        "id" : "Kyoto Autumn 2026",
+        "ref" : "e1",
+        "role" : "Group",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 437
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 874,
+          "width" : 402,
+          "x" : 0,
+          "y" : 0
+        },
+        "ref" : "e2",
+        "role" : "Group",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 106,
+          "y" : 193
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 15,
+          "width" : 151,
+          "x" : 29,
+          "y" : 185
+        },
+        "label" : "4 travelers · EUR €",
+        "ref" : "e3",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 298,
+          "y" : 193
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 127,
+          "x" : 234,
+          "y" : 186
+        },
+        "label" : "You're owed €136.00",
+        "ref" : "e4",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 79,
+          "y" : 226
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 94,
+          "x" : 32,
+          "y" : 218
+        },
+        "label" : "Total Trip Spend",
+        "ref" : "e5",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 317,
+          "y" : 226
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 106,
+          "x" : 263,
+          "y" : 218
+        },
+        "label" : "Your Share (Maya)",
+        "ref" : "e6",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 105,
+          "y" : 253
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 33,
+          "width" : 145,
+          "x" : 32,
+          "y" : 235
+        },
+        "id" : "totalTripSpendValue",
+        "label" : "€1,853.00",
+        "ref" : "e7",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 329,
+          "y" : 248
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 23,
+          "width" : 81,
+          "x" : 288,
+          "y" : 235
+        },
+        "id" : "yourShareValue",
+        "label" : "€463.25",
+        "ref" : "e8",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 82,
+          "y" : 305
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 100,
+          "x" : 32,
+          "y" : 297
+        },
+        "label" : "OWED VS. OWES",
+        "ref" : "e9",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 336,
+          "y" : 305
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 66,
+          "x" : 303,
+          "y" : 297
+        },
+        "id" : "summarySettleUpButton",
+        "label" : "Settle Up",
+        "ref" : "e10",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 95,
+          "y" : 331
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 66,
+          "x" : 62,
+          "y" : 323
+        },
+        "label" : "Maya (You)",
+        "ref" : "e11",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 340,
+          "y" : 331
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 59,
+          "x" : 310,
+          "y" : 323
+        },
+        "label" : "+€136.00",
+        "ref" : "e12",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 79,
+          "y" : 360
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 34,
+          "x" : 62,
+          "y" : 352
+        },
+        "label" : "Jonas",
+        "ref" : "e13",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 345,
+          "y" : 360
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 49,
+          "x" : 320,
+          "y" : 352
+        },
+        "label" : "-€39.25",
+        "ref" : "e14",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 77,
+          "y" : 389
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 29,
+          "x" : 62,
+          "y" : 381
+        },
+        "label" : "Priya",
+        "ref" : "e15",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 345,
+          "y" : 389
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 49,
+          "x" : 320,
+          "y" : 381
+        },
+        "label" : "-€96.75",
+        "ref" : "e16",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 75,
+          "y" : 418
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 25,
+          "x" : 62,
+          "y" : 410
+        },
+        "label" : "Sam",
+        "ref" : "e17",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 352,
+          "y" : 418
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 36,
+          "x" : 334,
+          "y" : 410
+        },
+        "label" : "€0.00",
+        "ref" : "e18",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 465
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 44,
+          "width" : 338,
+          "x" : 32,
+          "y" : 443
+        },
+        "id" : "summaryAddExpenseButton",
+        "label" : "Add Expense",
+        "ref" : "e19",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 74,
+          "y" : 535
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 28,
+          "width" : 107,
+          "x" : 20,
+          "y" : 521
+        },
+        "id" : "payerFilter_All",
+        "label" : "All Payers",
+        "ref" : "e20",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 163,
+          "y" : 535
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 28,
+          "width" : 55,
+          "x" : 135,
+          "y" : 521
+        },
+        "id" : "payerFilter_Maya",
+        "label" : "Maya",
+        "ref" : "e21",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 228,
+          "y" : 535
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 28,
+          "width" : 59,
+          "x" : 198,
+          "y" : 521
+        },
+        "id" : "payerFilter_Jonas",
+        "label" : "Jonas",
+        "ref" : "e22",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 293,
+          "y" : 535
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 28,
+          "width" : 54,
+          "x" : 265,
+          "y" : 521
+        },
+        "id" : "payerFilter_Priya",
+        "label" : "Priya",
+        "ref" : "e23",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 353,
+          "y" : 535
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 28,
+          "width" : 50,
+          "x" : 327,
+          "y" : 521
+        },
+        "id" : "payerFilter_Sam",
+        "label" : "Sam",
+        "ref" : "e24",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 83,
+          "y" : 573
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 28,
+          "width" : 126,
+          "x" : 20,
+          "y" : 559
+        },
+        "id" : "categoryFilter_All",
+        "label" : "All Categories",
+        "ref" : "e25",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 193,
+          "y" : 573
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 30,
+          "width" : 78,
+          "x" : 154,
+          "y" : 558
+        },
+        "id" : "categoryFilter_Dining",
+        "label" : "Dining",
+        "ref" : "e26",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 282,
+          "y" : 573
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 31,
+          "width" : 83,
+          "x" : 240,
+          "y" : 557
+        },
+        "id" : "categoryFilter_Transit",
+        "label" : "Transit",
+        "ref" : "e27",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 379,
+          "y" : 573
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 28,
+          "width" : 94,
+          "x" : 332,
+          "y" : 559
+        },
+        "id" : "categoryFilter_Lodging",
+        "label" : "Lodging",
+        "ref" : "e28",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 485,
+          "y" : 573
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 28,
+          "width" : 101,
+          "x" : 434,
+          "y" : 559
+        },
+        "id" : "categoryFilter_Activities",
+        "label" : "Activities",
+        "ref" : "e29",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 596,
+          "y" : 573
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 29,
+          "width" : 103,
+          "x" : 544,
+          "y" : 558
+        },
+        "id" : "categoryFilter_Groceries",
+        "label" : "Groceries",
+        "ref" : "e30",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 78,
+          "y" : 622
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 18,
+          "width" : 84,
+          "x" : 36,
+          "y" : 613
+        },
+        "label" : "Sun 15. Nov",
+        "ref" : "e31",
+        "role" : "Heading",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 340,
+          "y" : 622
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 51,
+          "x" : 314,
+          "y" : 614
+        },
+        "label" : "€118.50",
+        "ref" : "e32",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 687
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 91,
+          "width" : 370,
+          "x" : 16,
+          "y" : 641
+        },
+        "id" : "expenseRow_Gion Ramen & Highballs",
+        "label" : "Gion Ramen & Highballs, Dining, €118.50, paid by Priya, Split equally (4), 15. Nov",
+        "ref" : "e33",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 76,
+          "y" : 757
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 18,
+          "width" : 80,
+          "x" : 36,
+          "y" : 748
+        },
+        "label" : "Sat 14. Nov",
+        "ref" : "e34",
+        "role" : "Heading",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 340,
+          "y" : 757
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 51,
+          "x" : 314,
+          "y" : 750
+        },
+        "label" : "€116.00",
+        "ref" : "e35",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 822
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 91,
+          "width" : 370,
+          "x" : 16,
+          "y" : 776
+        },
+        "id" : "expenseRow_7-Eleven Snacks & ICOCA Top-Ups",
+        "label" : "7-Eleven Snacks & ICOCA Top-Ups, Groceries, €52.00, paid by Sam, Split equally (4), 14. Nov",
+        "ref" : "e36",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 913
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 91,
+          "width" : 370,
+          "x" : 16,
+          "y" : 867
+        },
+        "id" : "expenseRow_Fushimi Inari & Kiyomizu Passes",
+        "label" : "Fushimi Inari & Kiyomizu Passes, Activities, €64.00, paid by Jonas, Split equally (4), 14. Nov",
+        "ref" : "e37",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 833
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 83,
+          "width" : 402,
+          "x" : 0,
+          "y" : 791
+        },
+        "label" : "Tab Bar",
+        "ref" : "e38",
+        "role" : "Group",
+        "visible" : true
+      }
+    ],
+    "tree_mode" : "full"
+  },
+  "schema" : "flowdeck.ui",
+  "schemaVersion" : "1.0.0",
+  "screenshot" : {
+    "captured" : true,
+    "height" : 874,
+    "optimized" : false,
+    "path" : "\/Users\/peterfriese\/Workspace\/Projects\/Lickable\/showcase\/tripledger\/media\/without\/01-home-light.png",
+    "pixel_height" : 874,
+    "pixel_width" : 402,
+    "point_height" : 874,
+    "point_width" : 402,
+    "size_bytes" : 122782,
+    "unit" : "points",
+    "width" : 402
+  },
+  "simulator" : {
+    "name" : "Simulator",
+    "runtime" : "iOS",
+    "udid" : "3A9EB771-3151-41C0-A1B3-729A1B01126E"
+  },
+  "success" : true,
+  "timestamp" : "2026-12-27T23:55:47Z",
+  "type" : "ui_snapshot"
+}

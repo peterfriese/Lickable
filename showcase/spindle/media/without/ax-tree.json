@@ -1,0 +1,437 @@
+{
+  "accessibility" : {
+    "element_count" : 20,
+    "frame_space" : "points",
+    "orientation" : "portrait",
+    "recovery" : {
+      "frame_space" : "native_probe_points",
+      "limitation" : "Accessibility enumeration may be partial. Point recovery: sampled; probes: 20; recovered elements: 3. Sampling cannot prove absence. Point hits do not establish native parentage, process identity, selection, or action capability; execution requires fresh binding.",
+      "observations" : [
+        {
+          "frame" : {
+            "height" : 36,
+            "width" : 41.666666666666686,
+            "x" : 286.66666666666663,
+            "y" : 66
+          },
+          "id" : "list.bullet",
+          "label" : "Switch to List View",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 307.5,
+            "y" : 84
+          },
+          "role" : "Button",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 40.666666666666671,
+            "width" : 119.66666666666666,
+            "x" : 15.999999999999993,
+            "y" : 119.66666666666667
+          },
+          "label" : "Spindle",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 75.833333333333314,
+            "y" : 140
+          },
+          "role" : "Heading",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 36,
+            "width" : 37.666666666666686,
+            "x" : 344.33333333333331,
+            "y" : 66
+          },
+          "id" : "plus",
+          "label" : "Add Record",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 363.16666666666663,
+            "y" : 84
+          },
+          "role" : "Button",
+          "scope_binding" : "unbound"
+        }
+      ],
+      "probe_count" : 20,
+      "status" : "sampled"
+    },
+    "screen_hash" : "900ba859446bdf51",
+    "tree" : [
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 437
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 874,
+          "width" : 402,
+          "x" : 0,
+          "y" : 0
+        },
+        "label" : "Spindle (Base)",
+        "ref" : "e0",
+        "role" : "Application",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 157,
+          "y" : 804
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 44,
+          "width" : 266,
+          "x" : 24,
+          "y" : 782
+        },
+        "label" : "Now Spinning: So What by Miles Davis. Open queue.",
+        "ref" : "e1",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 321,
+          "y" : 804
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 38,
+          "width" : 38,
+          "x" : 302,
+          "y" : 785
+        },
+        "id" : "play.fill",
+        "label" : "Play",
+        "ref" : "e2",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 362,
+          "y" : 804
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 36,
+          "width" : 36,
+          "x" : 344,
+          "y" : 786
+        },
+        "id" : "forward.fill",
+        "label" : "Next Track",
+        "ref" : "e3",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 115
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 106,
+          "width" : 402,
+          "x" : 0,
+          "y" : 62
+        },
+        "id" : "Spindle",
+        "ref" : "e4",
+        "role" : "Group",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 55,
+          "y" : 187
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 34,
+          "width" : 77,
+          "x" : 16,
+          "y" : 170
+        },
+        "label" : "All, 8",
+        "ref" : "e5",
+        "role" : "Button",
+        "traits" : [
+          "selected"
+        ],
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 185,
+          "y" : 187
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 34,
+          "width" : 168,
+          "x" : 101,
+          "y" : 170
+        },
+        "label" : "Late Night Jazz, 3",
+        "ref" : "e6",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 383,
+          "y" : 187
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 34,
+          "width" : 210,
+          "x" : 277,
+          "y" : 170
+        },
+        "label" : "Ambient & Electronic, 3",
+        "ref" : "e7",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 576,
+          "y" : 187
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 34,
+          "width" : 160,
+          "x" : 496,
+          "y" : 170
+        },
+        "label" : "Indie Classics, 2",
+        "ref" : "e8",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 726,
+          "y" : 187
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 34,
+          "width" : 124,
+          "x" : 664,
+          "y" : 170
+        },
+        "label" : "Favorites, 4",
+        "ref" : "e9",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 79,
+          "y" : 231
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 18,
+          "width" : 126,
+          "x" : 16,
+          "y" : 222
+        },
+        "label" : "8 records in crate",
+        "ref" : "e10",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 361,
+          "y" : 232
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 49,
+          "x" : 336,
+          "y" : 225
+        },
+        "label" : "96 spins",
+        "ref" : "e11",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 105,
+          "y" : 374
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 236,
+          "width" : 177,
+          "x" : 16,
+          "y" : 256
+        },
+        "label" : "MILES DAVIS, CL 1355, Kind of Blue, COLUMBIA, 1959, LOADED, Kind of Blue, Miles Davis, 1959, ·, 180g Mono Reissue",
+        "ref" : "e12",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 298,
+          "y" : 374
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 236,
+          "width" : 177,
+          "x" : 209,
+          "y" : 256
+        },
+        "label" : "BRIAN ENO, AMB 001, Music for Airports, POLYDOR, 1978, Music for Airports, Brian Eno, 1978, ·, UK Original Press",
+        "ref" : "e13",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 105,
+          "y" : 631
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 236,
+          "width" : 177,
+          "x" : 16,
+          "y" : 512
+        },
+        "label" : "RADIOHEAD, XLLP 324, In Rainbows, XL RECORDINGS, 2007, In Rainbows, Radiohead, 2007, ·, 180g Gatefold",
+        "ref" : "e14",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 298,
+          "y" : 631
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 236,
+          "width" : 177,
+          "x" : 209,
+          "y" : 512
+        },
+        "label" : "JOHN COLTRANE, A-77, A Love Supreme, IMPULSE!, 1965, A Love Supreme, John Coltrane, 1965, ·, Acoustic Sounds 180g",
+        "ref" : "e15",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 105,
+          "y" : 888
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 236,
+          "width" : 177,
+          "x" : 16,
+          "y" : 769
+        },
+        "label" : "APHEX TWIN, AMB 3922, Selected Ambient Works 85–92, APOLLO, 1992, Selected Ambient Works 85–92, Aphex Twin, 1992, ·, 2xLP Reissue",
+        "ref" : "e16",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 298,
+          "y" : 888
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 236,
+          "width" : 177,
+          "x" : 209,
+          "y" : 769
+        },
+        "label" : "FLEETWOOD MAC, BSK 3010, Rumours, WARNER BROS., 1977, Rumours, Fleetwood Mac, 1977, ·, 45 RPM 2xLP",
+        "ref" : "e17",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 105,
+          "y" : 1144
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 236,
+          "width" : 177,
+          "x" : 16,
+          "y" : 1026
+        },
+        "label" : "CHET BAKER, PJ-1222, Chet Baker Sings, PACIFIC JAZZ, 1954, Chet Baker Sings, Chet Baker, 1954, ·, Tone Poet 180g",
+        "ref" : "e18",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 298,
+          "y" : 1144
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 236,
+          "width" : 177,
+          "x" : 209,
+          "y" : 1026
+        },
+        "label" : "BURIAL, HDBLP002, Untrue, HYPERDUB, 2007, Untrue, Burial, 2007, ·, 2xLP Gatefold",
+        "ref" : "e19",
+        "role" : "Button",
+        "visible" : true
+      }
+    ],
+    "tree_mode" : "full"
+  },
+  "schema" : "flowdeck.ui",
+  "schemaVersion" : "1.0.0",
+  "screenshot" : {
+    "captured" : true,
+    "height" : 874,
+    "optimized" : false,
+    "path" : "\/Users\/peterfriese\/Workspace\/Projects\/Lickable\/showcase\/spindle\/media\/without\/01-home-light.png",
+    "pixel_height" : 874,
+    "pixel_width" : 402,
+    "point_height" : 874,
+    "point_width" : 402,
+    "size_bytes" : 262890,
+    "unit" : "points",
+    "width" : 402
+  },
+  "simulator" : {
+    "name" : "Simulator",
+    "runtime" : "iOS",
+    "udid" : "3A9EB771-3151-41C0-A1B3-729A1B01126E"
+  },
+  "success" : true,
+  "timestamp" : "2026-12-27T23:59:24Z",
+  "type" : "ui_snapshot"
+}

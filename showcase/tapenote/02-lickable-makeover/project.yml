@@ -1,0 +1,53 @@
+name: TapeNote
+options:
+  bundleIdPrefix: dev.lickable.showcase.tapenote
+  deploymentTarget:
+    iOS: "26.0"
+  xcodeVersion: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_CFBundleDisplayName: "TapeNote"
+    INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+    INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+    INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+targets:
+  TapeNote:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Sources
+      - path: Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.lickable.showcase.tapenote.lickable
+        PRODUCT_NAME: TapeNote
+        ENABLE_TESTABILITY: YES
+  TapeNoteTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Tests
+    dependencies:
+      - target: TapeNote
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.lickable.showcase.tapenote.lickable.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/TapeNote.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TapeNote"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  TapeNote:
+    build:
+      targets:
+        TapeNote: all
+        TapeNoteTests: [test]
+    test:
+      targets:
+        - TapeNoteTests

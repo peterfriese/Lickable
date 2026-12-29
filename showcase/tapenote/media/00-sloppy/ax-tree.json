@@ -1,0 +1,1700 @@
+{
+  "accessibility" : {
+    "element_count" : 96,
+    "frame_space" : "points",
+    "orientation" : "portrait",
+    "recovery" : {
+      "frame_space" : "native_probe_points",
+      "limitation" : "Accessibility enumeration may be partial. Point recovery: notAttempted; probes: 0; recovered elements: 0. Sampling cannot prove absence. Point hits do not establish native parentage, process identity, selection, or action capability; execution requires fresh binding.",
+      "observations" : [
+
+      ],
+      "probe_count" : 0,
+      "status" : "notAttempted"
+    },
+    "screen_hash" : "1f1156f38c5b4ffe",
+    "tree" : [
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 437
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 874,
+          "width" : 402,
+          "x" : 0,
+          "y" : 0
+        },
+        "label" : "TapeNote (Sloppy)",
+        "ref" : "e0",
+        "role" : "Application",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 348,
+          "y" : 723
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 72,
+          "width" : 72,
+          "x" : 312,
+          "y" : 686
+        },
+        "id" : "mic.fill",
+        "label" : "Record new field tape",
+        "ref" : "e1",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 119,
+          "y" : 801
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 38,
+          "width" : 181,
+          "x" : 28,
+          "y" : 782
+        },
+        "label" : "Shibuya Rain Underpass, 0:00 \/ 3:34, • 1×",
+        "ref" : "e2",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 264,
+          "y" : 801
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 32,
+          "width" : 32,
+          "x" : 248,
+          "y" : 785
+        },
+        "id" : "gobackward.15",
+        "label" : "Go Backward 15 Seconds",
+        "ref" : "e3",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 311,
+          "y" : 801
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 38,
+          "width" : 38,
+          "x" : 292,
+          "y" : 782
+        },
+        "id" : "play.fill",
+        "label" : "Play recording",
+        "ref" : "e4",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 358,
+          "y" : 801
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 32,
+          "width" : 32,
+          "x" : 342,
+          "y" : 785
+        },
+        "id" : "goforward.15",
+        "label" : "Go Forward 15 Seconds",
+        "ref" : "e5",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 47,
+          "y" : 107
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 22,
+          "width" : 22,
+          "x" : 36,
+          "y" : 96
+        },
+        "id" : "waveform.circle.fill",
+        "label" : "Waveform In A Filled Circle",
+        "ref" : "e6",
+        "role" : "Image",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 135,
+          "y" : 107
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 33,
+          "width" : 134,
+          "x" : 68,
+          "y" : 90
+        },
+        "label" : "TapeNote",
+        "ref" : "e7",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 296,
+          "y" : 124
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 123,
+          "x" : 234,
+          "y" : 116
+        },
+        "label" : "Offline Mode • Local Storage",
+        "ref" : "e8",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 92,
+          "y" : 142
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 30,
+          "width" : 116,
+          "x" : 34,
+          "y" : 126
+        },
+        "label" : "AI Field Recorder & Acoustic Journal",
+        "ref" : "e9",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 51,
+          "y" : 191
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 12,
+          "width" : 9,
+          "x" : 46,
+          "y" : 185
+        },
+        "id" : "mic.fill",
+        "label" : "Microphone",
+        "ref" : "e10",
+        "role" : "Image",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 68,
+          "y" : 191
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 20,
+          "width" : 11,
+          "x" : 62,
+          "y" : 181
+        },
+        "label" : "8",
+        "ref" : "e11",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 167,
+          "y" : 191
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 11,
+          "width" : 11,
+          "x" : 160,
+          "y" : 185
+        },
+        "id" : "clock.fill",
+        "label" : "Clock",
+        "ref" : "e12",
+        "role" : "Image",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 208,
+          "y" : 191
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 20,
+          "width" : 60,
+          "x" : 178,
+          "y" : 181
+        },
+        "label" : "0.6 hrs",
+        "ref" : "e13",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 280,
+          "y" : 191
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 12,
+          "width" : 8,
+          "x" : 276,
+          "y" : 185
+        },
+        "id" : "bookmark.fill",
+        "label" : "Bookmark",
+        "ref" : "e14",
+        "role" : "Image",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 303,
+          "y" : 191
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 20,
+          "width" : 23,
+          "x" : 291,
+          "y" : 181
+        },
+        "label" : "17",
+        "ref" : "e15",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 76,
+          "y" : 212
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 61,
+          "x" : 45,
+          "y" : 205
+        },
+        "label" : "Recordings",
+        "ref" : "e16",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 198,
+          "y" : 212
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 77,
+          "x" : 159,
+          "y" : 205
+        },
+        "label" : "Hours Recorded",
+        "ref" : "e17",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 297,
+          "y" : 212
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 44,
+          "x" : 274,
+          "y" : 205
+        },
+        "label" : "Markers",
+        "ref" : "e18",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 48,
+          "y" : 295
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 23,
+          "width" : 19,
+          "x" : 38,
+          "y" : 283
+        },
+        "id" : "sparkles",
+        "label" : "Sparkle",
+        "ref" : "e19",
+        "role" : "Image",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 176,
+          "y" : 295
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 33,
+          "width" : 196,
+          "x" : 78,
+          "y" : 277
+        },
+        "label" : "Pro Tip: Tap any waveform to scrub or drop chapter markers!",
+        "ref" : "e20",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 344,
+          "y" : 295
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 33,
+          "x" : 327,
+          "y" : 287
+        },
+        "label" : "Got it",
+        "ref" : "e21",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 40,
+          "y" : 365
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 16,
+          "width" : 16,
+          "x" : 32,
+          "y" : 356
+        },
+        "id" : "magnifyingglass",
+        "label" : "Search",
+        "ref" : "e22",
+        "role" : "Image",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 216,
+          "y" : 365
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 22,
+          "width" : 311,
+          "x" : 60,
+          "y" : 353
+        },
+        "ref" : "e23",
+        "role" : "TextField",
+        "value" : "Search tapes, locations, notes, or tags...",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 50,
+          "y" : 419
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 36,
+          "width" : 67,
+          "x" : 16,
+          "y" : 400
+        },
+        "label" : "All",
+        "ref" : "e24",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 138,
+          "y" : 419
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 37,
+          "width" : 94,
+          "x" : 90,
+          "y" : 400
+        },
+        "label" : "Urban",
+        "ref" : "e25",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 242,
+          "y" : 419
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 37,
+          "width" : 100,
+          "x" : 191,
+          "y" : 400
+        },
+        "label" : "Nature",
+        "ref" : "e26",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 348,
+          "y" : 419
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 37,
+          "width" : 97,
+          "x" : 299,
+          "y" : 400
+        },
+        "label" : "Studio",
+        "ref" : "e27",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 480,
+          "y" : 419
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 37,
+          "width" : 151,
+          "x" : 403,
+          "y" : 400
+        },
+        "label" : "Conversation",
+        "ref" : "e28",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 68,
+          "y" : 483
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 53,
+          "x" : 41,
+          "y" : 475
+        },
+        "label" : "Urban",
+        "ref" : "e29",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 131,
+          "y" : 483
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 26,
+          "x" : 117,
+          "y" : 476
+        },
+        "label" : "3:34",
+        "ref" : "e30",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 180,
+          "y" : 483
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 44,
+          "x" : 157,
+          "y" : 476
+        },
+        "label" : "ACTIVE",
+        "ref" : "e31",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 313,
+          "y" : 488
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 34,
+          "width" : 34,
+          "x" : 296,
+          "y" : 470
+        },
+        "id" : "star.fill",
+        "label" : "Unfavorite recording",
+        "ref" : "e32",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 353,
+          "y" : 488
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 34,
+          "width" : 34,
+          "x" : 336,
+          "y" : 470
+        },
+        "id" : "trash.fill",
+        "label" : "Delete recording",
+        "ref" : "e33",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 131,
+          "y" : 510
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 20,
+          "width" : 198,
+          "x" : 32,
+          "y" : 499
+        },
+        "label" : "Shibuya Rain Underpass",
+        "ref" : "e34",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 80,
+          "y" : 532
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 94,
+          "x" : 33,
+          "y" : 524
+        },
+        "label" : "Tokyo, Japan",
+        "ref" : "e35",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 205,
+          "y" : 532
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 131,
+          "x" : 139,
+          "y" : 524
+        },
+        "label" : "27. Dec 2026 at 9:00",
+        "ref" : "e36",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 56,
+          "y" : 625
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 29,
+          "x" : 41,
+          "y" : 618
+        },
+        "label" : "#rain",
+        "ref" : "e37",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 121,
+          "y" : 625
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 53,
+          "x" : 94,
+          "y" : 618
+        },
+        "label" : "#binaural",
+        "ref" : "e38",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 191,
+          "y" : 625
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 40,
+          "x" : 171,
+          "y" : 618
+        },
+        "label" : "#trains",
+        "ref" : "e39",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 349,
+          "y" : 625
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 25,
+          "x" : 336,
+          "y" : 618
+        },
+        "label" : "3",
+        "ref" : "e40",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 71,
+          "y" : 695
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 59,
+          "x" : 41,
+          "y" : 688
+        },
+        "label" : "Nature",
+        "ref" : "e41",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 136,
+          "y" : 695
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 26,
+          "x" : 122,
+          "y" : 688
+        },
+        "label" : "5:48",
+        "ref" : "e42",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 313,
+          "y" : 701
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 34,
+          "width" : 34,
+          "x" : 296,
+          "y" : 684
+        },
+        "id" : "star.fill",
+        "label" : "Unfavorite recording",
+        "ref" : "e43",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 353,
+          "y" : 701
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 34,
+          "width" : 34,
+          "x" : 336,
+          "y" : 684
+        },
+        "id" : "trash.fill",
+        "label" : "Delete recording",
+        "ref" : "e44",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 148,
+          "y" : 720
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 20,
+          "width" : 232,
+          "x" : 32,
+          "y" : 709
+        },
+        "label" : "Dawn Chorus — Black Forest",
+        "ref" : "e45",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 90,
+          "y" : 742
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 114,
+          "x" : 33,
+          "y" : 734
+        },
+        "label" : "Baiersbronn, Germany",
+        "ref" : "e46",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 212,
+          "y" : 742
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 108,
+          "x" : 158,
+          "y" : 734
+        },
+        "label" : "26. Dec 2026 at 17:00",
+        "ref" : "e47",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 59,
+          "y" : 835
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 36,
+          "x" : 41,
+          "y" : 828
+        },
+        "label" : "#birds",
+        "ref" : "e48",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 122,
+          "y" : 835
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 40,
+          "x" : 101,
+          "y" : 828
+        },
+        "label" : "#forest",
+        "ref" : "e49",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 185,
+          "y" : 835
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 37,
+          "x" : 166,
+          "y" : 828
+        },
+        "label" : "#dawn",
+        "ref" : "e50",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 349,
+          "y" : 835
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 25,
+          "x" : 336,
+          "y" : 828
+        },
+        "label" : "3",
+        "ref" : "e51",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 70,
+          "y" : 905
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 57,
+          "x" : 41,
+          "y" : 898
+        },
+        "label" : "Studio",
+        "ref" : "e52",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 134,
+          "y" : 905
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 26,
+          "x" : 120,
+          "y" : 898
+        },
+        "label" : "2:45",
+        "ref" : "e53",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 313,
+          "y" : 911
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 34,
+          "width" : 34,
+          "x" : 296,
+          "y" : 894
+        },
+        "id" : "star",
+        "label" : "Favorite recording",
+        "ref" : "e54",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 353,
+          "y" : 911
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 34,
+          "width" : 34,
+          "x" : 336,
+          "y" : 894
+        },
+        "id" : "trash.fill",
+        "label" : "Delete recording",
+        "ref" : "e55",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 137,
+          "y" : 930
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 20,
+          "width" : 209,
+          "x" : 32,
+          "y" : 920
+        },
+        "label" : "Prophet-6 Tape Warm-Up",
+        "ref" : "e56",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 87,
+          "y" : 953
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 107,
+          "x" : 33,
+          "y" : 945
+        },
+        "label" : "Studio B, Berlin",
+        "ref" : "e57",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 211,
+          "y" : 952
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 117,
+          "x" : 151,
+          "y" : 945
+        },
+        "label" : "25. Dec 2026 at 16:00",
+        "ref" : "e58",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 64,
+          "y" : 1046
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 45,
+          "x" : 41,
+          "y" : 1039
+        },
+        "label" : "#analog",
+        "ref" : "e59",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 130,
+          "y" : 1046
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 39,
+          "x" : 110,
+          "y" : 1039
+        },
+        "label" : "#synth",
+        "ref" : "e60",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 191,
+          "y" : 1046
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 35,
+          "x" : 173,
+          "y" : 1039
+        },
+        "label" : "#pads",
+        "ref" : "e61",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 349,
+          "y" : 1046
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 25,
+          "x" : 336,
+          "y" : 1039
+        },
+        "label" : "2",
+        "ref" : "e62",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 91,
+          "y" : 1115
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 98,
+          "x" : 41,
+          "y" : 1108
+        },
+        "label" : "Conversation",
+        "ref" : "e63",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 175,
+          "y" : 1115
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 26,
+          "x" : 162,
+          "y" : 1108
+        },
+        "label" : "8:32",
+        "ref" : "e64",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 313,
+          "y" : 1122
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 34,
+          "width" : 34,
+          "x" : 296,
+          "y" : 1104
+        },
+        "id" : "star.fill",
+        "label" : "Unfavorite recording",
+        "ref" : "e65",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 353,
+          "y" : 1122
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 34,
+          "width" : 34,
+          "x" : 336,
+          "y" : 1104
+        },
+        "id" : "trash.fill",
+        "label" : "Delete recording",
+        "ref" : "e66",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 141,
+          "y" : 1140
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 20,
+          "width" : 218,
+          "x" : 32,
+          "y" : 1130
+        },
+        "label" : "Grandma's Kitchen Stories",
+        "ref" : "e67",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 88,
+          "y" : 1163
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 109,
+          "x" : 33,
+          "y" : 1155
+        },
+        "label" : "Hamburg, Germany",
+        "ref" : "e68",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 213,
+          "y" : 1162
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 117,
+          "x" : 154,
+          "y" : 1155
+        },
+        "label" : "24. Dec 2026 at 6:00",
+        "ref" : "e69",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 62,
+          "y" : 1256
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 42,
+          "x" : 41,
+          "y" : 1249
+        },
+        "label" : "#family",
+        "ref" : "e70",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 131,
+          "y" : 1256
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 48,
+          "x" : 107,
+          "y" : 1249
+        },
+        "label" : "#archive",
+        "ref" : "e71",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 198,
+          "y" : 1256
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 37,
+          "x" : 179,
+          "y" : 1249
+        },
+        "label" : "#voice",
+        "ref" : "e72",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 349,
+          "y" : 1256
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 25,
+          "x" : 336,
+          "y" : 1249
+        },
+        "label" : "3",
+        "ref" : "e73",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 68,
+          "y" : 1327
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 53,
+          "x" : 41,
+          "y" : 1319
+        },
+        "label" : "Urban",
+        "ref" : "e74",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 131,
+          "y" : 1327
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 26,
+          "x" : 117,
+          "y" : 1320
+        },
+        "label" : "3:09",
+        "ref" : "e75",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 313,
+          "y" : 1332
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 34,
+          "width" : 34,
+          "x" : 296,
+          "y" : 1314
+        },
+        "id" : "star",
+        "label" : "Favorite recording",
+        "ref" : "e76",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 353,
+          "y" : 1332
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 34,
+          "width" : 34,
+          "x" : 336,
+          "y" : 1314
+        },
+        "id" : "trash.fill",
+        "label" : "Delete recording",
+        "ref" : "e77",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 145,
+          "y" : 1354
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 20,
+          "width" : 225,
+          "x" : 32,
+          "y" : 1343
+        },
+        "label" : "Copenhagen Harbor Ferries",
+        "ref" : "e78",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 89,
+          "y" : 1376
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 112,
+          "x" : 33,
+          "y" : 1368
+        },
+        "label" : "Nyhavn, Denmark",
+        "ref" : "e79",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 211,
+          "y" : 1376
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 107,
+          "x" : 156,
+          "y" : 1368
+        },
+        "label" : "22. Dec 2026 at 22:00",
+        "ref" : "e80",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 64,
+          "y" : 1469
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 45,
+          "x" : 41,
+          "y" : 1462
+        },
+        "label" : "#harbor",
+        "ref" : "e81",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 128,
+          "y" : 1469
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 35,
+          "x" : 110,
+          "y" : 1462
+        },
+        "label" : "#ferry",
+        "ref" : "e82",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 189,
+          "y" : 1469
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 39,
+          "x" : 169,
+          "y" : 1462
+        },
+        "label" : "#water",
+        "ref" : "e83",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 350,
+          "y" : 1469
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 24,
+          "x" : 338,
+          "y" : 1462
+        },
+        "label" : "1",
+        "ref" : "e84",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 71,
+          "y" : 1539
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 59,
+          "x" : 41,
+          "y" : 1532
+        },
+        "label" : "Nature",
+        "ref" : "e85",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 136,
+          "y" : 1539
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 26,
+          "x" : 122,
+          "y" : 1532
+        },
+        "label" : "4:36",
+        "ref" : "e86",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 313,
+          "y" : 1545
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 34,
+          "width" : 34,
+          "x" : 296,
+          "y" : 1528
+        },
+        "id" : "star",
+        "label" : "Favorite recording",
+        "ref" : "e87",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 353,
+          "y" : 1545
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 34,
+          "width" : 34,
+          "x" : 336,
+          "y" : 1528
+        },
+        "id" : "trash.fill",
+        "label" : "Delete recording",
+        "ref" : "e88",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 114,
+          "y" : 1564
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 20,
+          "width" : 164,
+          "x" : 32,
+          "y" : 1553
+        },
+        "label" : "Kyoto Bamboo Wind",
+        "ref" : "e89",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 88,
+          "y" : 1586
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 109,
+          "x" : 33,
+          "y" : 1578
+        },
+        "label" : "Arashiyama, Japan",
+        "ref" : "e90",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 212,
+          "y" : 1586
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 14,
+          "width" : 117,
+          "x" : 153,
+          "y" : 1578
+        },
+        "label" : "20. Dec 2026 at 20:00",
+        "ref" : "e91",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 58,
+          "y" : 1679
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 34,
+          "x" : 41,
+          "y" : 1672
+        },
+        "label" : "#wind",
+        "ref" : "e92",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 126,
+          "y" : 1679
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 52,
+          "x" : 99,
+          "y" : 1672
+        },
+        "label" : "#bamboo",
+        "ref" : "e93",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 203,
+          "y" : 1679
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 53,
+          "x" : 176,
+          "y" : 1672
+        },
+        "label" : "#ambient",
+        "ref" : "e94",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 349,
+          "y" : 1679
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 25,
+          "x" : 336,
+          "y" : 1672
+        },
+        "label" : "2",
+        "ref" : "e95",
+        "role" : "StaticText",
+        "visible" : true
+      }
+    ],
+    "tree_mode" : "full"
+  },
+  "next_steps" : [
+    "1 text field(s) — fill in a batch: {\"action\":\"tap\",\"ref\":\"e23\"},{\"action\":\"type\",\"text\":\"…\"}"
+  ],
+  "schema" : "flowdeck.ui",
+  "schemaVersion" : "1.0.0",
+  "screenshot" : {
+    "captured" : true,
+    "height" : 874,
+    "optimized" : false,
+    "path" : "\/Users\/peterfriese\/Workspace\/Projects\/Lickable\/showcase\/tapenote\/media\/00-sloppy\/01-home-light.png",
+    "pixel_height" : 874,
+    "pixel_width" : 402,
+    "point_height" : 874,
+    "point_width" : 402,
+    "size_bytes" : 398486,
+    "unit" : "points",
+    "width" : 402
+  },
+  "simulator" : {
+    "name" : "Simulator",
+    "runtime" : "iOS",
+    "udid" : "3A9EB771-3151-41C0-A1B3-729A1B01126E"
+  },
+  "success" : true,
+  "timestamp" : "2026-12-28T13:08:37Z",
+  "type" : "ui_snapshot"
+}

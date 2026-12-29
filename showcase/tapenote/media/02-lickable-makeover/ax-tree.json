@@ -1,0 +1,352 @@
+{
+  "accessibility" : {
+    "element_count" : 14,
+    "frame_space" : "points",
+    "orientation" : "portrait",
+    "recovery" : {
+      "frame_space" : "native_probe_points",
+      "limitation" : "Accessibility enumeration may be partial. Point recovery: sampled; probes: 28; recovered elements: 4. Sampling cannot prove absence. Point hits do not establish native parentage, process identity, selection, or action capability; execution requires fresh binding.",
+      "observations" : [
+        {
+          "frame" : {
+            "height" : 40.666666666666657,
+            "width" : 151.66666666666666,
+            "x" : 16,
+            "y" : 122.66666666666666
+          },
+          "label" : "TapeNote",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 106.5,
+            "y" : 140.5
+          },
+          "role" : "Heading",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 36.666666666666657,
+            "width" : 94.666666666666657,
+            "x" : 153.66666666666666,
+            "y" : 13.999999999999996
+          },
+          "label" : "Dynamic Island, Empty",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 201,
+            "y" : 46.833333333333336
+          },
+          "role" : "GenericElement",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 13.333333333333343,
+            "width" : 104.66666666666666,
+            "x" : 15.999999999999993,
+            "y" : 161
+          },
+          "label" : "8 Recordings · 35m",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 68.333333333333314,
+            "y" : 167.66666666666669
+          },
+          "role" : "Heading",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 36,
+            "width" : 36,
+            "x" : 346,
+            "y" : 66
+          },
+          "label" : "Filter by environment",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 364,
+            "y" : 84
+          },
+          "role" : "Button",
+          "scope_binding" : "unbound"
+        }
+      ],
+      "probe_count" : 28,
+      "status" : "sampled"
+    },
+    "screen_hash" : "45e6bcec634f8734",
+    "tree" : [
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 437
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 874,
+          "width" : 402,
+          "x" : 0,
+          "y" : 0
+        },
+        "label" : "TapeNote",
+        "ref" : "e0",
+        "role" : "Application",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 125
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 125,
+          "width" : 402,
+          "x" : 0,
+          "y" : 61
+        },
+        "id" : "TapeNote",
+        "ref" : "e1",
+        "role" : "Group",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 437
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 874,
+          "width" : 402,
+          "x" : 0,
+          "y" : 0
+        },
+        "ref" : "e2",
+        "role" : "Group",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 208
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 40,
+          "width" : 370,
+          "x" : 16,
+          "y" : 187
+        },
+        "label" : "Pinned",
+        "ref" : "e3",
+        "role" : "Heading",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 296
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 136,
+          "width" : 370,
+          "x" : 16,
+          "y" : 227
+        },
+        "label" : "Shibuya Rain Underpass, 3 minutes, 34 seconds, Tokyo, Japan · 27. Dec, Urban, 3 chapter markers, 96 kilohertz",
+        "ref" : "e4",
+        "role" : "Button",
+        "value" : "Pinned",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 431
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 134,
+          "width" : 370,
+          "x" : 16,
+          "y" : 364
+        },
+        "label" : "Dawn Chorus — Black Forest, 5 minutes, 48 seconds, Baiersbronn, Germany · 26. Dec, Nature, 3 chapter markers, 96 kilohertz",
+        "ref" : "e5",
+        "role" : "Button",
+        "value" : "Pinned",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 565
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 134,
+          "width" : 370,
+          "x" : 16,
+          "y" : 498
+        },
+        "label" : "Grandma's Kitchen Stories, 8 minutes, 32 seconds, Hamburg, Germany · 24. Dec, Conversation, 3 chapter markers, 48 kilohertz",
+        "ref" : "e6",
+        "role" : "Button",
+        "value" : "Pinned",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 670
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 40,
+          "width" : 370,
+          "x" : 16,
+          "y" : 649
+        },
+        "label" : "All Recordings",
+        "ref" : "e7",
+        "role" : "Heading",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 757
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 134,
+          "width" : 370,
+          "x" : 16,
+          "y" : 690
+        },
+        "label" : "Prophet-6 Tape Warm-Up, 2 minutes, 45 seconds, Studio B, Berlin · 25. Dec, Studio, 2 chapter markers, 48 kilohertz",
+        "ref" : "e8",
+        "role" : "Button",
+        "value" : "",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 892
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 136,
+          "width" : 370,
+          "x" : 16,
+          "y" : 824
+        },
+        "label" : "Copenhagen Harbor Ferries, 3 minutes, 9 seconds, Nyhavn, Denmark · 22. Dec, Urban, 1 chapter marker, 48 kilohertz",
+        "ref" : "e9",
+        "role" : "Button",
+        "value" : "",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 124,
+          "y" : 809
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 48,
+          "width" : 180,
+          "x" : 34,
+          "y" : 785
+        },
+        "label" : "Active recording: Shibuya Rain Underpass",
+        "ref" : "e10",
+        "role" : "Button",
+        "value" : "0 seconds of 3 minutes, 34 seconds",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 240,
+          "y" : 809
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 48,
+          "width" : 48,
+          "x" : 216,
+          "y" : 785
+        },
+        "id" : "play.fill",
+        "label" : "Play",
+        "ref" : "e11",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 288,
+          "y" : 809
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 48,
+          "width" : 48,
+          "x" : 264,
+          "y" : 785
+        },
+        "id" : "goforward.15",
+        "label" : "Forward 15 seconds",
+        "ref" : "e12",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 357,
+          "y" : 809
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 58,
+          "width" : 58,
+          "x" : 328,
+          "y" : 780
+        },
+        "id" : "mic.fill",
+        "label" : "New Recording",
+        "ref" : "e13",
+        "role" : "Button",
+        "visible" : true
+      }
+    ],
+    "tree_mode" : "full"
+  },
+  "schema" : "flowdeck.ui",
+  "schemaVersion" : "1.0.0",
+  "screenshot" : {
+    "captured" : true,
+    "height" : 874,
+    "optimized" : false,
+    "path" : "\/Users\/peterfriese\/Workspace\/Projects\/Lickable\/showcase\/tapenote\/media\/02-lickable-makeover\/01-home-light.png",
+    "pixel_height" : 874,
+    "pixel_width" : 402,
+    "point_height" : 874,
+    "point_width" : 402,
+    "size_bytes" : 116777,
+    "unit" : "points",
+    "width" : 402
+  },
+  "simulator" : {
+    "name" : "Simulator",
+    "runtime" : "iOS",
+    "udid" : "3A9EB771-3151-41C0-A1B3-729A1B01126E"
+  },
+  "success" : true,
+  "timestamp" : "2026-12-28T13:10:46Z",
+  "type" : "ui_snapshot"
+}

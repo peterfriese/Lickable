@@ -1,0 +1,2694 @@
+{
+  "appSlug": "spindle",
+  "appName": "Spindle",
+  "simulator": "iPhone 18 Pro",
+  "arms": {
+    "without-lickable": {
+      "arm": "without-lickable",
+      "appSlug": "spindle",
+      "appName": "Spindle",
+      "bundleID": "dev.lickable.showcase.spindle.without",
+      "displayName": "Spindle (Base)",
+      "model": "gemini-4-neon-high",
+      "harness": "agy",
+      "lickablePluginEnabled": false,
+      "startedAt": "2026-12-27T23:31:16.238095+00:00",
+      "finishedAt": "2026-12-27T23:37:33.826603+00:00",
+      "durationSeconds": 375.83,
+      "agyExitCode": 0,
+      "compileFixAttempts": 0,
+      "buildPassed": true,
+      "buildLogTail": "peration\":\"BUILD\",\"type\":\"status\",\"timestamp\":\"2026-12-27T23:37:32.502Z\",\"message\":\"Building app...\",\"userMessage\":\"Building app...\",\"stage\":\"BUILD_APP\"},\"$schema\":\"https:\\/\\/schemas.flowdeck.dev\\/cli\\/events\\/v1\\/status-event.schema.json\"}\n{\"schemaVersion\":\"1.0.0\",\"payload\":{\"type\":\"status\",\"operation\":\"BUILD\",\"stage\":\"SUCCESS\",\"userMessage\":\"Operation succeeded\",\"timestamp\":\"2026-12-27T23:37:33.821Z\",\"message\":\"Operation succeeded\"},\"$schema\":\"https:\\/\\/schemas.flowdeck.dev\\/cli\\/events\\/v1\\/status-event.schema.json\"}\n{\"schemaVersion\":\"1.0.0\",\"payload\":{\"type\":\"result\",\"operation\":\"BUILD\",\"success\":true,\"userMessage\":\"BUILD succeeded\",\"timestamp\":\"2026-12-27T23:37:33.821Z\",\"message\":\"BUILD succeeded\"},\"$schema\":\"https:\\/\\/schemas.flowdeck.dev\\/cli\\/events\\/v1\\/result-event.schema.json\"}\n",
+      "swiftFileCount": 11,
+      "swiftFiles": [
+        "Sources/ContentView.swift",
+        "Sources/Models/SampleRecords.swift",
+        "Sources/Models/VinylRecord.swift",
+        "Sources/SpindleApp.swift",
+        "Sources/Store/SpindleStore.swift",
+        "Sources/Views/AddRecord/AddRecordSheet.swift",
+        "Sources/Views/Artwork/AlbumArtworkView.swift",
+        "Sources/Views/Detail/AlbumDetailView.swift",
+        "Sources/Views/Library/LibraryView.swift",
+        "Sources/Views/Player/NowSpinningBar.swift",
+        "Sources/Views/Player/NowSpinningSheet.swift"
+      ],
+      "swiftLOC": 2977,
+      "agySummary": {
+        "conversation_id": "dbee84af-e575-4738-bfa0-4bdf92753920",
+        "status": "SUCCESS",
+        "duration_seconds": 373.506132,
+        "num_turns": 1,
+        "usage": {
+          "input_tokens": 124913,
+          "output_tokens": 45847,
+          "thinking_tokens": 12888,
+          "cache_read_tokens": 1425591,
+          "total_tokens": 170760
+        },
+        "responsePreview": "Built **Spindle**, a complete offline-first iOS 26+ SwiftUI vinyl record library, crate organizer, and listening queue app.\n\n### What Was Built\n\n- **Models & Pre-Populated Catalog**\n  - [VinylRecord.swift](file:///tmp/lickable-showcase-workspaces/spindle/without-lickable/Sources/Models/VinylRecord.swift): Core types for `VinylRecord`, `Track`, `VinylSide`, `Crate`, `CrateFilter`, `PressingFormat` (`12\" LP`, `2xLP`, `7\" Single`), and procedural `ArtworkSpec` / `ArtworkMotif`.\n  - [SampleRecords.swift](file:///tmp/lickable-showcase-workspaces/spindle/without-lickable/Sources/Models/SampleRecords.swift): All 8 pre-populated records (*Kind of Blue*, *Music for Airports*, *In Rainbows*, *A Love Supreme*, *Selected Ambient Works 85\u201392*, *Rumours*, *Chet Baker Sings*, and *Untrue*) with accurate Side A / Side B tracklists, durations, pressing details, spin counts, favorites, and personal listening notes.\n\n- **Offline State & Playback Store**\n  - [SpindleStore.swift](file:///tmp/lickable-showcase-workspaces/spindle/without-lickable/Sources/Store/SpindleStore.swift): `@MainActor @Observable` store with local JSON persistence in Application Support, pre-loaded with *Kind of Blue* (Side A, Track 1) paused/ready on launch, live playback progression, automatic track & queue advancement, spin count tracking, and queue reordering/removal/clearing.\n\n- **Procedural Album Cover Art & Vinyl Visuals**\n  - [AlbumArtworkView.swift](file:///tmp/lickable-showcase-workspaces/spindle/without-lickable/"
+      },
+      "audits": {
+        "detect": {
+          "activeLicks": [
+            "core-ios",
+            "liquid-glass",
+            "accessibility",
+            "restraint",
+            "asset-contrast"
+          ],
+          "filesScanned": 11,
+          "findings": [
+            {
+              "appleDocRef": {
+                "higTopic": "color"
+              },
+              "category": "assetCatalog",
+              "column": 1,
+              "file": "Resources/Assets.xcassets/AccentColor.colorset/Contents.json",
+              "fix": "Adjust `AccentColor` for Light so contrast reaches >=4.5:1 (or >=7.0:1 for High Contrast).",
+              "lickID": "asset-contrast",
+              "line": 1,
+              "message": "`AccentColor` (Light #C85A32) achieves 4.23:1 against systemBackground (#FFFFFF) \u2014 below 4.5:1.",
+              "ruleID": "LK-C01",
+              "severity": "warn",
+              "snippet": "AccentColor [Light] #C85A32 vs #FFFFFF",
+              "title": "Asset Catalog color fails WCAG AA contrast"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "color"
+              },
+              "category": "assetCatalog",
+              "column": 1,
+              "file": "Resources/Assets.xcassets/AccentColor.colorset/Contents.json",
+              "fix": "Adjust `AccentColor` for Light so contrast reaches >=4.5:1 (or >=7.0:1 for High Contrast).",
+              "lickID": "asset-contrast",
+              "line": 1,
+              "message": "`AccentColor` (Light #C85A32) achieves 3.79:1 against systemGroupedBackground (#F2F2F7) \u2014 below 4.5:1.",
+              "ruleID": "LK-C01",
+              "severity": "warn",
+              "snippet": "AccentColor [Light] #C85A32 vs #F2F2F7",
+              "title": "Asset Catalog color fails WCAG AA contrast"
+            },
+            {
+              "appleDocRef": {
+                "skill": "swiftui-specialist"
+              },
+              "category": "identityAndPerf",
+              "column": 25,
+              "file": "Sources/Views/AddRecord/AddRecordSheet.swift",
+              "fix": "Conform data models to `Identifiable` with stable persistent IDs and pass them directly to `ForEach`.",
+              "lickID": "core-ios",
+              "line": 134,
+              "message": "Using `enumerated()` offsets as `ForEach` identity breaks insertion/deletion animations and leaks row state.",
+              "ruleID": "LK-S11",
+              "severity": "error",
+              "snippet": "ForEach(Array(ArtworkSpec.curatedPalettes.enumerated()), id: \\.offset) { index, palette in",
+              "title": "Index-keyed ForEach via enumerated()"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "color"
+              },
+              "category": "surfaces",
+              "column": 47,
+              "file": "Sources/Views/AddRecord/AddRecordSheet.swift",
+              "fix": "Use semantic system colors (`Color(.systemBackground)`, `.primary`, `.tint`) or Asset Catalog color sets tuned for Light/Dark/High Contrast.",
+              "lickID": "core-ios",
+              "line": 142,
+              "message": "Hardcoded hex or RGB `Color` literals inside SwiftUI surface modifiers do not adapt across Light, Dark, Elevated Dark, and Increased Contrast.",
+              "ruleID": "LK-S12",
+              "severity": "warn",
+              "snippet": ".fill(Color(hex: palette.bg))",
+              "title": "Hardcoded hex/RGB color in SwiftUI view modifier"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "color"
+              },
+              "category": "surfaces",
+              "column": 47,
+              "file": "Sources/Views/AddRecord/AddRecordSheet.swift",
+              "fix": "Use semantic system colors (`Color(.systemBackground)`, `.primary`, `.tint`) or Asset Catalog color sets tuned for Light/Dark/High Contrast.",
+              "lickID": "core-ios",
+              "line": 145,
+              "message": "Hardcoded hex or RGB `Color` literals inside SwiftUI surface modifiers do not adapt across Light, Dark, Elevated Dark, and Increased Contrast.",
+              "ruleID": "LK-S12",
+              "severity": "warn",
+              "snippet": ".fill(Color(hex: palette.primary))",
+              "title": "Hardcoded hex/RGB color in SwiftUI view modifier"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 29,
+              "file": "Sources/Views/AddRecord/AddRecordSheet.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 156,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "layout",
+                "skill": "app-resizability"
+              },
+              "category": "controls",
+              "column": 9,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Prefer `ProgressView(value:)`, `Gauge`, `AnyLayout`, `ViewThatFits`, `.containerRelativeFrame(...)`, or `.onGeometryChange(...)`.",
+              "lickID": "core-ios",
+              "line": 37,
+              "message": "`GeometryReader` expands greedily and can corrupt intrinsic list row heights or rebuild native `ProgressView(value:)` bars.",
+              "ruleID": "LK-S15",
+              "severity": "warn",
+              "snippet": "GeometryReader { proxy in",
+              "title": "GeometryReader layout usage"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 27,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 287,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: artistSize, weight: .semibold, design: .default))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 21,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 290,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 31,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 296,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: metaSize, weight: .medium, design: .monospaced))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 25,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 298,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 23,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 303,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: titleSize, weight: .bold, design: titleFontDesign))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 31,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 314,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: metaSize, weight: .medium, design: .monospaced))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 25,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 317,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 31,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 320,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: metaSize, weight: .semibold, design: .monospaced))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "color"
+              },
+              "category": "surfaces",
+              "column": 29,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Use semantic system colors (`Color(.systemBackground)`, `.primary`, `.tint`) or Asset Catalog color sets tuned for Light/Dark/High Contrast.",
+              "lickID": "core-ios",
+              "line": 380,
+              "message": "Hardcoded hex or RGB `Color` literals inside SwiftUI surface modifiers do not adapt across Light, Dark, Elevated Dark, and Increased Contrast.",
+              "ruleID": "LK-S12",
+              "severity": "warn",
+              "snippet": "Color(hex: \"#252528\"),",
+              "title": "Hardcoded hex/RGB color in SwiftUI view modifier"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "color"
+              },
+              "category": "surfaces",
+              "column": 29,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Use semantic system colors (`Color(.systemBackground)`, `.primary`, `.tint`) or Asset Catalog color sets tuned for Light/Dark/High Contrast.",
+              "lickID": "core-ios",
+              "line": 381,
+              "message": "Hardcoded hex or RGB `Color` literals inside SwiftUI surface modifiers do not adapt across Light, Dark, Elevated Dark, and Increased Contrast.",
+              "ruleID": "LK-S12",
+              "severity": "warn",
+              "snippet": "Color(hex: \"#111113\"),",
+              "title": "Hardcoded hex/RGB color in SwiftUI view modifier"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "color"
+              },
+              "category": "surfaces",
+              "column": 29,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Use semantic system colors (`Color(.systemBackground)`, `.primary`, `.tint`) or Asset Catalog color sets tuned for Light/Dark/High Contrast.",
+              "lickID": "core-ios",
+              "line": 382,
+              "message": "Hardcoded hex or RGB `Color` literals inside SwiftUI surface modifiers do not adapt across Light, Dark, Elevated Dark, and Increased Contrast.",
+              "ruleID": "LK-S12",
+              "severity": "warn",
+              "snippet": "Color(hex: \"#1D1D21\"),",
+              "title": "Hardcoded hex/RGB color in SwiftUI view modifier"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "color"
+              },
+              "category": "surfaces",
+              "column": 29,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Use semantic system colors (`Color(.systemBackground)`, `.primary`, `.tint`) or Asset Catalog color sets tuned for Light/Dark/High Contrast.",
+              "lickID": "core-ios",
+              "line": 383,
+              "message": "Hardcoded hex or RGB `Color` literals inside SwiftUI surface modifiers do not adapt across Light, Dark, Elevated Dark, and Increased Contrast.",
+              "ruleID": "LK-S12",
+              "severity": "warn",
+              "snippet": "Color(hex: \"#0D0D0F\")",
+              "title": "Hardcoded hex/RGB color in SwiftUI view modifier"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "sf-symbols",
+                "skill": "swiftui-liquid-glass",
+                "xcodeDoc": "SwiftUI-Implementing-Liquid-Glass-Design.md"
+              },
+              "category": "liquidGlass",
+              "column": 21,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Use bare glyph symbols (e.g., `\"plus\"`, `\"xmark\"`, `\"ellipsis\"`) and let the native toolbar or Liquid Glass capsule provide the boundary.",
+              "lickID": "liquid-glass",
+              "line": 78,
+              "message": "Using pre-enclosed `*.circle` / `*.square` SF Symbols inside `.toolbar`, `ToolbarItem`, or `.glassEffect()` creates double-encapsulated circles.",
+              "ruleID": "LK-S07",
+              "severity": "warn",
+              "snippet": "Image(systemName: \"ellipsis.circle\")",
+              "title": "Pre-enclosed SF Symbol inside toolbar or Liquid Glass control"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "layout",
+                "skill": "app-resizability"
+              },
+              "category": "adaptivity",
+              "column": 16,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Replace fixed `Array(repeating: GridItem(.flexible()), count: N)` or repeated `GridItem(.fixed(...))` columns with `[GridItem(.adaptive(minimum: 160))]`.",
+              "lickID": "core-ios",
+              "line": 201,
+              "message": "Hardcoding a fixed column count in `LazyVGrid` prevents smooth reflow across compact iPhone, landscape, iPad Split View, and AX Dynamic Type.",
+              "ruleID": "LK-A01",
+              "severity": "warn",
+              "snippet": "return LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {",
+              "title": "Fixed-column LazyVGrid instead of adaptive GridItem"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "lists-and-tables"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Use `HStack(alignment: .top, spacing: ...)` so thumbnails and leading artwork stay anchored to the title line.",
+              "lickID": "core-ios",
+              "line": 203,
+              "message": "Default-centered `HStack` rows with leading `Image`/`AsyncImage` and a multi-line `VStack` drift awkwardly as titles wrap at Large/AX Dynamic Type.",
+              "ruleID": "LK-T01",
+              "severity": "info",
+              "snippet": "HStack(spacing: 10) {",
+              "title": "Vertically centered HStack on multi-line media row"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 35,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 211,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: 10, weight: .semibold, design: .monospaced))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 21,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 258,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.monospacedDigit())",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "skill": "swiftui-specialist"
+              },
+              "category": "identityAndPerf",
+              "column": 17,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Conform data models to `Identifiable` with stable persistent IDs and pass them directly to `ForEach`.",
+              "lickID": "core-ios",
+              "line": 272,
+              "message": "Using `enumerated()` offsets as `ForEach` identity breaks insertion/deletion animations and leaks row state.",
+              "ruleID": "LK-S11",
+              "severity": "error",
+              "snippet": "ForEach(Array(tracks.enumerated()), id: \\.element.id) { index, track in",
+              "title": "Index-keyed ForEach via enumerated()"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 43,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 280,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: 10, weight: .bold))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 37,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 286,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.monospacedDigit().weight(.medium))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 33,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 301,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.monospacedDigit())",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 21,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 310,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 17,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 133,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 17,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 154,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 21,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 240,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.monospacedDigit().weight(.semibold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 9,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 258,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "accessibility"
+              },
+              "category": "accessibility",
+              "column": 16,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Group related card/row content with `.accessibilityElement(children: .combine)` and expose secondary actions via `.accessibilityAction(named:)`.",
+              "lickID": "accessibility",
+              "line": 265,
+              "message": "Custom card views containing 4+ child `Text`/`Image` elements without `.accessibilityElement(children: .combine)` fragment VoiceOver swipe navigation.",
+              "ruleID": "LK-X06",
+              "severity": "info",
+              "snippet": "private struct RecordGridCard: View {",
+              "title": "Multi-element custom card/row missing VoiceOver grouping"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 33,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 280,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.weight(.bold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 39,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 283,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: 8.5, weight: .bold, design: .monospaced))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 29,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 293,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.weight(.semibold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 21,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 306,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 21,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 311,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 25,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 317,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 319,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.monospacedDigit())",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "accessibility"
+              },
+              "category": "accessibility",
+              "column": 16,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Group related card/row content with `.accessibilityElement(children: .combine)` and expose secondary actions via `.accessibilityAction(named:)`.",
+              "lickID": "accessibility",
+              "line": 329,
+              "message": "Custom card views containing 4+ child `Text`/`Image` elements without `.accessibilityElement(children: .combine)` fragment VoiceOver swipe navigation.",
+              "ruleID": "LK-X06",
+              "severity": "info",
+              "snippet": "private struct RecordListRow: View {",
+              "title": "Multi-element custom card/row missing VoiceOver grouping"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 25,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 345,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 29,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 349,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.weight(.bold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 21,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 358,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 365,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2)",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 367,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 21,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 379,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.monospacedDigit().weight(.medium))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 384,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.weight(.semibold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 33,
+              "file": "Sources/Views/Player/NowSpinningBar.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 42,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 37,
+              "file": "Sources/Views/Player/NowSpinningBar.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 48,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.weight(.semibold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 37,
+              "file": "Sources/Views/Player/NowSpinningBar.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 51,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2)",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 33,
+              "file": "Sources/Views/Player/NowSpinningBar.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 57,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 13,
+              "file": "Sources/Views/Player/NowSpinningBar.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 65,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 17,
+              "file": "Sources/Views/Player/NowSpinningBar.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 78,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 17,
+              "file": "Sources/Views/Player/NowSpinningBar.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 90,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "layout",
+                "skill": "app-resizability"
+              },
+              "category": "controls",
+              "column": 13,
+              "file": "Sources/Views/Player/NowSpinningBar.swift",
+              "fix": "Prefer `ProgressView(value:)`, `Gauge`, `AnyLayout`, `ViewThatFits`, `.containerRelativeFrame(...)`, or `.onGeometryChange(...)`.",
+              "lickID": "core-ios",
+              "line": 99,
+              "message": "`GeometryReader` expands greedily and can corrupt intrinsic list row heights or rebuild native `ProgressView(value:)` bars.",
+              "ruleID": "LK-S15",
+              "severity": "warn",
+              "snippet": "GeometryReader { geo in",
+              "title": "GeometryReader layout usage"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 31,
+              "file": "Sources/Views/Player/NowSpinningSheet.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 106,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: 11, weight: .semibold, design: .monospaced))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 25,
+              "file": "Sources/Views/Player/NowSpinningSheet.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 117,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 21,
+              "file": "Sources/Views/Player/NowSpinningSheet.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 144,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.monospacedDigit())",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 37,
+              "file": "Sources/Views/Player/NowSpinningSheet.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 228,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 37,
+              "file": "Sources/Views/Player/NowSpinningSheet.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 233,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 37,
+              "file": "Sources/Views/Player/NowSpinningSheet.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 236,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2)",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 37,
+              "file": "Sources/Views/Player/NowSpinningSheet.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 238,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 37,
+              "file": "Sources/Views/Player/NowSpinningSheet.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 245,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.monospacedDigit())",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 21,
+              "file": "Sources/Views/Player/NowSpinningSheet.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 251,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            }
+          ],
+          "matchedIgnoreIndices": [],
+          "minIOSVersion": "26.0",
+          "suppressedCount": 0,
+          "target": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/without-lickable"
+        },
+        "contrast": {
+          "colorSets": [
+            {
+              "checks": [
+                {
+                  "appearance": "Light",
+                  "backgroundHex": "#FFFFFF",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#C85A32",
+                  "grade": "AA-Large",
+                  "passesThreshold": false,
+                  "ratio": 4.23
+                },
+                {
+                  "appearance": "Light",
+                  "backgroundHex": "#F2F2F7",
+                  "backgroundName": "systemGroupedBackground",
+                  "foregroundHex": "#C85A32",
+                  "grade": "AA-Large",
+                  "passesThreshold": false,
+                  "ratio": 3.79
+                },
+                {
+                  "appearance": "Dark",
+                  "backgroundHex": "#000000",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#E3734B",
+                  "grade": "AA",
+                  "passesThreshold": true,
+                  "ratio": 6.82
+                },
+                {
+                  "appearance": "Dark",
+                  "backgroundHex": "#1C1C1E",
+                  "backgroundName": "secondarySystemGroupedBackground",
+                  "foregroundHex": "#E3734B",
+                  "grade": "AA",
+                  "passesThreshold": true,
+                  "ratio": 5.52
+                },
+                {
+                  "appearance": "Elevated Dark",
+                  "backgroundHex": "#2C2C2E",
+                  "backgroundName": "tertiarySystemBackground",
+                  "foregroundHex": "#E3734B",
+                  "grade": "AA",
+                  "passesThreshold": true,
+                  "ratio": 4.53
+                }
+              ],
+              "hasDarkVariant": true,
+              "hasHighContrastVariant": false,
+              "name": "AccentColor",
+              "relativePath": "Resources/Assets.xcassets/AccentColor.colorset/Contents.json"
+            }
+          ],
+          "colorSetsScanned": 1,
+          "failingChecks": 2,
+          "minRatio": 4.5,
+          "missingDarkVariants": 0,
+          "passingChecks": 3,
+          "target": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/without-lickable",
+          "totalChecks": 5
+        },
+        "score": {
+          "activeLicks": [
+            "core-ios",
+            "liquid-glass",
+            "accessibility",
+            "restraint",
+            "asset-contrast"
+          ],
+          "appName": "Spindle",
+          "astScore": 0,
+          "buildPassed": true,
+          "contrastChecksPassing": 3,
+          "contrastChecksTotal": 5,
+          "contrastColorSetsScanned": 1,
+          "contrastScore": 70,
+          "errorCount": 11,
+          "filesScanned": 11,
+          "findings": [
+            {
+              "appleDocRef": {
+                "higTopic": "color"
+              },
+              "category": "assetCatalog",
+              "column": 1,
+              "file": "Resources/Assets.xcassets/AccentColor.colorset/Contents.json",
+              "fix": "Adjust `AccentColor` for Light so contrast reaches >=4.5:1 (or >=7.0:1 for High Contrast).",
+              "lickID": "asset-contrast",
+              "line": 1,
+              "message": "`AccentColor` (Light #C85A32) achieves 4.23:1 against systemBackground (#FFFFFF) \u2014 below 4.5:1.",
+              "ruleID": "LK-C01",
+              "severity": "warn",
+              "snippet": "AccentColor [Light] #C85A32 vs #FFFFFF",
+              "title": "Asset Catalog color fails WCAG AA contrast"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "color"
+              },
+              "category": "assetCatalog",
+              "column": 1,
+              "file": "Resources/Assets.xcassets/AccentColor.colorset/Contents.json",
+              "fix": "Adjust `AccentColor` for Light so contrast reaches >=4.5:1 (or >=7.0:1 for High Contrast).",
+              "lickID": "asset-contrast",
+              "line": 1,
+              "message": "`AccentColor` (Light #C85A32) achieves 3.79:1 against systemGroupedBackground (#F2F2F7) \u2014 below 4.5:1.",
+              "ruleID": "LK-C01",
+              "severity": "warn",
+              "snippet": "AccentColor [Light] #C85A32 vs #F2F2F7",
+              "title": "Asset Catalog color fails WCAG AA contrast"
+            },
+            {
+              "appleDocRef": {
+                "skill": "swiftui-specialist"
+              },
+              "category": "identityAndPerf",
+              "column": 25,
+              "file": "Sources/Views/AddRecord/AddRecordSheet.swift",
+              "fix": "Conform data models to `Identifiable` with stable persistent IDs and pass them directly to `ForEach`.",
+              "lickID": "core-ios",
+              "line": 134,
+              "message": "Using `enumerated()` offsets as `ForEach` identity breaks insertion/deletion animations and leaks row state.",
+              "ruleID": "LK-S11",
+              "severity": "error",
+              "snippet": "ForEach(Array(ArtworkSpec.curatedPalettes.enumerated()), id: \\.offset) { index, palette in",
+              "title": "Index-keyed ForEach via enumerated()"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "color"
+              },
+              "category": "surfaces",
+              "column": 47,
+              "file": "Sources/Views/AddRecord/AddRecordSheet.swift",
+              "fix": "Use semantic system colors (`Color(.systemBackground)`, `.primary`, `.tint`) or Asset Catalog color sets tuned for Light/Dark/High Contrast.",
+              "lickID": "core-ios",
+              "line": 142,
+              "message": "Hardcoded hex or RGB `Color` literals inside SwiftUI surface modifiers do not adapt across Light, Dark, Elevated Dark, and Increased Contrast.",
+              "ruleID": "LK-S12",
+              "severity": "warn",
+              "snippet": ".fill(Color(hex: palette.bg))",
+              "title": "Hardcoded hex/RGB color in SwiftUI view modifier"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "color"
+              },
+              "category": "surfaces",
+              "column": 47,
+              "file": "Sources/Views/AddRecord/AddRecordSheet.swift",
+              "fix": "Use semantic system colors (`Color(.systemBackground)`, `.primary`, `.tint`) or Asset Catalog color sets tuned for Light/Dark/High Contrast.",
+              "lickID": "core-ios",
+              "line": 145,
+              "message": "Hardcoded hex or RGB `Color` literals inside SwiftUI surface modifiers do not adapt across Light, Dark, Elevated Dark, and Increased Contrast.",
+              "ruleID": "LK-S12",
+              "severity": "warn",
+              "snippet": ".fill(Color(hex: palette.primary))",
+              "title": "Hardcoded hex/RGB color in SwiftUI view modifier"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 29,
+              "file": "Sources/Views/AddRecord/AddRecordSheet.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 156,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "layout",
+                "skill": "app-resizability"
+              },
+              "category": "controls",
+              "column": 9,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Prefer `ProgressView(value:)`, `Gauge`, `AnyLayout`, `ViewThatFits`, `.containerRelativeFrame(...)`, or `.onGeometryChange(...)`.",
+              "lickID": "core-ios",
+              "line": 37,
+              "message": "`GeometryReader` expands greedily and can corrupt intrinsic list row heights or rebuild native `ProgressView(value:)` bars.",
+              "ruleID": "LK-S15",
+              "severity": "warn",
+              "snippet": "GeometryReader { proxy in",
+              "title": "GeometryReader layout usage"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "accessibility"
+              },
+              "category": "accessibility",
+              "column": 16,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Group related card/row content with `.accessibilityElement(children: .combine)` and expose secondary actions via `.accessibilityAction(named:)`.",
+              "lickID": "accessibility",
+              "line": 284,
+              "message": "Custom card views containing 4+ child `Text`/`Image` elements without `.accessibilityElement(children: .combine)` fragment VoiceOver swipe navigation.",
+              "ruleID": "LK-X06",
+              "severity": "info",
+              "snippet": "return VStack(alignment: .leading, spacing: side * 0.015) {",
+              "title": "Multi-element custom card/row missing VoiceOver grouping"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 27,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 287,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: artistSize, weight: .semibold, design: .default))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 21,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 290,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 31,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 296,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: metaSize, weight: .medium, design: .monospaced))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 25,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 298,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 23,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 303,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: titleSize, weight: .bold, design: titleFontDesign))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 31,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 314,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: metaSize, weight: .medium, design: .monospaced))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 25,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 317,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 31,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 320,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: metaSize, weight: .semibold, design: .monospaced))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "color"
+              },
+              "category": "surfaces",
+              "column": 29,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Use semantic system colors (`Color(.systemBackground)`, `.primary`, `.tint`) or Asset Catalog color sets tuned for Light/Dark/High Contrast.",
+              "lickID": "core-ios",
+              "line": 380,
+              "message": "Hardcoded hex or RGB `Color` literals inside SwiftUI surface modifiers do not adapt across Light, Dark, Elevated Dark, and Increased Contrast.",
+              "ruleID": "LK-S12",
+              "severity": "warn",
+              "snippet": "Color(hex: \"#252528\"),",
+              "title": "Hardcoded hex/RGB color in SwiftUI view modifier"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "color"
+              },
+              "category": "surfaces",
+              "column": 29,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Use semantic system colors (`Color(.systemBackground)`, `.primary`, `.tint`) or Asset Catalog color sets tuned for Light/Dark/High Contrast.",
+              "lickID": "core-ios",
+              "line": 381,
+              "message": "Hardcoded hex or RGB `Color` literals inside SwiftUI surface modifiers do not adapt across Light, Dark, Elevated Dark, and Increased Contrast.",
+              "ruleID": "LK-S12",
+              "severity": "warn",
+              "snippet": "Color(hex: \"#111113\"),",
+              "title": "Hardcoded hex/RGB color in SwiftUI view modifier"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "color"
+              },
+              "category": "surfaces",
+              "column": 29,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Use semantic system colors (`Color(.systemBackground)`, `.primary`, `.tint`) or Asset Catalog color sets tuned for Light/Dark/High Contrast.",
+              "lickID": "core-ios",
+              "line": 382,
+              "message": "Hardcoded hex or RGB `Color` literals inside SwiftUI surface modifiers do not adapt across Light, Dark, Elevated Dark, and Increased Contrast.",
+              "ruleID": "LK-S12",
+              "severity": "warn",
+              "snippet": "Color(hex: \"#1D1D21\"),",
+              "title": "Hardcoded hex/RGB color in SwiftUI view modifier"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "color"
+              },
+              "category": "surfaces",
+              "column": 29,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Use semantic system colors (`Color(.systemBackground)`, `.primary`, `.tint`) or Asset Catalog color sets tuned for Light/Dark/High Contrast.",
+              "lickID": "core-ios",
+              "line": 383,
+              "message": "Hardcoded hex or RGB `Color` literals inside SwiftUI surface modifiers do not adapt across Light, Dark, Elevated Dark, and Increased Contrast.",
+              "ruleID": "LK-S12",
+              "severity": "warn",
+              "snippet": "Color(hex: \"#0D0D0F\")",
+              "title": "Hardcoded hex/RGB color in SwiftUI view modifier"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "motion"
+              },
+              "category": "accessibility",
+              "column": 9,
+              "file": "Sources/Views/Artwork/AlbumArtworkView.swift",
+              "fix": "Read `@Environment(\\.accessibilityReduceMotion) private var reduceMotion` and fall back to `.opacity` or instant/nil animations when enabled.",
+              "lickID": "accessibility",
+              "line": 434,
+              "message": "Views using spatial transitions (`.move`, `.slide`, `.scale`, `.offset`, `.push`) or animated spatial transforms (`.offset`, `.scaleEffect`, `.rotationEffect`, `.matchedGeometryEffect`) should read `@Environment(\\.accessibilityReduceMotion)` and provide a cross-dissolve/instant fallback.",
+              "ruleID": "LK-X03",
+              "severity": "warn",
+              "snippet": ".rotationEffect(.degrees(rotationAngle))",
+              "title": "Spatial transition without Reduce Motion parity"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "sf-symbols",
+                "skill": "swiftui-liquid-glass",
+                "xcodeDoc": "SwiftUI-Implementing-Liquid-Glass-Design.md"
+              },
+              "category": "liquidGlass",
+              "column": 21,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Use bare glyph symbols (e.g., `\"plus\"`, `\"xmark\"`, `\"ellipsis\"`) and let the native toolbar or Liquid Glass capsule provide the boundary.",
+              "lickID": "liquid-glass",
+              "line": 78,
+              "message": "Using pre-enclosed `*.circle` / `*.square` SF Symbols inside `.toolbar`, `ToolbarItem`, or `.glassEffect()` creates double-encapsulated circles.",
+              "ruleID": "LK-S07",
+              "severity": "warn",
+              "snippet": "Image(systemName: \"ellipsis.circle\")",
+              "title": "Pre-enclosed SF Symbol inside toolbar or Liquid Glass control"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "accessibility"
+              },
+              "category": "accessibility",
+              "column": 9,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Group related card/row content with `.accessibilityElement(children: .combine)` and expose secondary actions via `.accessibilityAction(named:)`.",
+              "lickID": "accessibility",
+              "line": 104,
+              "message": "Custom card views containing 4+ child `Text`/`Image` elements without `.accessibilityElement(children: .combine)` fragment VoiceOver swipe navigation.",
+              "ruleID": "LK-X06",
+              "severity": "info",
+              "snippet": "VStack(spacing: 18) {",
+              "title": "Multi-element custom card/row missing VoiceOver grouping"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "motion"
+              },
+              "category": "accessibility",
+              "column": 17,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Read `@Environment(\\.accessibilityReduceMotion) private var reduceMotion` and fall back to `.opacity` or instant/nil animations when enabled.",
+              "lickID": "accessibility",
+              "line": 113,
+              "message": "Views using spatial transitions (`.move`, `.slide`, `.scale`, `.offset`, `.push`) or animated spatial transforms (`.offset`, `.scaleEffect`, `.rotationEffect`, `.matchedGeometryEffect`) should read `@Environment(\\.accessibilityReduceMotion)` and provide a cross-dissolve/instant fallback.",
+              "ruleID": "LK-X03",
+              "severity": "warn",
+              "snippet": ".offset(x: isThisRecordSpinning ? 68 : 48)",
+              "title": "Spatial transition without Reduce Motion parity"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "layout",
+                "skill": "app-resizability"
+              },
+              "category": "adaptivity",
+              "column": 16,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Replace fixed `Array(repeating: GridItem(.flexible()), count: N)` or repeated `GridItem(.fixed(...))` columns with `[GridItem(.adaptive(minimum: 160))]`.",
+              "lickID": "core-ios",
+              "line": 201,
+              "message": "Hardcoding a fixed column count in `LazyVGrid` prevents smooth reflow across compact iPhone, landscape, iPad Split View, and AX Dynamic Type.",
+              "ruleID": "LK-A01",
+              "severity": "warn",
+              "snippet": "return LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {",
+              "title": "Fixed-column LazyVGrid instead of adaptive GridItem"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "lists-and-tables"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Use `HStack(alignment: .top, spacing: ...)` so thumbnails and leading artwork stay anchored to the title line.",
+              "lickID": "core-ios",
+              "line": 203,
+              "message": "Default-centered `HStack` rows with leading `Image`/`AsyncImage` and a multi-line `VStack` drift awkwardly as titles wrap at Large/AX Dynamic Type.",
+              "ruleID": "LK-T01",
+              "severity": "info",
+              "snippet": "HStack(spacing: 10) {",
+              "title": "Vertically centered HStack on multi-line media row"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 35,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 211,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: 10, weight: .semibold, design: .monospaced))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 21,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 258,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.monospacedDigit())",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "skill": "swiftui-specialist"
+              },
+              "category": "identityAndPerf",
+              "column": 17,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Conform data models to `Identifiable` with stable persistent IDs and pass them directly to `ForEach`.",
+              "lickID": "core-ios",
+              "line": 272,
+              "message": "Using `enumerated()` offsets as `ForEach` identity breaks insertion/deletion animations and leaks row state.",
+              "ruleID": "LK-S11",
+              "severity": "error",
+              "snippet": "ForEach(Array(tracks.enumerated()), id: \\.element.id) { index, track in",
+              "title": "Index-keyed ForEach via enumerated()"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "accessibility"
+              },
+              "category": "accessibility",
+              "column": 25,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Group related card/row content with `.accessibilityElement(children: .combine)` and expose secondary actions via `.accessibilityAction(named:)`.",
+              "lickID": "accessibility",
+              "line": 277,
+              "message": "Custom card views containing 4+ child `Text`/`Image` elements without `.accessibilityElement(children: .combine)` fragment VoiceOver swipe navigation.",
+              "ruleID": "LK-X06",
+              "severity": "info",
+              "snippet": "HStack(alignment: .top, spacing: 6) {",
+              "title": "Multi-element custom card/row missing VoiceOver grouping"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 43,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 280,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: 10, weight: .bold))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 37,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 286,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.monospacedDigit().weight(.medium))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 33,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 301,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.monospacedDigit())",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 21,
+              "file": "Sources/Views/Detail/AlbumDetailView.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 310,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 17,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 133,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 17,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 154,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 21,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 240,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.monospacedDigit().weight(.semibold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 9,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 258,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "accessibility"
+              },
+              "category": "accessibility",
+              "column": 16,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Group related card/row content with `.accessibilityElement(children: .combine)` and expose secondary actions via `.accessibilityAction(named:)`.",
+              "lickID": "accessibility",
+              "line": 265,
+              "message": "Custom card views containing 4+ child `Text`/`Image` elements without `.accessibilityElement(children: .combine)` fragment VoiceOver swipe navigation.",
+              "ruleID": "LK-X06",
+              "severity": "info",
+              "snippet": "private struct RecordGridCard: View {",
+              "title": "Multi-element custom card/row missing VoiceOver grouping"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 33,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 280,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.weight(.bold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 39,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 283,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: 8.5, weight: .bold, design: .monospaced))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 29,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 293,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.weight(.semibold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 21,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 306,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 21,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 311,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 25,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 317,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 319,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.monospacedDigit())",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "accessibility"
+              },
+              "category": "accessibility",
+              "column": 16,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Group related card/row content with `.accessibilityElement(children: .combine)` and expose secondary actions via `.accessibilityAction(named:)`.",
+              "lickID": "accessibility",
+              "line": 329,
+              "message": "Custom card views containing 4+ child `Text`/`Image` elements without `.accessibilityElement(children: .combine)` fragment VoiceOver swipe navigation.",
+              "ruleID": "LK-X06",
+              "severity": "info",
+              "snippet": "private struct RecordListRow: View {",
+              "title": "Multi-element custom card/row missing VoiceOver grouping"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 25,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 345,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 29,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 349,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.weight(.bold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 21,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 358,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 365,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2)",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 367,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 21,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 379,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.monospacedDigit().weight(.medium))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/Library/LibraryView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 384,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.weight(.semibold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "accessibility"
+              },
+              "category": "accessibility",
+              "column": 17,
+              "file": "Sources/Views/Player/NowSpinningBar.swift",
+              "fix": "Group related card/row content with `.accessibilityElement(children: .combine)` and expose secondary actions via `.accessibilityAction(named:)`.",
+              "lickID": "accessibility",
+              "line": 20,
+              "message": "Custom card views containing 4+ child `Text`/`Image` elements without `.accessibilityElement(children: .combine)` fragment VoiceOver swipe navigation.",
+              "ruleID": "LK-X06",
+              "severity": "info",
+              "snippet": "HStack(spacing: 11) {",
+              "title": "Multi-element custom card/row missing VoiceOver grouping"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 33,
+              "file": "Sources/Views/Player/NowSpinningBar.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 42,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 37,
+              "file": "Sources/Views/Player/NowSpinningBar.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 48,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.weight(.semibold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 37,
+              "file": "Sources/Views/Player/NowSpinningBar.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 51,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2)",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 33,
+              "file": "Sources/Views/Player/NowSpinningBar.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 57,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 13,
+              "file": "Sources/Views/Player/NowSpinningBar.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 65,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 17,
+              "file": "Sources/Views/Player/NowSpinningBar.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 78,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 17,
+              "file": "Sources/Views/Player/NowSpinningBar.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 90,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "layout",
+                "skill": "app-resizability"
+              },
+              "category": "controls",
+              "column": 13,
+              "file": "Sources/Views/Player/NowSpinningBar.swift",
+              "fix": "Prefer `ProgressView(value:)`, `Gauge`, `AnyLayout`, `ViewThatFits`, `.containerRelativeFrame(...)`, or `.onGeometryChange(...)`.",
+              "lickID": "core-ios",
+              "line": 99,
+              "message": "`GeometryReader` expands greedily and can corrupt intrinsic list row heights or rebuild native `ProgressView(value:)` bars.",
+              "ruleID": "LK-S15",
+              "severity": "warn",
+              "snippet": "GeometryReader { geo in",
+              "title": "GeometryReader layout usage"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 31,
+              "file": "Sources/Views/Player/NowSpinningSheet.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 106,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: 11, weight: .semibold, design: .monospaced))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 25,
+              "file": "Sources/Views/Player/NowSpinningSheet.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 117,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 21,
+              "file": "Sources/Views/Player/NowSpinningSheet.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 144,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.monospacedDigit())",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "accessibility"
+              },
+              "category": "accessibility",
+              "column": 25,
+              "file": "Sources/Views/Player/NowSpinningSheet.swift",
+              "fix": "Group related card/row content with `.accessibilityElement(children: .combine)` and expose secondary actions via `.accessibilityAction(named:)`.",
+              "lickID": "accessibility",
+              "line": 220,
+              "message": "Custom card views containing 4+ child `Text`/`Image` elements without `.accessibilityElement(children: .combine)` fragment VoiceOver swipe navigation.",
+              "ruleID": "LK-X06",
+              "severity": "info",
+              "snippet": "HStack(spacing: 12) {",
+              "title": "Multi-element custom card/row missing VoiceOver grouping"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 37,
+              "file": "Sources/Views/Player/NowSpinningSheet.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 228,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 37,
+              "file": "Sources/Views/Player/NowSpinningSheet.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 233,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 37,
+              "file": "Sources/Views/Player/NowSpinningSheet.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 236,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2)",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 37,
+              "file": "Sources/Views/Player/NowSpinningSheet.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 238,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 37,
+              "file": "Sources/Views/Player/NowSpinningSheet.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 245,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.monospacedDigit())",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 21,
+              "file": "Sources/Views/Player/NowSpinningSheet.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 251,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            }
+          ],
+          "infoCount": 23,
+          "minIOSVersion": "26.0",
+          "missingDarkVariants": 0,
+          "offlinePosture": "unknown",
+          "overallScore": 49,
+          "restraintScore": 100,
+          "restraintVeto": false,
+          "restraintViolationCount": 0,
+          "suppressedCount": 0,
+          "target": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/without-lickable",
+          "warnCount": 39
+        }
+      },
+      "simulatorCapture": {
+        "launched": true,
+        "screenshots": {
+          "01-home-light.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/media/without/01-home-light.png",
+          "02-home-dark.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/media/without/02-home-dark.png",
+          "03-home-ax3.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/media/without/03-home-ax3.png",
+          "04-detail-light.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/media/without/04-detail-light.png",
+          "05-queue-light.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/media/without/05-queue-light.png",
+          "06-sheet-light.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/media/without/06-sheet-light.png"
+        },
+        "walkthroughMP4": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/media/without/walkthrough.mp4",
+        "axAudit": {
+          "totalInteractive": 16,
+          "unlabelledCount": 0,
+          "unlabelledControls": [],
+          "undersizedCount": 7,
+          "undersizedControls": [
+            {
+              "role": "button",
+              "label": "Play",
+              "width": 38,
+              "height": 38
+            },
+            {
+              "role": "button",
+              "label": "Next Track",
+              "width": 36,
+              "height": 36
+            },
+            {
+              "role": "button",
+              "label": "All, 8",
+              "width": 77,
+              "height": 34
+            },
+            {
+              "role": "button",
+              "label": "Late Night Jazz, 3",
+              "width": 168,
+              "height": 34
+            },
+            {
+              "role": "button",
+              "label": "Ambient & Electronic, 3",
+              "width": 210,
+              "height": 34
+            },
+            {
+              "role": "button",
+              "label": "Indie Classics, 2",
+              "width": 160,
+              "height": 34
+            },
+            {
+              "role": "button",
+              "label": "Favorites, 4",
+              "width": 124,
+              "height": 34
+            }
+          ],
+          "axScore": 56.25
+        }
+      }
+    },
+    "with-lickable": {
+      "arm": "with-lickable",
+      "appSlug": "spindle",
+      "appName": "Spindle",
+      "bundleID": "dev.lickable.showcase.spindle.with",
+      "displayName": "Spindle",
+      "model": "gemini-4-neon-high",
+      "harness": "agy",
+      "lickablePluginEnabled": true,
+      "startedAt": "2026-12-27T23:41:10.271924+00:00",
+      "finishedAt": "2026-12-27T23:47:36.320011+00:00",
+      "durationSeconds": 384.55,
+      "agyExitCode": 0,
+      "compileFixAttempts": 0,
+      "buildPassed": true,
+      "buildLogTail": "essage\":\"Building app...\",\"type\":\"status\",\"timestamp\":\"2026-12-27T23:47:35.197Z\",\"stage\":\"BUILD_APP\",\"userMessage\":\"Building app...\",\"operation\":\"BUILD\"},\"$schema\":\"https:\\/\\/schemas.flowdeck.dev\\/cli\\/events\\/v1\\/status-event.schema.json\"}\n{\"schemaVersion\":\"1.0.0\",\"payload\":{\"operation\":\"BUILD\",\"type\":\"status\",\"message\":\"Operation succeeded\",\"stage\":\"SUCCESS\",\"userMessage\":\"Operation succeeded\",\"timestamp\":\"2026-12-27T23:47:36.313Z\"},\"$schema\":\"https:\\/\\/schemas.flowdeck.dev\\/cli\\/events\\/v1\\/status-event.schema.json\"}\n{\"schemaVersion\":\"1.0.0\",\"payload\":{\"operation\":\"BUILD\",\"type\":\"result\",\"message\":\"BUILD succeeded\",\"success\":true,\"userMessage\":\"BUILD succeeded\",\"timestamp\":\"2026-12-27T23:47:36.313Z\"},\"$schema\":\"https:\\/\\/schemas.flowdeck.dev\\/cli\\/events\\/v1\\/result-event.schema.json\"}\n",
+      "swiftFileCount": 11,
+      "swiftFiles": [
+        "Sources/Components/VinylSleeveArtwork.swift",
+        "Sources/ContentView.swift",
+        "Sources/Models/SampleCatalog.swift",
+        "Sources/Models/VinylModels.swift",
+        "Sources/SpindleApp.swift",
+        "Sources/Store/LibraryStore.swift",
+        "Sources/Views/AddRecordSheet.swift",
+        "Sources/Views/AlbumDetailView.swift",
+        "Sources/Views/LibraryView.swift",
+        "Sources/Views/NowSpinningBar.swift",
+        "Sources/Views/NowSpinningSheet.swift"
+      ],
+      "swiftLOC": 2227,
+      "agySummary": {
+        "conversation_id": "165de783-c9ed-42e2-bf2c-55e43d1e4fbc",
+        "status": "SUCCESS",
+        "duration_seconds": 382.346551,
+        "num_turns": 1,
+        "usage": {
+          "input_tokens": 147721,
+          "output_tokens": 48889,
+          "thinking_tokens": 17195,
+          "cache_read_tokens": 2050470,
+          "total_tokens": 196610
+        },
+        "responsePreview": "Built **Spindle**, a complete offline-first iOS 26+ SwiftUI vinyl library, crate organizer, and listening queue app in `/private/tmp/lickable-showcase-workspaces/spindle/with-lickable`, following the Lickable Cupertino Craft Floor end to end.\n\n### Design Contracts & Tokens\n- **[PRODUCT.md](file:///private/tmp/lickable-showcase-workspaces/spindle/with-lickable/PRODUCT.md)** \u2014 Declares `min_ios_version: \"26.0\"`, `offline_posture: \"offline-first\"`, iPhone/iPad support, and core user flows.\n- **[BRAND.md](file:///private/tmp/lickable-showcase-workspaces/spindle/with-lickable/BRAND.md)** \u2014 Sets Apple Music & Apple Books as Cupertino Neighbors, editorial `.serif` display titles paired with SF Pro chrome and `.monospacedDigit()` metadata, and 2 Signature Moments (`procedural-vinyl-sleeve` and `now-spinning-glass-bar`).\n- **[AccentColor.colorset/Contents.json](file:///private/tmp/lickable-showcase-workspaces/spindle/with-lickable/Resources/Assets.xcassets/AccentColor.colorset/Contents.json)** \u2014 Warm Vinyl Crimson/Terracotta (`#A82A22` Light, `#7D1B15` Light High Contrast, `#F58E5B` Dark, `#FFB085` Dark High Contrast), passing WCAG AA/AAA across Light, Dark, Elevated Dark, and High Contrast surfaces.\n\n### App Implementation\n- **Models & Pre-Populated Sample Data:** [VinylModels.swift](file:///private/tmp/lickable-showcase-workspaces/spindle/with-lickable/Sources/Models/VinylModels.swift) and [SampleCatalog.swift](file:///private/tmp/lickable-showcase-workspaces/spindle/with-lickable/S"
+      },
+      "audits": {
+        "detect": {
+          "activeLicks": [
+            "core-ios",
+            "liquid-glass",
+            "accessibility",
+            "restraint",
+            "asset-contrast"
+          ],
+          "filesScanned": 11,
+          "findings": [],
+          "matchedIgnoreIndices": [],
+          "minIOSVersion": "26.0",
+          "suppressedCount": 0,
+          "target": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/with-lickable"
+        },
+        "contrast": {
+          "colorSets": [
+            {
+              "checks": [
+                {
+                  "appearance": "Light",
+                  "backgroundHex": "#FFFFFF",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#A82A22",
+                  "grade": "AA",
+                  "passesThreshold": true,
+                  "ratio": 6.95
+                },
+                {
+                  "appearance": "Light",
+                  "backgroundHex": "#F2F2F7",
+                  "backgroundName": "systemGroupedBackground",
+                  "foregroundHex": "#A82A22",
+                  "grade": "AA",
+                  "passesThreshold": true,
+                  "ratio": 6.23
+                },
+                {
+                  "appearance": "Dark",
+                  "backgroundHex": "#000000",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#F58E5B",
+                  "grade": "AAA",
+                  "passesThreshold": true,
+                  "ratio": 8.91
+                },
+                {
+                  "appearance": "Dark",
+                  "backgroundHex": "#1C1C1E",
+                  "backgroundName": "secondarySystemGroupedBackground",
+                  "foregroundHex": "#F58E5B",
+                  "grade": "AAA",
+                  "passesThreshold": true,
+                  "ratio": 7.22
+                },
+                {
+                  "appearance": "Elevated Dark",
+                  "backgroundHex": "#2C2C2E",
+                  "backgroundName": "tertiarySystemBackground",
+                  "foregroundHex": "#F58E5B",
+                  "grade": "AA",
+                  "passesThreshold": true,
+                  "ratio": 5.91
+                },
+                {
+                  "appearance": "Light High Contrast",
+                  "backgroundHex": "#FFFFFF",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#7D1B15",
+                  "grade": "AAA",
+                  "passesThreshold": true,
+                  "ratio": 10.3
+                },
+                {
+                  "appearance": "Dark High Contrast",
+                  "backgroundHex": "#000000",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#FFB085",
+                  "grade": "AAA",
+                  "passesThreshold": true,
+                  "ratio": 11.8
+                }
+              ],
+              "hasDarkVariant": true,
+              "hasHighContrastVariant": true,
+              "name": "AccentColor",
+              "relativePath": "Resources/Assets.xcassets/AccentColor.colorset/Contents.json"
+            }
+          ],
+          "colorSetsScanned": 1,
+          "failingChecks": 0,
+          "minRatio": 4.5,
+          "missingDarkVariants": 0,
+          "passingChecks": 7,
+          "target": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/with-lickable",
+          "totalChecks": 7
+        },
+        "score": {
+          "activeLicks": [
+            "core-ios",
+            "liquid-glass",
+            "accessibility",
+            "restraint",
+            "asset-contrast"
+          ],
+          "appName": "Spindle",
+          "astScore": 100,
+          "buildPassed": true,
+          "contrastChecksPassing": 7,
+          "contrastChecksTotal": 7,
+          "contrastColorSetsScanned": 1,
+          "contrastScore": 100,
+          "errorCount": 0,
+          "filesScanned": 11,
+          "findings": [],
+          "infoCount": 0,
+          "minIOSVersion": "26.0",
+          "missingDarkVariants": 0,
+          "offlinePosture": "offline-first",
+          "overallScore": 100,
+          "restraintScore": 100,
+          "restraintVeto": false,
+          "restraintViolationCount": 0,
+          "suppressedCount": 0,
+          "target": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/with-lickable",
+          "warnCount": 0
+        }
+      },
+      "simulatorCapture": {
+        "launched": true,
+        "screenshots": {
+          "01-home-light.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/media/with/01-home-light.png",
+          "02-home-dark.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/media/with/02-home-dark.png",
+          "03-home-ax3.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/media/with/03-home-ax3.png",
+          "04-detail-light.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/media/with/04-detail-light.png",
+          "05-queue-light.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/media/with/05-queue-light.png",
+          "06-sheet-light.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/media/with/06-sheet-light.png"
+        },
+        "walkthroughMP4": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/spindle/media/with/walkthrough.mp4",
+        "axAudit": {
+          "totalInteractive": 16,
+          "unlabelledCount": 0,
+          "unlabelledControls": [],
+          "undersizedCount": 5,
+          "undersizedControls": [
+            {
+              "role": "button",
+              "label": "All",
+              "width": 42,
+              "height": 32
+            },
+            {
+              "role": "button",
+              "label": "Late Night Jazz",
+              "width": 130,
+              "height": 32
+            },
+            {
+              "role": "button",
+              "label": "Ambient & Electronic",
+              "width": 168,
+              "height": 32
+            },
+            {
+              "role": "button",
+              "label": "Indie Classics",
+              "width": 117,
+              "height": 32
+            },
+            {
+              "role": "button",
+              "label": "Favorites",
+              "width": 86,
+              "height": 32
+            }
+          ],
+          "axScore": 68.75
+        }
+      }
+    }
+  },
+  "mediaSummary": {
+    "compareOK": true,
+    "videoOK": true,
+    "videoDetail": "Generated side-by-side.mp4 (1259 KB) and side-by-side.gif (2210 KB)"
+  }
+}

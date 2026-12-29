@@ -1,0 +1,517 @@
+{
+  "blindDir": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/tapenote/media/blind-pepsi-challenge",
+  "judges": {
+    "claude": {
+      "ok": true,
+      "decoded": {
+        "tally": {
+          "Unassisted Redesign": 0,
+          "Lickable Makeover": 7,
+          "tie": 0
+        },
+        "pillarAverages": {
+          "Unassisted Redesign": {
+            "calm": 3.14,
+            "optical": 3.5,
+            "materials": 3.43,
+            "soul": 4.0,
+            "ax": 3.57
+          },
+          "Lickable Makeover": {
+            "calm": 4.29,
+            "optical": 4.0,
+            "materials": 3.93,
+            "soul": 4.0,
+            "ax": 3.93
+          }
+        },
+        "screens": [
+          {
+            "stateName": "01 Home Light",
+            "file": "compare-01-01-home-light.png",
+            "candidateX": "Unassisted Redesign",
+            "candidateY": "Lickable Makeover",
+            "blindWinner": "Y",
+            "trueWinner": "Lickable Makeover",
+            "confidence": 0.75,
+            "rationale": "Y removes the search field, filter chips, and hashtag rows. What's left is a large 'TapeNote' title with an '8 Recordings \u00b7 35m' subtitle, short dates, and a red playhead tick on the pinned waveform, so the screen reads as calm and inevitable. X crams in a chip rail that cuts off at the edge, an inline play button on every row, and faint hashtag noise, and its subtitle truncates ('26. Dec 2026 at\u2026'). Y's slightly loose '96  kHz' spacing is its only flaw."
+          },
+          {
+            "stateName": "02 Home Dark",
+            "file": "compare-02-02-home-dark.png",
+            "candidateX": "Lickable Makeover",
+            "candidateY": "Unassisted Redesign",
+            "blindWinner": "X",
+            "trueWinner": "Lickable Makeover",
+            "confidence": 0.75,
+            "rationale": "X's large-title list keeps a clean grouped dark surface with good figure/ground, short dates, and a coral mic button and mini-player floating clearly above the content. Y repeats the busy search-plus-chips header, adds colored category labels and dim hashtags to every row, and truncates the Black Forest date. Its mini-player crowds play, skip-back, and skip-forward next to a ringed mic."
+          },
+          {
+            "stateName": "03 Home AX3",
+            "file": "compare-03-03-home-ax3.png",
+            "candidateX": "Lickable Makeover",
+            "candidateY": "Unassisted Redesign",
+            "blindWinner": "X",
+            "trueWinner": "Lickable Makeover",
+            "confidence": 0.75,
+            "rationale": "X reflows properly at AX3: the title wraps in full and the duration and location stack vertically. However, the flag count merges into the sample rate ('3 96 kHz'), and the tall glass mini-player covers the second row. Y breaks badly: it clips the title ('Shibuya Rain Un\u2026') and location ('Tokyo, Jap\u2026'), hyphenates 'Ur-ban' across two lines, and squeezes the mini-player so 'Shibuy\u2026' and the overlapping skip-back, play, and skip-forward glyphs collide."
+          },
+          {
+            "stateName": "04 Detail Light",
+            "file": "compare-04-04-detail-light.png",
+            "candidateX": "Unassisted Redesign",
+            "candidateY": "Lickable Makeover",
+            "blindWinner": "Y",
+            "trueWinner": "Lickable Makeover",
+            "confidence": 0.6,
+            "rationale": "Y works like a milled instrument: a monospaced timecode, a tick-marked time ruler over an inset waveform track, and solid amber marker lines, with no labels repeating what the numbers already say. X has a strong header with eyebrow tags and a glass cluster of pin, scissors, and more, but it piles on redundant text ('TIMECODE', '-03:34.0', 'of 03:34.0', 'Playhead 0:00') and puts a delete \u00d7 on every marker row."
+          },
+          {
+            "stateName": "05 Detail Dark",
+            "file": "compare-05-05-detail-dark.png",
+            "candidateX": "Unassisted Redesign",
+            "candidateY": "Lickable Makeover",
+            "blindWinner": "Y",
+            "trueWinner": "Lickable Makeover",
+            "confidence": 0.6,
+            "rationale": "In dark mode, Y's ruler, inset waveform well, and coral play button sit on a quiet charcoal card with clear tonal layering. Its marker timestamps in tabular amber line up crisply. X is competent, but its tinted '1.25\u00d7' pill, dashed marker lines, extra timecode captions, and pill-shaped timestamps with delete buttons add visual weight without adding meaning."
+          },
+          {
+            "stateName": "06 Trim Sheet Light",
+            "file": "compare-06-06-trim-sheet-light.png",
+            "candidateX": "Lickable Makeover",
+            "candidateY": "Unassisted Redesign",
+            "blindWinner": "X",
+            "trueWinner": "Lickable Makeover",
+            "confidence": 0.65,
+            "rationale": "X follows the native sheet pattern: Cancel and Save in the top bar, with Save correctly disabled until something changes, plus a grouped form with an Environment picker and tag chips. Its fully red-filled trim window is weaker, though. Y's trim view with grab handles and an IN/KEPT/OUT readout is a lovely signature detail. But it drops Save from the toolbar for a pinned 'Save Changes' bar at the bottom, and a 2\u00d72 environment button grid stands in for a native picker."
+          },
+          {
+            "stateName": "07 Record Sheet Light",
+            "file": "compare-07-07-record-sheet-light.png",
+            "candidateX": "Unassisted Redesign",
+            "candidateY": "Lickable Makeover",
+            "blindWinner": "Y",
+            "trueWinner": "Lickable Makeover",
+            "confidence": 0.55,
+            "rationale": "X has the most soulful element on any screen: a black meter panel with a live waveform and an LED dBFS ladder. However, it labels a square stop glyph 'Pause', puts a tiny Urban button among the transport controls, and replaces the toolbar Save with a pinned 'Save to Library' bar. Y keeps Save in the top bar, uses a column-style level meter with a dB scale and large, legible Pause and Reset buttons, and follows it with a native Details form. That makes it calmer and closer to what Apple would ship."
+          }
+        ]
+      },
+      "rawVerdict": {
+        "screens": [
+          {
+            "file": "compare-01-01-home-light.png",
+            "winner": "Y",
+            "confidence": 0.75,
+            "scores": {
+              "X": {
+                "calm": 3.0,
+                "optical": 3.5,
+                "materials": 3.5,
+                "soul": 4.0,
+                "ax": 4.0
+              },
+              "Y": {
+                "calm": 4.5,
+                "optical": 4.0,
+                "materials": 4.0,
+                "soul": 4.0,
+                "ax": 4.0
+              }
+            },
+            "rationale": "Y removes the search field, filter chips, and hashtag rows. What's left is a large 'TapeNote' title with an '8 Recordings \u00b7 35m' subtitle, short dates, and a red playhead tick on the pinned waveform, so the screen reads as calm and inevitable. X crams in a chip rail that cuts off at the edge, an inline play button on every row, and faint hashtag noise, and its subtitle truncates ('26. Dec 2026 at\u2026'). Y's slightly loose '96  kHz' spacing is its only flaw."
+          },
+          {
+            "file": "compare-02-02-home-dark.png",
+            "winner": "X",
+            "confidence": 0.75,
+            "scores": {
+              "X": {
+                "calm": 4.5,
+                "optical": 4.0,
+                "materials": 4.0,
+                "soul": 4.0,
+                "ax": 4.0
+              },
+              "Y": {
+                "calm": 3.0,
+                "optical": 3.5,
+                "materials": 3.5,
+                "soul": 4.0,
+                "ax": 4.0
+              }
+            },
+            "rationale": "X's large-title list keeps a clean grouped dark surface with good figure/ground, short dates, and a coral mic button and mini-player floating clearly above the content. Y repeats the busy search-plus-chips header, adds colored category labels and dim hashtags to every row, and truncates the Black Forest date. Its mini-player crowds play, skip-back, and skip-forward next to a ringed mic."
+          },
+          {
+            "file": "compare-03-03-home-ax3.png",
+            "winner": "X",
+            "confidence": 0.75,
+            "scores": {
+              "X": {
+                "calm": 3.5,
+                "optical": 3.0,
+                "materials": 3.0,
+                "soul": 3.5,
+                "ax": 3.5
+              },
+              "Y": {
+                "calm": 2.5,
+                "optical": 2.0,
+                "materials": 3.0,
+                "soul": 3.0,
+                "ax": 2.0
+              }
+            },
+            "rationale": "X reflows properly at AX3: the title wraps in full and the duration and location stack vertically. However, the flag count merges into the sample rate ('3 96 kHz'), and the tall glass mini-player covers the second row. Y breaks badly: it clips the title ('Shibuya Rain Un\u2026') and location ('Tokyo, Jap\u2026'), hyphenates 'Ur-ban' across two lines, and squeezes the mini-player so 'Shibuy\u2026' and the overlapping skip-back, play, and skip-forward glyphs collide."
+          },
+          {
+            "file": "compare-04-04-detail-light.png",
+            "winner": "Y",
+            "confidence": 0.6,
+            "scores": {
+              "X": {
+                "calm": 3.5,
+                "optical": 4.0,
+                "materials": 4.0,
+                "soul": 4.0,
+                "ax": 4.0
+              },
+              "Y": {
+                "calm": 4.5,
+                "optical": 4.5,
+                "materials": 4.0,
+                "soul": 4.5,
+                "ax": 4.0
+              }
+            },
+            "rationale": "Y works like a milled instrument: a monospaced timecode, a tick-marked time ruler over an inset waveform track, and solid amber marker lines, with no labels repeating what the numbers already say. X has a strong header with eyebrow tags and a glass cluster of pin, scissors, and more, but it piles on redundant text ('TIMECODE', '-03:34.0', 'of 03:34.0', 'Playhead 0:00') and puts a delete \u00d7 on every marker row."
+          },
+          {
+            "file": "compare-05-05-detail-dark.png",
+            "winner": "Y",
+            "confidence": 0.6,
+            "scores": {
+              "X": {
+                "calm": 3.5,
+                "optical": 4.0,
+                "materials": 4.0,
+                "soul": 4.0,
+                "ax": 4.0
+              },
+              "Y": {
+                "calm": 4.5,
+                "optical": 4.5,
+                "materials": 4.0,
+                "soul": 4.5,
+                "ax": 4.0
+              }
+            },
+            "rationale": "In dark mode, Y's ruler, inset waveform well, and coral play button sit on a quiet charcoal card with clear tonal layering. Its marker timestamps in tabular amber line up crisply. X is competent, but its tinted '1.25\u00d7' pill, dashed marker lines, extra timecode captions, and pill-shaped timestamps with delete buttons add visual weight without adding meaning."
+          },
+          {
+            "file": "compare-06-06-trim-sheet-light.png",
+            "winner": "X",
+            "confidence": 0.65,
+            "scores": {
+              "X": {
+                "calm": 4.0,
+                "optical": 4.0,
+                "materials": 4.5,
+                "soul": 3.5,
+                "ax": 4.0
+              },
+              "Y": {
+                "calm": 3.5,
+                "optical": 4.0,
+                "materials": 3.0,
+                "soul": 4.5,
+                "ax": 3.5
+              }
+            },
+            "rationale": "X follows the native sheet pattern: Cancel and Save in the top bar, with Save correctly disabled until something changes, plus a grouped form with an Environment picker and tag chips. Its fully red-filled trim window is weaker, though. Y's trim view with grab handles and an IN/KEPT/OUT readout is a lovely signature detail. But it drops Save from the toolbar for a pinned 'Save Changes' bar at the bottom, and a 2\u00d72 environment button grid stands in for a native picker."
+          },
+          {
+            "file": "compare-07-07-record-sheet-light.png",
+            "winner": "Y",
+            "confidence": 0.55,
+            "scores": {
+              "X": {
+                "calm": 3.0,
+                "optical": 3.5,
+                "materials": 3.0,
+                "soul": 4.5,
+                "ax": 3.5
+              },
+              "Y": {
+                "calm": 4.5,
+                "optical": 4.0,
+                "materials": 4.0,
+                "soul": 4.0,
+                "ax": 4.0
+              }
+            },
+            "rationale": "X has the most soulful element on any screen: a black meter panel with a live waveform and an LED dBFS ladder. However, it labels a square stop glyph 'Pause', puts a tiny Urban button among the transport controls, and replaces the toolbar Save with a pinned 'Save to Library' bar. Y keeps Save in the top bar, uses a column-style level meter with a dB scale and large, legible Pause and Reset buttons, and follows it with a native Details form. That makes it calmer and closer to what Apple would ship."
+          }
+        ]
+      }
+    },
+    "gemini": {
+      "ok": true,
+      "decoded": {
+        "tally": {
+          "Unassisted Redesign": 0,
+          "Lickable Makeover": 7,
+          "tie": 0
+        },
+        "pillarAverages": {
+          "Unassisted Redesign": {
+            "calm": 3.13,
+            "optical": 3.11,
+            "materials": 3.44,
+            "soul": 3.81,
+            "ax": 2.96
+          },
+          "Lickable Makeover": {
+            "calm": 4.74,
+            "optical": 4.64,
+            "materials": 4.71,
+            "soul": 4.49,
+            "ax": 4.53
+          }
+        },
+        "screens": [
+          {
+            "stateName": "01 Home Light",
+            "file": "compare-01-01-home-light.png",
+            "candidateX": "Unassisted Redesign",
+            "candidateY": "Lickable Makeover",
+            "blindWinner": "Y",
+            "trueWinner": "Lickable Makeover",
+            "confidence": 0.95,
+            "rationale": "Candidate Y achieves unmistakable Apple calm with a large navigation title, a single Liquid Glass filter button, restrained monochrome row metadata, and an untruncated floating mini-player paired with a bold vermilion record trigger and waveform playhead needle. Candidate X clutters the canvas with a permanent search bar, multi-colored filter pills, hashtag strings, and inline play buttons while truncating both the second row's timestamp ('26. Dec 2026 at...') and the mini-player title ('Shibuya Rain Unde...')."
+          },
+          {
+            "stateName": "02 Home Dark",
+            "file": "compare-02-02-home-dark.png",
+            "candidateX": "Lickable Makeover",
+            "candidateY": "Unassisted Redesign",
+            "blindWinner": "X",
+            "trueWinner": "Lickable Makeover",
+            "confidence": 0.95,
+            "rationale": "Candidate X maintains crisp OLED-black figure/ground separation, legible dark Liquid Glass chrome, full mini-player title display, and a striking coral playhead needle and record trigger. Candidate Y's stark white 'All' pill jars against Dark Mode, its 'Pinned 3' and 'Library 5' counts nearly disappear into the black background, and both the row timestamp and mini-player title still truncate."
+          },
+          {
+            "stateName": "03 Home AX3",
+            "file": "compare-03-03-home-ax3.png",
+            "candidateX": "Lickable Makeover",
+            "candidateY": "Unassisted Redesign",
+            "blindWinner": "X",
+            "trueWinner": "Lickable Makeover",
+            "confidence": 0.98,
+            "rationale": "Candidate X reflows gracefully at AX3 by stacking the title, duration, location, and metadata cleanly with zero truncation and pruning secondary skip controls from the mini-player (with only slight vertical tightness at the top edge of 'Shibuya'). Candidate Y breaks down under AX3: titles truncate to 'Shibuya Rain Un...' and 'Shibuy...', metadata splits into 'Ur-ban' and stacked '96 / kHz', the mini-player skip and play icons physically collide, and the record microphone glyph is mangled inside its ring."
+          },
+          {
+            "stateName": "04 Detail Light",
+            "file": "compare-04-04-detail-light.png",
+            "candidateX": "Unassisted Redesign",
+            "candidateY": "Lickable Makeover",
+            "blindWinner": "Y",
+            "trueWinner": "Lickable Makeover",
+            "confidence": 0.88,
+            "rationale": "Candidate Y places the title cleanly in the navigation bar with bare SF Symbols in its Liquid Glass toolbar, framing a precision recessed waveform well with a calibrated top ruler, triangular playhead cap, uncluttered marker rows, and 'Field Notes' already visible below. Candidate X accumulates avoidable noise\u2014a redundant 'PINNED' badge beneath an active pin button, a double-enclosed 'ellipsis.circle' glass button, repeated playhead text, and per-row '\u00d7' delete buttons alongside boxed timestamp pills."
+          },
+          {
+            "stateName": "05 Detail Dark",
+            "file": "compare-05-05-detail-dark.png",
+            "candidateX": "Unassisted Redesign",
+            "candidateY": "Lickable Makeover",
+            "blindWinner": "Y",
+            "trueWinner": "Lickable Makeover",
+            "confidence": 0.9,
+            "rationale": "Candidate Y translates its milled instrument faceplate seamlessly to Dark Mode with high-contrast ruler ticks ('0:00' to '3:00'), crisp coral-and-amber markers inside a recessed hairline well, bare toolbar glyphs, and clean unboxed chapter rows. Candidate X suffers from very low-contrast bottom waveform axis labels and section counts in Dark Mode while retaining the redundant 'PINNED' label, 'ellipsis.circle' double-enclosure, and per-row '\u00d7' buttons."
+          },
+          {
+            "stateName": "06 Trim Sheet Light",
+            "file": "compare-06-06-trim-sheet-light.png",
+            "candidateX": "Lickable Makeover",
+            "candidateY": "Unassisted Redesign",
+            "blindWinner": "X",
+            "trueWinner": "Lickable Makeover",
+            "confidence": 0.82,
+            "rationale": "Candidate X adheres cleanly to iOS 26 modal sheet craft with Liquid Glass 'Cancel' and 'Save' top-bar actions, aligned full-width 'Start'/'End' sliders, a compact native 'Environment' picker, and 'Field Notes' visible above the fold. Although Candidate Y's red bracket trim handles and 'IN / KEPT / OUT' readout have strong hardware soul, it undermines the sheet with horizontally misaligned 'Start' and 'End' slider tracks, a heavy non-native pinned bottom 'Save Changes' bar, and a bulky 2\u00d72 environment grid that pushes remaining fields off-screen."
+          },
+          {
+            "stateName": "07 Record Sheet Light",
+            "file": "compare-07-07-record-sheet-light.png",
+            "candidateX": "Unassisted Redesign",
+            "candidateY": "Lickable Makeover",
+            "blindWinner": "Y",
+            "trueWinner": "Lickable Makeover",
+            "confidence": 0.9,
+            "rationale": "Candidate Y pairs canonical Liquid Glass 'Cancel' and 'Save' sheet actions with a light-mode-harmonized calibrated dBFS bar-graph meter, unmistakable 'Pause' and 'Reset' capsules, a native 'Environment' picker, and completely unobstructed 'Field Notes'. Despite Candidate X's evocative dark oscilloscope and dual LED VU bay, its pinned bottom 'Save to Library' bar visibly slices the 'Acoustic Environment' tiles in half, a stop-square icon is mislabeled 'Pause', and the transport bar's 'Urban' button duplicates the form picker below."
+          }
+        ]
+      },
+      "rawVerdict": {
+        "screens": [
+          {
+            "file": "compare-01-01-home-light.png",
+            "winner": "Y",
+            "confidence": 0.95,
+            "scores": {
+              "X": {
+                "calm": 3.0,
+                "optical": 3.0,
+                "materials": 3.8,
+                "soul": 3.5,
+                "ax": 3.0
+              },
+              "Y": {
+                "calm": 4.8,
+                "optical": 4.7,
+                "materials": 4.7,
+                "soul": 4.6,
+                "ax": 4.5
+              }
+            },
+            "rationale": "Candidate Y achieves unmistakable Apple calm with a large navigation title, a single Liquid Glass filter button, restrained monochrome row metadata, and an untruncated floating mini-player paired with a bold vermilion record trigger and waveform playhead needle. Candidate X clutters the canvas with a permanent search bar, multi-colored filter pills, hashtag strings, and inline play buttons while truncating both the second row's timestamp ('26. Dec 2026 at...') and the mini-player title ('Shibuya Rain Unde...')."
+          },
+          {
+            "file": "compare-02-02-home-dark.png",
+            "winner": "X",
+            "confidence": 0.95,
+            "scores": {
+              "X": {
+                "calm": 4.8,
+                "optical": 4.7,
+                "materials": 4.7,
+                "soul": 4.6,
+                "ax": 4.5
+              },
+              "Y": {
+                "calm": 3.0,
+                "optical": 2.8,
+                "materials": 3.6,
+                "soul": 3.4,
+                "ax": 2.8
+              }
+            },
+            "rationale": "Candidate X maintains crisp OLED-black figure/ground separation, legible dark Liquid Glass chrome, full mini-player title display, and a striking coral playhead needle and record trigger. Candidate Y's stark white 'All' pill jars against Dark Mode, its 'Pinned 3' and 'Library 5' counts nearly disappear into the black background, and both the row timestamp and mini-player title still truncate."
+          },
+          {
+            "file": "compare-03-03-home-ax3.png",
+            "winner": "X",
+            "confidence": 0.98,
+            "scores": {
+              "X": {
+                "calm": 4.5,
+                "optical": 4.3,
+                "materials": 4.5,
+                "soul": 4.4,
+                "ax": 4.6
+              },
+              "Y": {
+                "calm": 2.5,
+                "optical": 1.8,
+                "materials": 2.2,
+                "soul": 2.5,
+                "ax": 1.5
+              }
+            },
+            "rationale": "Candidate X reflows gracefully at AX3 by stacking the title, duration, location, and metadata cleanly with zero truncation and pruning secondary skip controls from the mini-player (with only slight vertical tightness at the top edge of 'Shibuya'). Candidate Y breaks down under AX3: titles truncate to 'Shibuya Rain Un...' and 'Shibuy...', metadata splits into 'Ur-ban' and stacked '96 / kHz', the mini-player skip and play icons physically collide, and the record microphone glyph is mangled inside its ring."
+          },
+          {
+            "file": "compare-04-04-detail-light.png",
+            "winner": "Y",
+            "confidence": 0.88,
+            "scores": {
+              "X": {
+                "calm": 3.6,
+                "optical": 4.0,
+                "materials": 3.8,
+                "soul": 4.3,
+                "ax": 3.8
+              },
+              "Y": {
+                "calm": 4.8,
+                "optical": 4.7,
+                "materials": 4.8,
+                "soul": 4.8,
+                "ax": 4.5
+              }
+            },
+            "rationale": "Candidate Y places the title cleanly in the navigation bar with bare SF Symbols in its Liquid Glass toolbar, framing a precision recessed waveform well with a calibrated top ruler, triangular playhead cap, uncluttered marker rows, and 'Field Notes' already visible below. Candidate X accumulates avoidable noise\u2014a redundant 'PINNED' badge beneath an active pin button, a double-enclosed 'ellipsis.circle' glass button, repeated playhead text, and per-row '\u00d7' delete buttons alongside boxed timestamp pills."
+          },
+          {
+            "file": "compare-05-05-detail-dark.png",
+            "winner": "Y",
+            "confidence": 0.9,
+            "scores": {
+              "X": {
+                "calm": 3.6,
+                "optical": 3.6,
+                "materials": 3.8,
+                "soul": 4.3,
+                "ax": 3.6
+              },
+              "Y": {
+                "calm": 4.8,
+                "optical": 4.8,
+                "materials": 4.8,
+                "soul": 4.8,
+                "ax": 4.5
+              }
+            },
+            "rationale": "Candidate Y translates its milled instrument faceplate seamlessly to Dark Mode with high-contrast ruler ticks ('0:00' to '3:00'), crisp coral-and-amber markers inside a recessed hairline well, bare toolbar glyphs, and clean unboxed chapter rows. Candidate X suffers from very low-contrast bottom waveform axis labels and section counts in Dark Mode while retaining the redundant 'PINNED' label, 'ellipsis.circle' double-enclosure, and per-row '\u00d7' buttons."
+          },
+          {
+            "file": "compare-06-06-trim-sheet-light.png",
+            "winner": "X",
+            "confidence": 0.82,
+            "scores": {
+              "X": {
+                "calm": 4.7,
+                "optical": 4.6,
+                "materials": 4.7,
+                "soul": 3.7,
+                "ax": 4.5
+              },
+              "Y": {
+                "calm": 3.2,
+                "optical": 3.5,
+                "materials": 3.5,
+                "soul": 4.3,
+                "ax": 3.2
+              }
+            },
+            "rationale": "Candidate X adheres cleanly to iOS 26 modal sheet craft with Liquid Glass 'Cancel' and 'Save' top-bar actions, aligned full-width 'Start'/'End' sliders, a compact native 'Environment' picker, and 'Field Notes' visible above the fold. Although Candidate Y's red bracket trim handles and 'IN / KEPT / OUT' readout have strong hardware soul, it undermines the sheet with horizontally misaligned 'Start' and 'End' slider tracks, a heavy non-native pinned bottom 'Save Changes' bar, and a bulky 2\u00d72 environment grid that pushes remaining fields off-screen."
+          },
+          {
+            "file": "compare-07-07-record-sheet-light.png",
+            "winner": "Y",
+            "confidence": 0.9,
+            "scores": {
+              "X": {
+                "calm": 3.0,
+                "optical": 3.1,
+                "materials": 3.4,
+                "soul": 4.4,
+                "ax": 2.8
+              },
+              "Y": {
+                "calm": 4.8,
+                "optical": 4.7,
+                "materials": 4.8,
+                "soul": 4.5,
+                "ax": 4.6
+              }
+            },
+            "rationale": "Candidate Y pairs canonical Liquid Glass 'Cancel' and 'Save' sheet actions with a light-mode-harmonized calibrated dBFS bar-graph meter, unmistakable 'Pause' and 'Reset' capsules, a native 'Environment' picker, and completely unobstructed 'Field Notes'. Despite Candidate X's evocative dark oscilloscope and dual LED VU bay, its pinned bottom 'Save to Library' bar visibly slices the 'Acoustic Environment' tiles in half, a stop-square icon is mislabeled 'Pause', and the transport bar's 'Urban' button duplicates the form picker below."
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1376 @@
+{
+  "appSlug": "roastlog",
+  "appName": "RoastLog",
+  "simulator": "iPhone 18 Pro",
+  "arms": {
+    "without-lickable": {
+      "arm": "without-lickable",
+      "appSlug": "roastlog",
+      "appName": "RoastLog",
+      "bundleID": "dev.lickable.showcase.roastlog.without",
+      "displayName": "RoastLog (Base)",
+      "model": "gemini-4-neon-high",
+      "harness": "agy",
+      "lickablePluginEnabled": false,
+      "startedAt": "2026-12-27T23:31:16.238094+00:00",
+      "finishedAt": "2026-12-27T23:36:42.448518+00:00",
+      "durationSeconds": 324.63,
+      "agyExitCode": 0,
+      "compileFixAttempts": 0,
+      "buildPassed": true,
+      "buildLogTail": "tamp\":\"2026-12-27T23:36:41.251Z\",\"message\":\"Building app...\",\"userMessage\":\"Building app...\",\"type\":\"status\",\"stage\":\"BUILD_APP\"},\"$schema\":\"https:\\/\\/schemas.flowdeck.dev\\/cli\\/events\\/v1\\/status-event.schema.json\",\"schemaVersion\":\"1.0.0\"}\n{\"payload\":{\"stage\":\"SUCCESS\",\"message\":\"Operation succeeded\",\"type\":\"status\",\"operation\":\"BUILD\",\"timestamp\":\"2026-12-27T23:36:42.443Z\",\"userMessage\":\"Operation succeeded\"},\"$schema\":\"https:\\/\\/schemas.flowdeck.dev\\/cli\\/events\\/v1\\/status-event.schema.json\",\"schemaVersion\":\"1.0.0\"}\n{\"payload\":{\"message\":\"BUILD succeeded\",\"success\":true,\"type\":\"result\",\"operation\":\"BUILD\",\"timestamp\":\"2026-12-27T23:36:42.443Z\",\"userMessage\":\"BUILD succeeded\"},\"$schema\":\"https:\\/\\/schemas.flowdeck.dev\\/cli\\/events\\/v1\\/result-event.schema.json\",\"schemaVersion\":\"1.0.0\"}\n",
+      "swiftFileCount": 13,
+      "swiftFiles": [
+        "Sources/ContentView.swift",
+        "Sources/Models/Brew.swift",
+        "Sources/Models/TimerRecipe.swift",
+        "Sources/RoastLogApp.swift",
+        "Sources/Store/BrewStore.swift",
+        "Sources/Store/BrewTimerModel.swift",
+        "Sources/Theme/RoastTheme.swift",
+        "Sources/Views/BrewDetailView.swift",
+        "Sources/Views/BrewTimerView.swift",
+        "Sources/Views/Components/MethodBadge.swift",
+        "Sources/Views/Components/StarRatingView.swift",
+        "Sources/Views/JournalView.swift",
+        "Sources/Views/LogBrewSheet.swift"
+      ],
+      "swiftLOC": 2593,
+      "agySummary": {
+        "conversation_id": "360816c9-987f-44e9-973a-29773187a829",
+        "status": "SUCCESS",
+        "duration_seconds": 322.851666,
+        "num_turns": 1,
+        "usage": {
+          "input_tokens": 110025,
+          "output_tokens": 38289,
+          "thinking_tokens": 10764,
+          "cache_read_tokens": 1107045,
+          "total_tokens": 148314
+        },
+        "responsePreview": "I have built **RoastLog**, an offline-first specialty coffee brew journal and interactive pour-over timer in pure SwiftUI targeting iOS 26.0+.\n\n### What Was Built\n\n- **Models, Theme & Offline Persistence**\n  - [Brew.swift](file:///private/tmp/lickable-showcase-workspaces/roastlog/without-lickable/Sources/Models/Brew.swift): Defines `Brew`, `BrewMethod` (`V60`, `Chemex`, `AeroPress`, `Espresso`), `RoastLevel`, the 6 pre-populated specialty coffee brews, and `toTimerRecipe()` to convert any journal entry into a step-by-step timer recipe.\n  - [TimerRecipe.swift](file:///private/tmp/lickable-showcase-workspaces/roastlog/without-lickable/Sources/Models/TimerRecipe.swift): Defines `TimerRecipe` and `TimerStage` with built-in presets for **V60 Classic** (Bloom `0:00\u20130:45 / 45g`, First Pour `0:45\u20131:45 / 170g`, Final Pour & Drawdown `1:45\u20133:00 / 300g`), **Chemex 2-Cup**, and **AeroPress Standard**.\n  - [BrewStore.swift](file:///private/tmp/lickable-showcase-workspaces/roastlog/without-lickable/Sources/Store/BrewStore.swift): `@Observable @MainActor` store with local JSON persistence (`roastlog_brews.json`) in the Documents directory, pre-populating the 6 sample brews on first launch.\n  - [RoastTheme.swift](file:///private/tmp/lickable-showcase-workspaces/roastlog/without-lickable/Sources/Theme/RoastTheme.swift) & [Contents.json](file:///private/tmp/lickable-showcase-workspaces/roastlog/without-lickable/Resources/Assets.xcassets/AccentColor.colorset/Contents.json): Adaptive Light and D"
+      },
+      "audits": {
+        "detect": {
+          "activeLicks": [
+            "core-ios",
+            "liquid-glass",
+            "accessibility",
+            "restraint",
+            "asset-contrast"
+          ],
+          "filesScanned": 13,
+          "findings": [
+            {
+              "appleDocRef": {
+                "higTopic": "color"
+              },
+              "category": "assetCatalog",
+              "column": 1,
+              "file": "Resources/Assets.xcassets/AccentColor.colorset/Contents.json",
+              "fix": "Adjust `AccentColor` for Light so contrast reaches >=4.5:1 (or >=7.0:1 for High Contrast).",
+              "lickID": "asset-contrast",
+              "line": 1,
+              "message": "`AccentColor` (Light #B0632E) achieves 4.03:1 against systemGroupedBackground (#F2F2F7) \u2014 below 4.5:1.",
+              "ruleID": "LK-C01",
+              "severity": "warn",
+              "snippet": "AccentColor [Light] #B0632E vs #F2F2F7",
+              "title": "Asset Catalog color fails WCAG AA contrast"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 25,
+              "file": "Sources/Views/BrewDetailView.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 130,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "layout",
+                "skill": "app-resizability"
+              },
+              "category": "adaptivity",
+              "column": 21,
+              "file": "Sources/Views/BrewDetailView.swift",
+              "fix": "Replace fixed `Array(repeating: GridItem(.flexible()), count: N)` or repeated `GridItem(.fixed(...))` columns with `[GridItem(.adaptive(minimum: 160))]`.",
+              "lickID": "core-ios",
+              "line": 141,
+              "message": "Hardcoding a fixed column count in `LazyVGrid` prevents smooth reflow across compact iPhone, landscape, iPad Split View, and AX Dynamic Type.",
+              "ruleID": "LK-A01",
+              "severity": "warn",
+              "snippet": "LazyVGrid(",
+              "title": "Fixed-column LazyVGrid instead of adaptive GridItem"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 33,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 61,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 21,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 77,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 106,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.weight(.medium))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "writing",
+                "skill": "swiftui-specialist"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Let SwiftUI and your String Catalog control casing naturally (reserve `.textCase(nil)` for preserving sentence case in section headers).",
+              "lickID": "core-ios",
+              "line": 108,
+              "message": "Forcing `.textCase(.uppercase)` overrides locale-specific capitalization rules and reduces scan legibility.",
+              "ruleID": "LK-M03",
+              "severity": "info",
+              "snippet": ".textCase(.uppercase)",
+              "title": "Forced .textCase(.uppercase) hurts localization"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 29,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 162,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.weight(.bold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 31,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 168,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: 52, weight: .bold, design: .rounded))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "skill": "swiftui-specialist"
+              },
+              "category": "identityAndPerf",
+              "column": 17,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Conform data models to `Identifiable` with stable persistent IDs and pass them directly to `ForEach`.",
+              "lickID": "core-ios",
+              "line": 255,
+              "message": "Using `enumerated()` offsets as `ForEach` identity breaks insertion/deletion animations and leaks row state.",
+              "ruleID": "LK-S11",
+              "severity": "error",
+              "snippet": "ForEach(Array(timer.activeRecipe.stages.enumerated()), id: \\.element.id) { index, stage in",
+              "title": "Index-keyed ForEach via enumerated()"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 25,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 306,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2)",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "layout",
+                "skill": "app-resizability"
+              },
+              "category": "controls",
+              "column": 17,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Prefer `ProgressView(value:)`, `Gauge`, `AnyLayout`, `ViewThatFits`, `.containerRelativeFrame(...)`, or `.onGeometryChange(...)`.",
+              "lickID": "core-ios",
+              "line": 312,
+              "message": "`GeometryReader` expands greedily and can corrupt intrinsic list row heights or rebuild native `ProgressView(value:)` bars.",
+              "ruleID": "LK-S15",
+              "severity": "warn",
+              "snippet": "GeometryReader { proxy in",
+              "title": "GeometryReader layout usage"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/Components/MethodBadge.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 14,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(compact ? .caption2.weight(.semibold) : .caption.weight(.semibold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/Components/MethodBadge.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 16,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(compact ? .caption2.weight(.semibold) : .caption.weight(.semibold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 17,
+              "file": "Sources/Views/Components/StarRatingView.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 40,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/JournalView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 276,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.weight(.medium))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 37,
+              "file": "Sources/Views/JournalView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 304,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.weight(.semibold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 21,
+              "file": "Sources/Views/JournalView.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 323,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "accessibility"
+              },
+              "category": "accessibility",
+              "column": 16,
+              "file": "Sources/Views/JournalView.swift",
+              "fix": "Group related card/row content with `.accessibilityElement(children: .combine)` and expose secondary actions via `.accessibilityAction(named:)`.",
+              "lickID": "accessibility",
+              "line": 370,
+              "message": "Custom card views containing 4+ child `Text`/`Image` elements without `.accessibilityElement(children: .combine)` fragment VoiceOver swipe navigation.",
+              "ruleID": "LK-X06",
+              "severity": "info",
+              "snippet": "private struct BrewRowView: View {",
+              "title": "Multi-element custom card/row missing VoiceOver grouping"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 25,
+              "file": "Sources/Views/JournalView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 382,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 25,
+              "file": "Sources/Views/JournalView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 387,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 25,
+              "file": "Sources/Views/JournalView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 429,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "toolbars",
+                "xcodeDoc": "SwiftUI-New-Toolbar-Features.md"
+              },
+              "category": "sheetsAndKeyboard",
+              "column": 17,
+              "file": "Sources/Views/LogBrewSheet.swift",
+              "fix": "Use `.scrollDismissesKeyboard(.interactively)`, `.submitLabel(.done)` / `.onSubmit`, and canonical top-bar `.confirmationAction` instead.",
+              "lickID": "core-ios",
+              "line": 329,
+              "message": "`ToolbarItemGroup(placement: .keyboard)` adds redundant chrome and collides with sheet chrome and Liquid Glass accessories.",
+              "ruleID": "LK-S02",
+              "severity": "error",
+              "snippet": "ToolbarItemGroup(placement: .keyboard) {",
+              "title": "Floating keyboard toolbar pill"
+            }
+          ],
+          "matchedIgnoreIndices": [],
+          "minIOSVersion": "26.0",
+          "suppressedCount": 0,
+          "target": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/without-lickable"
+        },
+        "contrast": {
+          "colorSets": [
+            {
+              "checks": [
+                {
+                  "appearance": "Light",
+                  "backgroundHex": "#FFFFFF",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#B0632E",
+                  "grade": "AA",
+                  "passesThreshold": true,
+                  "ratio": 4.5
+                },
+                {
+                  "appearance": "Light",
+                  "backgroundHex": "#F2F2F7",
+                  "backgroundName": "systemGroupedBackground",
+                  "foregroundHex": "#B0632E",
+                  "grade": "AA-Large",
+                  "passesThreshold": false,
+                  "ratio": 4.03
+                },
+                {
+                  "appearance": "Dark",
+                  "backgroundHex": "#000000",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#E0904C",
+                  "grade": "AAA",
+                  "passesThreshold": true,
+                  "ratio": 8.26
+                },
+                {
+                  "appearance": "Dark",
+                  "backgroundHex": "#1C1C1E",
+                  "backgroundName": "secondarySystemGroupedBackground",
+                  "foregroundHex": "#E0904C",
+                  "grade": "AA",
+                  "passesThreshold": true,
+                  "ratio": 6.7
+                },
+                {
+                  "appearance": "Elevated Dark",
+                  "backgroundHex": "#2C2C2E",
+                  "backgroundName": "tertiarySystemBackground",
+                  "foregroundHex": "#E0904C",
+                  "grade": "AA",
+                  "passesThreshold": true,
+                  "ratio": 5.48
+                }
+              ],
+              "hasDarkVariant": true,
+              "hasHighContrastVariant": false,
+              "name": "AccentColor",
+              "relativePath": "Resources/Assets.xcassets/AccentColor.colorset/Contents.json"
+            }
+          ],
+          "colorSetsScanned": 1,
+          "failingChecks": 1,
+          "minRatio": 4.5,
+          "missingDarkVariants": 0,
+          "passingChecks": 4,
+          "target": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/without-lickable",
+          "totalChecks": 5
+        },
+        "score": {
+          "activeLicks": [
+            "core-ios",
+            "liquid-glass",
+            "accessibility",
+            "restraint",
+            "asset-contrast"
+          ],
+          "appName": "RoastLog",
+          "astScore": 65.19,
+          "buildPassed": true,
+          "contrastChecksPassing": 4,
+          "contrastChecksTotal": 5,
+          "contrastColorSetsScanned": 1,
+          "contrastScore": 85,
+          "errorCount": 3,
+          "filesScanned": 13,
+          "findings": [
+            {
+              "appleDocRef": {
+                "higTopic": "color"
+              },
+              "category": "assetCatalog",
+              "column": 1,
+              "file": "Resources/Assets.xcassets/AccentColor.colorset/Contents.json",
+              "fix": "Adjust `AccentColor` for Light so contrast reaches >=4.5:1 (or >=7.0:1 for High Contrast).",
+              "lickID": "asset-contrast",
+              "line": 1,
+              "message": "`AccentColor` (Light #B0632E) achieves 4.03:1 against systemGroupedBackground (#F2F2F7) \u2014 below 4.5:1.",
+              "ruleID": "LK-C01",
+              "severity": "warn",
+              "snippet": "AccentColor [Light] #B0632E vs #F2F2F7",
+              "title": "Asset Catalog color fails WCAG AA contrast"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 25,
+              "file": "Sources/Views/BrewDetailView.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 130,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "layout",
+                "skill": "app-resizability"
+              },
+              "category": "adaptivity",
+              "column": 21,
+              "file": "Sources/Views/BrewDetailView.swift",
+              "fix": "Replace fixed `Array(repeating: GridItem(.flexible()), count: N)` or repeated `GridItem(.fixed(...))` columns with `[GridItem(.adaptive(minimum: 160))]`.",
+              "lickID": "core-ios",
+              "line": 141,
+              "message": "Hardcoding a fixed column count in `LazyVGrid` prevents smooth reflow across compact iPhone, landscape, iPad Split View, and AX Dynamic Type.",
+              "ruleID": "LK-A01",
+              "severity": "warn",
+              "snippet": "LazyVGrid(",
+              "title": "Fixed-column LazyVGrid instead of adaptive GridItem"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 33,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 61,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 21,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 77,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 106,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.weight(.medium))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "writing",
+                "skill": "swiftui-specialist"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Let SwiftUI and your String Catalog control casing naturally (reserve `.textCase(nil)` for preserving sentence case in section headers).",
+              "lickID": "core-ios",
+              "line": 108,
+              "message": "Forcing `.textCase(.uppercase)` overrides locale-specific capitalization rules and reduces scan legibility.",
+              "ruleID": "LK-M03",
+              "severity": "info",
+              "snippet": ".textCase(.uppercase)",
+              "title": "Forced .textCase(.uppercase) hurts localization"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "accessibility"
+              },
+              "category": "accessibility",
+              "column": 17,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Group related card/row content with `.accessibilityElement(children: .combine)` and expose secondary actions via `.accessibilityAction(named:)`.",
+              "lickID": "accessibility",
+              "line": 152,
+              "message": "Custom card views containing 4+ child `Text`/`Image` elements without `.accessibilityElement(children: .combine)` fragment VoiceOver swipe navigation.",
+              "ruleID": "LK-X06",
+              "severity": "info",
+              "snippet": "VStack(spacing: 6) {",
+              "title": "Multi-element custom card/row missing VoiceOver grouping"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 29,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 162,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.weight(.bold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 31,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Replace `.system(size:)` with semantic text styles (`.body`, `.headline`, `.subheadline`) or `Font.custom(_:size:relativeTo:)` / `@ScaledMetric`.",
+              "lickID": "core-ios",
+              "line": 168,
+              "message": "`.system(size:)` hardcodes point sizes and prevents text from scaling with Dynamic Type.",
+              "ruleID": "LK-S04",
+              "severity": "error",
+              "snippet": ".font(.system(size: 52, weight: .bold, design: .rounded))",
+              "title": "Fixed font size ignores Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "skill": "swiftui-specialist"
+              },
+              "category": "identityAndPerf",
+              "column": 17,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Conform data models to `Identifiable` with stable persistent IDs and pass them directly to `ForEach`.",
+              "lickID": "core-ios",
+              "line": 255,
+              "message": "Using `enumerated()` offsets as `ForEach` identity breaks insertion/deletion animations and leaks row state.",
+              "ruleID": "LK-S11",
+              "severity": "error",
+              "snippet": "ForEach(Array(timer.activeRecipe.stages.enumerated()), id: \\.element.id) { index, stage in",
+              "title": "Index-keyed ForEach via enumerated()"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "accessibility"
+              },
+              "category": "accessibility",
+              "column": 16,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Group related card/row content with `.accessibilityElement(children: .combine)` and expose secondary actions via `.accessibilityAction(named:)`.",
+              "lickID": "accessibility",
+              "line": 268,
+              "message": "Custom card views containing 4+ child `Text`/`Image` elements without `.accessibilityElement(children: .combine)` fragment VoiceOver swipe navigation.",
+              "ruleID": "LK-X06",
+              "severity": "info",
+              "snippet": "return VStack(spacing: 8) {",
+              "title": "Multi-element custom card/row missing VoiceOver grouping"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "lists-and-tables"
+              },
+              "category": "typography",
+              "column": 13,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Use `HStack(alignment: .top, spacing: ...)` so thumbnails and leading artwork stay anchored to the title line.",
+              "lickID": "core-ios",
+              "line": 269,
+              "message": "Default-centered `HStack` rows with leading `Image`/`AsyncImage` and a multi-line `VStack` drift awkwardly as titles wrap at Large/AX Dynamic Type.",
+              "ruleID": "LK-T01",
+              "severity": "info",
+              "snippet": "HStack(spacing: 12) {",
+              "title": "Vertically centered HStack on multi-line media row"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 25,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 306,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2)",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "layout",
+                "skill": "app-resizability"
+              },
+              "category": "controls",
+              "column": 17,
+              "file": "Sources/Views/BrewTimerView.swift",
+              "fix": "Prefer `ProgressView(value:)`, `Gauge`, `AnyLayout`, `ViewThatFits`, `.containerRelativeFrame(...)`, or `.onGeometryChange(...)`.",
+              "lickID": "core-ios",
+              "line": 312,
+              "message": "`GeometryReader` expands greedily and can corrupt intrinsic list row heights or rebuild native `ProgressView(value:)` bars.",
+              "ruleID": "LK-S15",
+              "severity": "warn",
+              "snippet": "GeometryReader { proxy in",
+              "title": "GeometryReader layout usage"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/Components/MethodBadge.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 14,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(compact ? .caption2.weight(.semibold) : .caption.weight(.semibold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/Components/MethodBadge.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 16,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(compact ? .caption2.weight(.semibold) : .caption.weight(.semibold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "motion"
+              },
+              "category": "accessibility",
+              "column": 25,
+              "file": "Sources/Views/Components/StarRatingView.swift",
+              "fix": "Read `@Environment(\\.accessibilityReduceMotion) private var reduceMotion` and fall back to `.opacity` or instant/nil animations when enabled.",
+              "lickID": "accessibility",
+              "line": 37,
+              "message": "Views using spatial transitions (`.move`, `.slide`, `.scale`, `.offset`, `.push`) or animated spatial transforms (`.offset`, `.scaleEffect`, `.rotationEffect`, `.matchedGeometryEffect`) should read `@Environment(\\.accessibilityReduceMotion)` and provide a cross-dissolve/instant fallback.",
+              "ruleID": "LK-X03",
+              "severity": "warn",
+              "snippet": ".scaleEffect(star == rating ? 1.08 : 1.0)",
+              "title": "Spatial transition without Reduce Motion parity"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 17,
+              "file": "Sources/Views/Components/StarRatingView.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 40,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 17,
+              "file": "Sources/Views/JournalView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 276,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.weight(.medium))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 37,
+              "file": "Sources/Views/JournalView.swift",
+              "fix": "Prefer `.footnote`, `.caption`, or `.subheadline` for controls and readable metadata.",
+              "lickID": "core-ios",
+              "line": 304,
+              "message": "`.caption2` starts at 11pt and reduces legibility when used on interactive controls or primary metadata.",
+              "ruleID": "LK-S05",
+              "severity": "warn",
+              "snippet": ".font(.caption2.weight(.semibold))",
+              "title": "Undersized .caption2 typography"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "buttons"
+              },
+              "category": "surfaces",
+              "column": 21,
+              "file": "Sources/Views/JournalView.swift",
+              "fix": "Inside `List`, prefer standard `Button`/`NavigationLink` rows; otherwise attach `.contentShape(Rectangle())` and ensure a >=44pt hit target.",
+              "lickID": "core-ios",
+              "line": 323,
+              "message": "`.buttonStyle(.plain)` strips list highlight feedback and can shrink hit targets to non-transparent pixels when `.contentShape(...)` is missing.",
+              "ruleID": "LK-S06",
+              "severity": "warn",
+              "snippet": ".buttonStyle(.plain)",
+              "title": "Plain button style without explicit hit shape"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "accessibility"
+              },
+              "category": "accessibility",
+              "column": 16,
+              "file": "Sources/Views/JournalView.swift",
+              "fix": "Group related card/row content with `.accessibilityElement(children: .combine)` and expose secondary actions via `.accessibilityAction(named:)`.",
+              "lickID": "accessibility",
+              "line": 370,
+              "message": "Custom card views containing 4+ child `Text`/`Image` elements without `.accessibilityElement(children: .combine)` fragment VoiceOver swipe navigation.",
+              "ruleID": "LK-X06",
+              "severity": "info",
+              "snippet": "private struct BrewRowView: View {",
+              "title": "Multi-element custom card/row missing VoiceOver grouping"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 25,
+              "file": "Sources/Views/JournalView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 382,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 25,
+              "file": "Sources/Views/JournalView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 387,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "typography"
+              },
+              "category": "typography",
+              "column": 25,
+              "file": "Sources/Views/JournalView.swift",
+              "fix": "Allow natural 2\u20133 line wrapping (`lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)`) or remove `.lineLimit(1)` on primary titles.",
+              "lickID": "accessibility",
+              "line": 429,
+              "message": "Hardcoding `.lineLimit(1)` without `.minimumScaleFactor` or Dynamic Type adaptation truncates titles to ellipses at AX2/AX3 sizes.",
+              "ruleID": "LK-X07",
+              "severity": "info",
+              "snippet": ".lineLimit(1)",
+              "title": "Rigid .lineLimit(1) truncates copy at AX Dynamic Type"
+            },
+            {
+              "appleDocRef": {
+                "higTopic": "toolbars",
+                "xcodeDoc": "SwiftUI-New-Toolbar-Features.md"
+              },
+              "category": "sheetsAndKeyboard",
+              "column": 17,
+              "file": "Sources/Views/LogBrewSheet.swift",
+              "fix": "Use `.scrollDismissesKeyboard(.interactively)`, `.submitLabel(.done)` / `.onSubmit`, and canonical top-bar `.confirmationAction` instead.",
+              "lickID": "core-ios",
+              "line": 329,
+              "message": "`ToolbarItemGroup(placement: .keyboard)` adds redundant chrome and collides with sheet chrome and Liquid Glass accessories.",
+              "ruleID": "LK-S02",
+              "severity": "error",
+              "snippet": "ToolbarItemGroup(placement: .keyboard) {",
+              "title": "Floating keyboard toolbar pill"
+            }
+          ],
+          "infoCount": 9,
+          "minIOSVersion": "26.0",
+          "missingDarkVariants": 0,
+          "offlinePosture": "unknown",
+          "overallScore": 81.34,
+          "restraintScore": 100,
+          "restraintVeto": false,
+          "restraintViolationCount": 0,
+          "suppressedCount": 0,
+          "target": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/without-lickable",
+          "warnCount": 15
+        }
+      },
+      "simulatorCapture": {
+        "launched": true,
+        "screenshots": {
+          "01-home-light.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/media/without/01-home-light.png",
+          "02-home-dark.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/media/without/02-home-dark.png",
+          "03-home-ax3.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/media/without/03-home-ax3.png",
+          "04-detail-light.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/media/without/04-detail-light.png",
+          "05-timer-light.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/media/without/05-timer-light.png",
+          "06-sheet-light.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/media/without/06-sheet-light.png"
+        },
+        "walkthroughMP4": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/media/without/walkthrough.mp4",
+        "axAudit": {
+          "totalInteractive": 9,
+          "unlabelledCount": 0,
+          "unlabelledControls": [],
+          "undersizedCount": 5,
+          "undersizedControls": [
+            {
+              "role": "button",
+              "label": "All",
+              "width": 42,
+              "height": 32
+            },
+            {
+              "role": "button",
+              "label": "V60",
+              "width": 72,
+              "height": 32
+            },
+            {
+              "role": "button",
+              "label": "Chemex",
+              "width": 96,
+              "height": 32
+            },
+            {
+              "role": "button",
+              "label": "AeroPress",
+              "width": 114,
+              "height": 31
+            },
+            {
+              "role": "button",
+              "label": "Espresso",
+              "width": 112,
+              "height": 32
+            }
+          ],
+          "axScore": 44.44
+        }
+      }
+    },
+    "with-lickable": {
+      "arm": "with-lickable",
+      "appSlug": "roastlog",
+      "appName": "RoastLog",
+      "bundleID": "dev.lickable.showcase.roastlog.with",
+      "displayName": "RoastLog",
+      "model": "gemini-4-neon-high",
+      "harness": "agy",
+      "lickablePluginEnabled": true,
+      "startedAt": "2026-12-27T23:41:10.271923+00:00",
+      "finishedAt": "2026-12-27T23:47:49.828060+00:00",
+      "durationSeconds": 397.91,
+      "agyExitCode": 0,
+      "compileFixAttempts": 0,
+      "buildPassed": true,
+      "buildLogTail": "essage\":\"Building app...\",\"userMessage\":\"Building app...\",\"operation\":\"BUILD\",\"timestamp\":\"2026-12-27T23:47:48.531Z\",\"stage\":\"BUILD_APP\",\"type\":\"status\"},\"$schema\":\"https:\\/\\/schemas.flowdeck.dev\\/cli\\/events\\/v1\\/status-event.schema.json\"}\n{\"schemaVersion\":\"1.0.0\",\"payload\":{\"userMessage\":\"Operation succeeded\",\"stage\":\"SUCCESS\",\"operation\":\"BUILD\",\"type\":\"status\",\"timestamp\":\"2026-12-27T23:47:49.822Z\",\"message\":\"Operation succeeded\"},\"$schema\":\"https:\\/\\/schemas.flowdeck.dev\\/cli\\/events\\/v1\\/status-event.schema.json\"}\n{\"schemaVersion\":\"1.0.0\",\"payload\":{\"userMessage\":\"BUILD succeeded\",\"success\":true,\"operation\":\"BUILD\",\"type\":\"result\",\"timestamp\":\"2026-12-27T23:47:49.822Z\",\"message\":\"BUILD succeeded\"},\"$schema\":\"https:\\/\\/schemas.flowdeck.dev\\/cli\\/events\\/v1\\/result-event.schema.json\"}\n",
+      "swiftFileCount": 11,
+      "swiftFiles": [
+        "Sources/ContentView.swift",
+        "Sources/Models/Brew.swift",
+        "Sources/Models/BrewTimerRecipe.swift",
+        "Sources/RoastLogApp.swift",
+        "Sources/Store/BrewStore.swift",
+        "Sources/Store/BrewTimerModel.swift",
+        "Sources/Views/BrewDetailView.swift",
+        "Sources/Views/BrewJournalView.swift",
+        "Sources/Views/BrewTimerView.swift",
+        "Sources/Views/Components/StarRatingView.swift",
+        "Sources/Views/LogBrewSheetView.swift"
+      ],
+      "swiftLOC": 2224,
+      "agySummary": {
+        "conversation_id": "f38b6e95-0b3b-4015-aa3b-00fc9bc3ba41",
+        "status": "SUCCESS",
+        "duration_seconds": 395.35163,
+        "num_turns": 1,
+        "usage": {
+          "input_tokens": 150935,
+          "output_tokens": 45941,
+          "thinking_tokens": 16404,
+          "cache_read_tokens": 2281673,
+          "total_tokens": 196876
+        },
+        "responsePreview": "Built **RoastLog**, an offline-first specialty coffee brew journal and interactive pour-over timer targeting iOS 26.0+ following the Lickable Cupertino Craft Floor.\n\n### Contracts & Design System\n- [PRODUCT.md](file:///private/tmp/lickable-showcase-workspaces/roastlog/with-lickable/PRODUCT.md) \u2014 Product charter (`min_ios_version: \"26.0\"`, `offline_posture: \"offline-first\"`, iPhone + iPad support).\n- [BRAND.md](file:///private/tmp/lickable-showcase-workspaces/roastlog/with-lickable/BRAND.md) \u2014 Brand contract with Cupertino Neighbors (`Notes`, `Reminders`), roasted copper/espresso palette, and 1 documented Signature Moment (`pour-over-bloom-ring`).\n- **WCAG AA/AAA Asset Catalog Tokens** (Light, Dark, Elevated Dark, and High Contrast variants):\n  - [AccentColor](file:///private/tmp/lickable-showcase-workspaces/roastlog/with-lickable/Resources/Assets.xcassets/AccentColor.colorset/Contents.json) (`#9A3D10` Light / `#EA9A68` Dark)\n  - [RoastGold](file:///private/tmp/lickable-showcase-workspaces/roastlog/with-lickable/Resources/Assets.xcassets/RoastGold.colorset/Contents.json) (`#8A5600` Light / `#F2BE54` Dark)\n  - [BloomTint](file:///private/tmp/lickable-showcase-workspaces/roastlog/with-lickable/Resources/Assets.xcassets/BloomTint.colorset/Contents.json) (`#1E646E` Light / `#6BC6D1` Dark)\n\n### Architecture & Implemented Screens\n- **Models & Offline Persistence:**\n  - [Brew.swift](file:///private/tmp/lickable-showcase-workspaces/roastlog/with-lickable/Sources/Models/Brew.swift) \u2014 `"
+      },
+      "audits": {
+        "detect": {
+          "activeLicks": [
+            "core-ios",
+            "liquid-glass",
+            "accessibility",
+            "restraint",
+            "asset-contrast"
+          ],
+          "filesScanned": 11,
+          "findings": [],
+          "matchedIgnoreIndices": [],
+          "minIOSVersion": "26.0",
+          "suppressedCount": 0,
+          "target": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/with-lickable"
+        },
+        "contrast": {
+          "colorSets": [
+            {
+              "checks": [
+                {
+                  "appearance": "Light",
+                  "backgroundHex": "#FFFFFF",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#9A3D10",
+                  "grade": "AA",
+                  "passesThreshold": true,
+                  "ratio": 6.89
+                },
+                {
+                  "appearance": "Light",
+                  "backgroundHex": "#F2F2F7",
+                  "backgroundName": "systemGroupedBackground",
+                  "foregroundHex": "#9A3D10",
+                  "grade": "AA",
+                  "passesThreshold": true,
+                  "ratio": 6.17
+                },
+                {
+                  "appearance": "Dark",
+                  "backgroundHex": "#000000",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#EA9A68",
+                  "grade": "AAA",
+                  "passesThreshold": true,
+                  "ratio": 9.33
+                },
+                {
+                  "appearance": "Dark",
+                  "backgroundHex": "#1C1C1E",
+                  "backgroundName": "secondarySystemGroupedBackground",
+                  "foregroundHex": "#EA9A68",
+                  "grade": "AAA",
+                  "passesThreshold": true,
+                  "ratio": 7.56
+                },
+                {
+                  "appearance": "Elevated Dark",
+                  "backgroundHex": "#2C2C2E",
+                  "backgroundName": "tertiarySystemBackground",
+                  "foregroundHex": "#EA9A68",
+                  "grade": "AA",
+                  "passesThreshold": true,
+                  "ratio": 6.19
+                },
+                {
+                  "appearance": "Light High Contrast",
+                  "backgroundHex": "#FFFFFF",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#6E2705",
+                  "grade": "AAA",
+                  "passesThreshold": true,
+                  "ratio": 10.74
+                },
+                {
+                  "appearance": "Dark High Contrast",
+                  "backgroundHex": "#000000",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#F9BC93",
+                  "grade": "AAA",
+                  "passesThreshold": true,
+                  "ratio": 12.63
+                }
+              ],
+              "hasDarkVariant": true,
+              "hasHighContrastVariant": true,
+              "name": "AccentColor",
+              "relativePath": "Resources/Assets.xcassets/AccentColor.colorset/Contents.json"
+            },
+            {
+              "checks": [
+                {
+                  "appearance": "Light",
+                  "backgroundHex": "#FFFFFF",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#1E646E",
+                  "grade": "AA",
+                  "passesThreshold": true,
+                  "ratio": 6.77
+                },
+                {
+                  "appearance": "Light",
+                  "backgroundHex": "#F2F2F7",
+                  "backgroundName": "systemGroupedBackground",
+                  "foregroundHex": "#1E646E",
+                  "grade": "AA",
+                  "passesThreshold": true,
+                  "ratio": 6.07
+                },
+                {
+                  "appearance": "Dark",
+                  "backgroundHex": "#000000",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#6BC6D1",
+                  "grade": "AAA",
+                  "passesThreshold": true,
+                  "ratio": 10.61
+                },
+                {
+                  "appearance": "Dark",
+                  "backgroundHex": "#1C1C1E",
+                  "backgroundName": "secondarySystemGroupedBackground",
+                  "foregroundHex": "#6BC6D1",
+                  "grade": "AAA",
+                  "passesThreshold": true,
+                  "ratio": 8.6
+                },
+                {
+                  "appearance": "Elevated Dark",
+                  "backgroundHex": "#2C2C2E",
+                  "backgroundName": "tertiarySystemBackground",
+                  "foregroundHex": "#6BC6D1",
+                  "grade": "AAA",
+                  "passesThreshold": true,
+                  "ratio": 7.04
+                },
+                {
+                  "appearance": "Light High Contrast",
+                  "backgroundHex": "#FFFFFF",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#11454D",
+                  "grade": "AAA",
+                  "passesThreshold": true,
+                  "ratio": 10.58
+                },
+                {
+                  "appearance": "Dark High Contrast",
+                  "backgroundHex": "#000000",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#9BE0E8",
+                  "grade": "AAA",
+                  "passesThreshold": true,
+                  "ratio": 14.21
+                }
+              ],
+              "hasDarkVariant": true,
+              "hasHighContrastVariant": true,
+              "name": "BloomTint",
+              "relativePath": "Resources/Assets.xcassets/BloomTint.colorset/Contents.json"
+            },
+            {
+              "checks": [
+                {
+                  "appearance": "Light",
+                  "backgroundHex": "#FFFFFF",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#8A5600",
+                  "grade": "AA",
+                  "passesThreshold": true,
+                  "ratio": 6.16
+                },
+                {
+                  "appearance": "Light",
+                  "backgroundHex": "#F2F2F7",
+                  "backgroundName": "systemGroupedBackground",
+                  "foregroundHex": "#8A5600",
+                  "grade": "AA",
+                  "passesThreshold": true,
+                  "ratio": 5.52
+                },
+                {
+                  "appearance": "Dark",
+                  "backgroundHex": "#000000",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#F2BE54",
+                  "grade": "AAA",
+                  "passesThreshold": true,
+                  "ratio": 12.27
+                },
+                {
+                  "appearance": "Dark",
+                  "backgroundHex": "#1C1C1E",
+                  "backgroundName": "secondarySystemGroupedBackground",
+                  "foregroundHex": "#F2BE54",
+                  "grade": "AAA",
+                  "passesThreshold": true,
+                  "ratio": 9.94
+                },
+                {
+                  "appearance": "Elevated Dark",
+                  "backgroundHex": "#2C2C2E",
+                  "backgroundName": "tertiarySystemBackground",
+                  "foregroundHex": "#F2BE54",
+                  "grade": "AAA",
+                  "passesThreshold": true,
+                  "ratio": 8.14
+                },
+                {
+                  "appearance": "Light High Contrast",
+                  "backgroundHex": "#FFFFFF",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#633C00",
+                  "grade": "AAA",
+                  "passesThreshold": true,
+                  "ratio": 9.66
+                },
+                {
+                  "appearance": "Dark High Contrast",
+                  "backgroundHex": "#000000",
+                  "backgroundName": "systemBackground",
+                  "foregroundHex": "#FBD788",
+                  "grade": "AAA",
+                  "passesThreshold": true,
+                  "ratio": 15.17
+                }
+              ],
+              "hasDarkVariant": true,
+              "hasHighContrastVariant": true,
+              "name": "RoastGold",
+              "relativePath": "Resources/Assets.xcassets/RoastGold.colorset/Contents.json"
+            }
+          ],
+          "colorSetsScanned": 3,
+          "failingChecks": 0,
+          "minRatio": 4.5,
+          "missingDarkVariants": 0,
+          "passingChecks": 21,
+          "target": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/with-lickable",
+          "totalChecks": 21
+        },
+        "score": {
+          "activeLicks": [
+            "core-ios",
+            "liquid-glass",
+            "accessibility",
+            "restraint",
+            "asset-contrast"
+          ],
+          "appName": "RoastLog",
+          "astScore": 100,
+          "buildPassed": true,
+          "contrastChecksPassing": 21,
+          "contrastChecksTotal": 21,
+          "contrastColorSetsScanned": 3,
+          "contrastScore": 100,
+          "errorCount": 0,
+          "filesScanned": 11,
+          "findings": [],
+          "infoCount": 0,
+          "minIOSVersion": "26.0",
+          "missingDarkVariants": 0,
+          "offlinePosture": "offline-first",
+          "overallScore": 100,
+          "restraintScore": 100,
+          "restraintVeto": false,
+          "restraintViolationCount": 0,
+          "suppressedCount": 0,
+          "target": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/with-lickable",
+          "warnCount": 0
+        }
+      },
+      "simulatorCapture": {
+        "launched": true,
+        "screenshots": {
+          "01-home-light.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/media/with/01-home-light.png",
+          "02-home-dark.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/media/with/02-home-dark.png",
+          "03-home-ax3.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/media/with/03-home-ax3.png",
+          "04-detail-light.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/media/with/04-detail-light.png",
+          "05-timer-light.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/media/with/05-timer-light.png",
+          "06-sheet-light.png": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/media/with/06-sheet-light.png"
+        },
+        "walkthroughMP4": "/Users/peterfriese/Workspace/Projects/Lickable/showcase/roastlog/media/with/walkthrough.mp4",
+        "axAudit": {
+          "totalInteractive": 5,
+          "unlabelledCount": 0,
+          "unlabelledControls": [],
+          "undersizedCount": 1,
+          "undersizedControls": [
+            {
+              "role": "button",
+              "label": "Log Brew",
+              "width": 36,
+              "height": 36
+            }
+          ],
+          "axScore": 80.0
+        }
+      }
+    }
+  },
+  "mediaSummary": {
+    "compareOK": true,
+    "videoOK": true,
+    "videoDetail": "Generated side-by-side.mp4 (965 KB) and side-by-side.gif (1801 KB)"
+  }
+}

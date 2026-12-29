@@ -1,0 +1,417 @@
+{
+  "accessibility" : {
+    "element_count" : 18,
+    "frame_space" : "points",
+    "orientation" : "portrait",
+    "recovery" : {
+      "frame_space" : "native_probe_points",
+      "limitation" : "Accessibility enumeration may be partial. Point recovery: sampled; probes: 20; recovered elements: 4. Sampling cannot prove absence. Point hits do not establish native parentage, process identity, selection, or action capability; execution requires fresh binding.",
+      "observations" : [
+        {
+          "frame" : {
+            "height" : 36,
+            "width" : 41.333333333333314,
+            "x" : 287.33333333333331,
+            "y" : 66
+          },
+          "label" : "List View",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 308,
+            "y" : 84
+          },
+          "role" : "Button",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 13.333333333333343,
+            "width" : 54.666666666666671,
+            "x" : 16.000000000000004,
+            "y" : 161
+          },
+          "label" : "8 Records",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 43.333333333333343,
+            "y" : 167.66666666666669
+          },
+          "role" : "Heading",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 40.666666666666657,
+            "width" : 119.66666666666666,
+            "x" : 15.999999999999993,
+            "y" : 122.66666666666666
+          },
+          "label" : "Spindle",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 75.833333333333314,
+            "y" : 143
+          },
+          "role" : "Heading",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 36,
+            "width" : 37.333333333333314,
+            "x" : 344.66666666666663,
+            "y" : 66
+          },
+          "label" : "Add Record",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 363.33333333333326,
+            "y" : 84
+          },
+          "role" : "Button",
+          "scope_binding" : "unbound"
+        }
+      ],
+      "probe_count" : 20,
+      "status" : "sampled"
+    },
+    "screen_hash" : "f114b0c73349a2e6",
+    "tree" : [
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 437
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 874,
+          "width" : 402,
+          "x" : 0,
+          "y" : 0
+        },
+        "label" : "Spindle",
+        "ref" : "e0",
+        "role" : "Application",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 139,
+          "y" : 806
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 56,
+          "width" : 246,
+          "x" : 16,
+          "y" : 778
+        },
+        "label" : "Now spinning: So What from Kind of Blue by Miles Davis",
+        "ref" : "e1",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 298,
+          "y" : 806
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 52,
+          "width" : 52,
+          "x" : 272,
+          "y" : 780
+        },
+        "id" : "play.fill",
+        "label" : "Play",
+        "ref" : "e2",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 360,
+          "y" : 806
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 52,
+          "width" : 52,
+          "x" : 334,
+          "y" : 780
+        },
+        "id" : "forward.end.fill",
+        "label" : "Next Track",
+        "ref" : "e3",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 125
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 125,
+          "width" : 402,
+          "x" : 0,
+          "y" : 61
+        },
+        "id" : "Spindle",
+        "ref" : "e4",
+        "role" : "Group",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 37,
+          "y" : 217
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 32,
+          "width" : 42,
+          "x" : 16,
+          "y" : 201
+        },
+        "label" : "All",
+        "ref" : "e5",
+        "role" : "Button",
+        "traits" : [
+          "selected"
+        ],
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 132,
+          "y" : 217
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 32,
+          "width" : 130,
+          "x" : 66,
+          "y" : 201
+        },
+        "label" : "Late Night Jazz",
+        "ref" : "e6",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 289,
+          "y" : 217
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 32,
+          "width" : 168,
+          "x" : 205,
+          "y" : 201
+        },
+        "label" : "Ambient & Electronic",
+        "ref" : "e7",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 440,
+          "y" : 217
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 32,
+          "width" : 117,
+          "x" : 381,
+          "y" : 201
+        },
+        "label" : "Indie Classics",
+        "ref" : "e8",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 550,
+          "y" : 217
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 32,
+          "width" : 86,
+          "x" : 507,
+          "y" : 201
+        },
+        "label" : "Favorites",
+        "ref" : "e9",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 105,
+          "y" : 379
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 239,
+          "width" : 177,
+          "x" : 16,
+          "y" : 259
+        },
+        "label" : "Kind of Blue, Miles Davis, 1959, Late Night Jazz, Favorite, Now spinning",
+        "ref" : "e10",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 298,
+          "y" : 379
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 239,
+          "width" : 177,
+          "x" : 209,
+          "y" : 259
+        },
+        "label" : "Music for Airports, Brian Eno, 1978, Ambient & Electronic, Favorite",
+        "ref" : "e11",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 105,
+          "y" : 640
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 238,
+          "width" : 177,
+          "x" : 16,
+          "y" : 520
+        },
+        "label" : "In Rainbows, Radiohead, 2007, Indie Classics, Favorite",
+        "ref" : "e12",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 298,
+          "y" : 640
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 238,
+          "width" : 177,
+          "x" : 209,
+          "y" : 520
+        },
+        "label" : "A Love Supreme, John Coltrane, 1965, Late Night Jazz",
+        "ref" : "e13",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 105,
+          "y" : 911
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 259,
+          "width" : 177,
+          "x" : 16,
+          "y" : 781
+        },
+        "label" : "Selected Ambient Works 85–92, Aphex Twin, 1992, Ambient & Electronic",
+        "ref" : "e14",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 298,
+          "y" : 911
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 239,
+          "width" : 177,
+          "x" : 209,
+          "y" : 791
+        },
+        "label" : "Rumours, Fleetwood Mac, 1977, Indie Classics, Favorite",
+        "ref" : "e15",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 105,
+          "y" : 1182
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 239,
+          "width" : 177,
+          "x" : 16,
+          "y" : 1062
+        },
+        "label" : "Chet Baker Sings, Chet Baker, 1954, Late Night Jazz",
+        "ref" : "e16",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 298,
+          "y" : 1182
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 239,
+          "width" : 177,
+          "x" : 209,
+          "y" : 1062
+        },
+        "label" : "Untrue, Burial, 2007, Ambient & Electronic",
+        "ref" : "e17",
+        "role" : "Button",
+        "visible" : true
+      }
+    ],
+    "tree_mode" : "full"
+  },
+  "schema" : "flowdeck.ui",
+  "schemaVersion" : "1.0.0",
+  "screenshot" : {
+    "captured" : true,
+    "height" : 874,
+    "optimized" : false,
+    "path" : "\/Users\/peterfriese\/Workspace\/Projects\/Lickable\/showcase\/spindle\/media\/with\/01-home-light.png",
+    "pixel_height" : 874,
+    "pixel_width" : 402,
+    "point_height" : 874,
+    "point_width" : 402,
+    "size_bytes" : 160973,
+    "unit" : "points",
+    "width" : 402
+  },
+  "simulator" : {
+    "name" : "Simulator",
+    "runtime" : "iOS",
+    "udid" : "3A9EB771-3151-41C0-A1B3-729A1B01126E"
+  },
+  "success" : true,
+  "timestamp" : "2026-12-28T00:00:13Z",
+  "type" : "ui_snapshot"
+}

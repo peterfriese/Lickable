@@ -1,0 +1,474 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02F7DAA2796AF1B2027DDCFE /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 364A0E74619CE9A870F423AB /* ContentView.swift */; };
+		0D5979BDECB8C73052A818F7 /* TrimAndEditSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B043A87B98C513A94238BBB6 /* TrimAndEditSheetView.swift */; };
+		18C85296D3D1A7F2181F56F9 /* RecordingModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D86FA17801B01E7FC49334CC /* RecordingModels.swift */; };
+		1953D40BE2C2A426C7F07BB4 /* TapeNoteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FB2E1BD0117DFADEA3628F1 /* TapeNoteApp.swift */; };
+		5C25E0BE4DA7EFB6647E178D /* RecordingDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48F46DAD14D8A7011C336129 /* RecordingDetailView.swift */; };
+		6200286BC2B3CF76B22963E6 /* RecordingSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26320BE6124D7BE50AD895CC /* RecordingSheetView.swift */; };
+		715C3E700B3BF5F4F9D20E83 /* RecordingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50E486693CE6BE7E97EC3343 /* RecordingStore.swift */; };
+		AC34DF00620C1F2DE575FE8E /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2497F9F25C827E0E040384B /* Theme.swift */; };
+		AD7556FDAA1F9AC57C6D32EC /* TapeNoteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC8064BC7CD08545C159200C /* TapeNoteTests.swift */; };
+		C4B2E476CFEB97672F0982C7 /* WaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F94695AAE051BB295761C7F9 /* WaveformView.swift */; };
+		CD7671A189894CB8DDD7ADF4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E8A628C763F4B99CB6E0D8A0 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8E00B68A93D944ECCFCA007E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2EF44FBA4D081F0EBEBDA8B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5A056123760C16D90E5FF352;
+			remoteInfo = TapeNote;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		26320BE6124D7BE50AD895CC /* RecordingSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingSheetView.swift; sourceTree = "<group>"; };
+		308FA33F94D22177F1880E31 /* TapeNote.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TapeNote.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		364A0E74619CE9A870F423AB /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		3FB2E1BD0117DFADEA3628F1 /* TapeNoteApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapeNoteApp.swift; sourceTree = "<group>"; };
+		48F46DAD14D8A7011C336129 /* RecordingDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingDetailView.swift; sourceTree = "<group>"; };
+		50E486693CE6BE7E97EC3343 /* RecordingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingStore.swift; sourceTree = "<group>"; };
+		AC8064BC7CD08545C159200C /* TapeNoteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapeNoteTests.swift; sourceTree = "<group>"; };
+		B043A87B98C513A94238BBB6 /* TrimAndEditSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrimAndEditSheetView.swift; sourceTree = "<group>"; };
+		D86FA17801B01E7FC49334CC /* RecordingModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingModels.swift; sourceTree = "<group>"; };
+		DD59F89CEC31921EB6A23BD7 /* TapeNoteTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TapeNoteTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E8A628C763F4B99CB6E0D8A0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F2497F9F25C827E0E040384B /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		F94695AAE051BB295761C7F9 /* WaveformView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		136DF813DE15C7F631ED593F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E8A628C763F4B99CB6E0D8A0 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		2E7961522226A99B377A13B6 = {
+			isa = PBXGroup;
+			children = (
+				136DF813DE15C7F631ED593F /* Resources */,
+				B8677020FADCB03FF7C85D8D /* Sources */,
+				D4CD5BB78B3FC0E7DF218075 /* Tests */,
+				35E0F4D2F50C5D385C751674 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		35E0F4D2F50C5D385C751674 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				308FA33F94D22177F1880E31 /* TapeNote.app */,
+				DD59F89CEC31921EB6A23BD7 /* TapeNoteTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5B316A76F046925613A791D7 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				364A0E74619CE9A870F423AB /* ContentView.swift */,
+				48F46DAD14D8A7011C336129 /* RecordingDetailView.swift */,
+				26320BE6124D7BE50AD895CC /* RecordingSheetView.swift */,
+				F2497F9F25C827E0E040384B /* Theme.swift */,
+				B043A87B98C513A94238BBB6 /* TrimAndEditSheetView.swift */,
+				F94695AAE051BB295761C7F9 /* WaveformView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		7CC85C19C3EF47A292418D41 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				D86FA17801B01E7FC49334CC /* RecordingModels.swift */,
+				50E486693CE6BE7E97EC3343 /* RecordingStore.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		B8677020FADCB03FF7C85D8D /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				3FB2E1BD0117DFADEA3628F1 /* TapeNoteApp.swift */,
+				7CC85C19C3EF47A292418D41 /* Models */,
+				5B316A76F046925613A791D7 /* Views */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		D4CD5BB78B3FC0E7DF218075 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				AC8064BC7CD08545C159200C /* TapeNoteTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5A056123760C16D90E5FF352 /* TapeNote */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3F5A17A96DE8A198299B6373 /* Build configuration list for PBXNativeTarget "TapeNote" */;
+			buildPhases = (
+				4CF93FA3BFB98FEF9BCD192E /* Sources */,
+				5E067B37CBEC49146E9D71E3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TapeNote;
+			packageProductDependencies = (
+			);
+			productName = TapeNote;
+			productReference = 308FA33F94D22177F1880E31 /* TapeNote.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9F24D3D1639599B85E79D29F /* TapeNoteTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 458989C850940BDBCD0A8D4E /* Build configuration list for PBXNativeTarget "TapeNoteTests" */;
+			buildPhases = (
+				1B6B7F21D2CBE70E8BC960FC /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EEF55CCA756F7E981CA55DBB /* PBXTargetDependency */,
+			);
+			name = TapeNoteTests;
+			packageProductDependencies = (
+			);
+			productName = TapeNoteTests;
+			productReference = DD59F89CEC31921EB6A23BD7 /* TapeNoteTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A2EF44FBA4D081F0EBEBDA8B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 86FDBCD288084A9E8FB6B14C /* Build configuration list for PBXProject "TapeNote" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2E7961522226A99B377A13B6;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 35E0F4D2F50C5D385C751674 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5A056123760C16D90E5FF352 /* TapeNote */,
+				9F24D3D1639599B85E79D29F /* TapeNoteTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5E067B37CBEC49146E9D71E3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CD7671A189894CB8DDD7ADF4 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1B6B7F21D2CBE70E8BC960FC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AD7556FDAA1F9AC57C6D32EC /* TapeNoteTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4CF93FA3BFB98FEF9BCD192E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				02F7DAA2796AF1B2027DDCFE /* ContentView.swift in Sources */,
+				5C25E0BE4DA7EFB6647E178D /* RecordingDetailView.swift in Sources */,
+				18C85296D3D1A7F2181F56F9 /* RecordingModels.swift in Sources */,
+				6200286BC2B3CF76B22963E6 /* RecordingSheetView.swift in Sources */,
+				715C3E700B3BF5F4F9D20E83 /* RecordingStore.swift in Sources */,
+				1953D40BE2C2A426C7F07BB4 /* TapeNoteApp.swift in Sources */,
+				AC34DF00620C1F2DE575FE8E /* Theme.swift in Sources */,
+				0D5979BDECB8C73052A818F7 /* TrimAndEditSheetView.swift in Sources */,
+				C4B2E476CFEB97672F0982C7 /* WaveformView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		EEF55CCA756F7E981CA55DBB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5A056123760C16D90E5FF352 /* TapeNote */;
+			targetProxy = 8E00B68A93D944ECCFCA007E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		62F4E29230479ADECC0F4D5A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.lickable.showcase.tapenote.sloppy.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TapeNote.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TapeNote";
+			};
+			name = Debug;
+		};
+		6D1FD6D14D441B52B1D6A69C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.lickable.showcase.tapenote.sloppy;
+				PRODUCT_NAME = TapeNote;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A03171EC18A8FA199B56BDF4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.lickable.showcase.tapenote.sloppy.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TapeNote.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TapeNote";
+			};
+			name = Release;
+		};
+		B4757A13A349CEFB8B964EE8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "TapeNote (Sloppy)";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D465B55143C38D9443A5FC02 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.lickable.showcase.tapenote.sloppy;
+				PRODUCT_NAME = TapeNote;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D51F9CB543B6556899C839FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "TapeNote (Sloppy)";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3F5A17A96DE8A198299B6373 /* Build configuration list for PBXNativeTarget "TapeNote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6D1FD6D14D441B52B1D6A69C /* Debug */,
+				D465B55143C38D9443A5FC02 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		458989C850940BDBCD0A8D4E /* Build configuration list for PBXNativeTarget "TapeNoteTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				62F4E29230479ADECC0F4D5A /* Debug */,
+				A03171EC18A8FA199B56BDF4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		86FDBCD288084A9E8FB6B14C /* Build configuration list for PBXProject "TapeNote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D51F9CB543B6556899C839FC /* Debug */,
+				B4757A13A349CEFB8B964EE8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A2EF44FBA4D081F0EBEBDA8B /* Project object */;
+}

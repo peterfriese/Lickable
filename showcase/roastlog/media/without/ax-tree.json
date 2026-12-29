@@ -1,0 +1,553 @@
+{
+  "accessibility" : {
+    "element_count" : 23,
+    "frame_space" : "points",
+    "orientation" : "portrait",
+    "recovery" : {
+      "frame_space" : "native_probe_points",
+      "limitation" : "Accessibility enumeration may be partial. Point recovery: budgetExhausted; probes: 40; recovered elements: 7. Sampling cannot prove absence. Point hits do not establish native parentage, process identity, selection, or action capability; execution requires fresh binding.",
+      "observations" : [
+        {
+          "frame" : {
+            "height" : 20.666666666666671,
+            "width" : 74.666666666666657,
+            "x" : 163.66666666666666,
+            "y" : 73.666666666666657
+          },
+          "label" : "RoastLog",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 201,
+            "y" : 93
+          },
+          "role" : "Heading",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 44,
+            "width" : 370,
+            "x" : 16,
+            "y" : 116
+          },
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 106.5,
+            "y" : 139.5
+          },
+          "reported_value" : "Search coffee, roaster, or notes",
+          "role" : "TextField",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 36.666666666666657,
+            "width" : 94.666666666666657,
+            "x" : 153.66666666666666,
+            "y" : 13.999999999999996
+          },
+          "label" : "Dynamic Island, Empty",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 201,
+            "y" : 46.5
+          },
+          "role" : "GenericElement",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 36,
+            "width" : 31.333333333333332,
+            "x" : 22.333333333333332,
+            "y" : 66
+          },
+          "id" : "heart",
+          "label" : "Show Favorites Only",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 38,
+            "y" : 84
+          },
+          "role" : "Button",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 36,
+            "width" : 36,
+            "x" : 346,
+            "y" : 66
+          },
+          "label" : "Log New Brew",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 364,
+            "y" : 84
+          },
+          "role" : "Button",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 54,
+            "width" : 94,
+            "x" : 197,
+            "y" : 795
+          },
+          "label" : "Timer",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 201,
+            "y" : 832.5
+          },
+          "reported_value" : "0",
+          "role" : "RadioButton",
+          "scope_binding" : "unbound"
+        },
+        {
+          "frame" : {
+            "height" : 54,
+            "width" : 94,
+            "x" : 111,
+            "y" : 795
+          },
+          "label" : "Journal",
+          "parentage" : "unobserved",
+          "point" : {
+            "x" : 125.39999999999999,
+            "y" : 832.5
+          },
+          "reported_value" : "1",
+          "role" : "RadioButton",
+          "scope_binding" : "unbound"
+        }
+      ],
+      "probe_count" : 40,
+      "status" : "budgetExhausted"
+    },
+    "screen_hash" : "5e517067a499633e",
+    "tree" : [
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 437
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 874,
+          "width" : 402,
+          "x" : 0,
+          "y" : 0
+        },
+        "label" : "RoastLog (Base)",
+        "ref" : "e0",
+        "role" : "Application",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 116
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 108,
+          "width" : 402,
+          "x" : 0,
+          "y" : 62
+        },
+        "id" : "RoastLog",
+        "ref" : "e1",
+        "role" : "Group",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 437
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 874,
+          "width" : 402,
+          "x" : 0,
+          "y" : 0
+        },
+        "ref" : "e2",
+        "role" : "Group",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 70,
+          "y" : 196
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 11,
+          "width" : 15,
+          "x" : 61,
+          "y" : 190
+        },
+        "id" : "cup.and.saucer.fill",
+        "label" : "Cup On A Saucer, Filled",
+        "ref" : "e3",
+        "role" : "Image",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 89,
+          "y" : 196
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 20,
+          "width" : 11,
+          "x" : 83,
+          "y" : 186
+        },
+        "label" : "6",
+        "ref" : "e4",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 185,
+          "y" : 196
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 13,
+          "x" : 178,
+          "y" : 189
+        },
+        "id" : "star.fill",
+        "label" : "Favorite",
+        "ref" : "e5",
+        "role" : "Image",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 211,
+          "y" : 196
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 20,
+          "width" : 27,
+          "x" : 197,
+          "y" : 186
+        },
+        "label" : "4.5",
+        "ref" : "e6",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 316,
+          "y" : 196
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 11,
+          "width" : 12,
+          "x" : 310,
+          "y" : 190
+        },
+        "id" : "heart.fill",
+        "label" : "Love",
+        "ref" : "e7",
+        "role" : "Image",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 334,
+          "y" : 196
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 20,
+          "width" : 11,
+          "x" : 328,
+          "y" : 186
+        },
+        "label" : "3",
+        "ref" : "e8",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 78,
+          "y" : 216
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 33,
+          "x" : 61,
+          "y" : 209
+        },
+        "label" : "Brews",
+        "ref" : "e9",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 216
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 57,
+          "x" : 172,
+          "y" : 209
+        },
+        "label" : "Avg Rating",
+        "ref" : "e10",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 324,
+          "y" : 216
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 13,
+          "width" : 49,
+          "x" : 299,
+          "y" : 209
+        },
+        "label" : "Favorites",
+        "ref" : "e11",
+        "role" : "StaticText",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 37,
+          "y" : 267
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 32,
+          "width" : 42,
+          "x" : 16,
+          "y" : 250
+        },
+        "label" : "All",
+        "ref" : "e12",
+        "role" : "Button",
+        "traits" : [
+          "selected"
+        ],
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 103,
+          "y" : 267
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 32,
+          "width" : 72,
+          "x" : 66,
+          "y" : 250
+        },
+        "label" : "V60",
+        "ref" : "e13",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 195,
+          "y" : 267
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 32,
+          "width" : 96,
+          "x" : 146,
+          "y" : 250
+        },
+        "label" : "Chemex",
+        "ref" : "e14",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 309,
+          "y" : 267
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 31,
+          "width" : 114,
+          "x" : 251,
+          "y" : 250
+        },
+        "label" : "AeroPress",
+        "ref" : "e15",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 430,
+          "y" : 267
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 32,
+          "width" : 112,
+          "x" : 374,
+          "y" : 250
+        },
+        "label" : "Espresso",
+        "ref" : "e16",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 333
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 40,
+          "width" : 370,
+          "x" : 16,
+          "y" : 312
+        },
+        "label" : "Recent Brews",
+        "ref" : "e17",
+        "role" : "Heading",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 418
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 130,
+          "width" : 370,
+          "x" : 16,
+          "y" : 352
+        },
+        "label" : "Ethiopia Worka Sakaro, La Cabra, V60, 18g → 300g · 1:16.7, 2:55, Bergamot, white peach, jasmine tea finish, 5 out of 5 stars",
+        "ref" : "e18",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 549
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 130,
+          "width" : 370,
+          "x" : 16,
+          "y" : 483
+        },
+        "label" : "Colombia Pink Bourbon, Tim Wendelboe, V60, 15g → 250g · 1:16.7, 2:40, Red currant, blood orange, syrupy body, 5 out of 5 stars",
+        "ref" : "e19",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 679
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 130,
+          "width" : 370,
+          "x" : 16,
+          "y" : 614
+        },
+        "label" : "Kenya Nyeri Karindundu, April Coffee, Chemex, 30g → 500g · 1:16.7, 4:15, Blackberry jam, hibiscus, crisp acidity, 4 out of 5 stars",
+        "ref" : "e20",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 809
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 130,
+          "width" : 370,
+          "x" : 16,
+          "y" : 743
+        },
+        "label" : "Guatemala Huehuetenango, Onyx Coffee Lab, AeroPress, 16g → 240g · 1:15.0, 2:05, Milk chocolate, toasted hazelnut, caramel, 4 out of 5 stars",
+        "ref" : "e21",
+        "role" : "Button",
+        "visible" : true
+      },
+      {
+        "center" : {
+          "x" : 201,
+          "y" : 833
+        },
+        "enabled" : true,
+        "frame" : {
+          "height" : 83,
+          "width" : 402,
+          "x" : 0,
+          "y" : 791
+        },
+        "label" : "Tab Bar",
+        "ref" : "e22",
+        "role" : "Group",
+        "visible" : true
+      }
+    ],
+    "tree_mode" : "full"
+  },
+  "schema" : "flowdeck.ui",
+  "schemaVersion" : "1.0.0",
+  "screenshot" : {
+    "captured" : true,
+    "height" : 874,
+    "optimized" : false,
+    "path" : "\/Users\/peterfriese\/Workspace\/Projects\/Lickable\/showcase\/roastlog\/media\/without\/01-home-light.png",
+    "pixel_height" : 874,
+    "pixel_width" : 402,
+    "point_height" : 874,
+    "point_width" : 402,
+    "size_bytes" : 120099,
+    "unit" : "points",
+    "width" : 402
+  },
+  "simulator" : {
+    "name" : "Simulator",
+    "runtime" : "iOS",
+    "udid" : "3A9EB771-3151-41C0-A1B3-729A1B01126E"
+  },
+  "success" : true,
+  "timestamp" : "2026-12-27T23:57:42Z",
+  "type" : "ui_snapshot"
+}

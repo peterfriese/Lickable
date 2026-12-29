@@ -1,0 +1,427 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		11DC0C64F61BFE7DD51104F6 /* VinylRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B3F2D9C1A7486C591F500CE /* VinylRecord.swift */; };
+		188921C758F512826A068DCB /* AlbumDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB14CA3618131454A0DB9593 /* AlbumDetailView.swift */; };
+		1BEE0336B5880F0C7A5066FD /* NowSpinningBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF1E9E931499AA1A2BC4C298 /* NowSpinningBar.swift */; };
+		53E8096DED1224BABE78F0E7 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80276E9E531F44F67984C8BE /* ContentView.swift */; };
+		627EFA31BFC85AE7E85B1DCD /* NowSpinningSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B8483C590F6C6947BE67BB7 /* NowSpinningSheet.swift */; };
+		7274AC9F8B7203A29188A327 /* AlbumArtworkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC35F61AE2BA13B83E7E5E10 /* AlbumArtworkView.swift */; };
+		870C4C9E1A0EE52F781FBA19 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B694253D1DF23AD8D6849669 /* LibraryView.swift */; };
+		93E40712C0327066A94A2669 /* AddRecordSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9635452ED6E4F1580745FFE0 /* AddRecordSheet.swift */; };
+		9602747D0BFF694AB40188CA /* SpindleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66315A6DABFCD53F29C6F62C /* SpindleApp.swift */; };
+		C892E885B577E329016118ED /* SpindleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBD23407A446BAED2A4CE294 /* SpindleStore.swift */; };
+		C9BDE3BC64D660238458FDA9 /* SampleRecords.swift in Sources */ = {isa = PBXBuildFile; fileRef = 069B9F990514DB62B2476CAB /* SampleRecords.swift */; };
+		EE91F0494F198E78466CDB03 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 855A5641E61635FD9DA6C1F2 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		069B9F990514DB62B2476CAB /* SampleRecords.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleRecords.swift; sourceTree = "<group>"; };
+		2C3AF5BE2D83ED6894CD7300 /* Spindle.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Spindle.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		66315A6DABFCD53F29C6F62C /* SpindleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpindleApp.swift; sourceTree = "<group>"; };
+		80276E9E531F44F67984C8BE /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		855A5641E61635FD9DA6C1F2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8B3F2D9C1A7486C591F500CE /* VinylRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VinylRecord.swift; sourceTree = "<group>"; };
+		9635452ED6E4F1580745FFE0 /* AddRecordSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddRecordSheet.swift; sourceTree = "<group>"; };
+		9B8483C590F6C6947BE67BB7 /* NowSpinningSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowSpinningSheet.swift; sourceTree = "<group>"; };
+		B694253D1DF23AD8D6849669 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		CB14CA3618131454A0DB9593 /* AlbumDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumDetailView.swift; sourceTree = "<group>"; };
+		CBD23407A446BAED2A4CE294 /* SpindleStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpindleStore.swift; sourceTree = "<group>"; };
+		DC35F61AE2BA13B83E7E5E10 /* AlbumArtworkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumArtworkView.swift; sourceTree = "<group>"; };
+		DF1E9E931499AA1A2BC4C298 /* NowSpinningBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowSpinningBar.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		034C1E17F3037474BE91C51C = {
+			isa = PBXGroup;
+			children = (
+				5DB5EDC796AAFC32494CD95E /* Resources */,
+				C6ED492C3D52106420C14803 /* Sources */,
+				AD78B21A274C131BDEB6F867 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		426605197F88DB567A5A61C5 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				069B9F990514DB62B2476CAB /* SampleRecords.swift */,
+				8B3F2D9C1A7486C591F500CE /* VinylRecord.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		5DB5EDC796AAFC32494CD95E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				855A5641E61635FD9DA6C1F2 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		6E8FB364F950A2B186DB692D /* Artwork */ = {
+			isa = PBXGroup;
+			children = (
+				DC35F61AE2BA13B83E7E5E10 /* AlbumArtworkView.swift */,
+			);
+			path = Artwork;
+			sourceTree = "<group>";
+		};
+		9E69E7A0C3B4B324611653D5 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				DDFFA92549680A0676481A79 /* AddRecord */,
+				6E8FB364F950A2B186DB692D /* Artwork */,
+				D14C147026ECE194E82DEE97 /* Detail */,
+				FAF6ECD2AEEF3EA0C5A38496 /* Library */,
+				A01AC1477D25A79E95FFD490 /* Player */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A01AC1477D25A79E95FFD490 /* Player */ = {
+			isa = PBXGroup;
+			children = (
+				DF1E9E931499AA1A2BC4C298 /* NowSpinningBar.swift */,
+				9B8483C590F6C6947BE67BB7 /* NowSpinningSheet.swift */,
+			);
+			path = Player;
+			sourceTree = "<group>";
+		};
+		AD78B21A274C131BDEB6F867 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2C3AF5BE2D83ED6894CD7300 /* Spindle.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C6ED492C3D52106420C14803 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				80276E9E531F44F67984C8BE /* ContentView.swift */,
+				66315A6DABFCD53F29C6F62C /* SpindleApp.swift */,
+				426605197F88DB567A5A61C5 /* Models */,
+				F71460AECBDF98351A00D4D4 /* Store */,
+				9E69E7A0C3B4B324611653D5 /* Views */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		D14C147026ECE194E82DEE97 /* Detail */ = {
+			isa = PBXGroup;
+			children = (
+				CB14CA3618131454A0DB9593 /* AlbumDetailView.swift */,
+			);
+			path = Detail;
+			sourceTree = "<group>";
+		};
+		DDFFA92549680A0676481A79 /* AddRecord */ = {
+			isa = PBXGroup;
+			children = (
+				9635452ED6E4F1580745FFE0 /* AddRecordSheet.swift */,
+			);
+			path = AddRecord;
+			sourceTree = "<group>";
+		};
+		F71460AECBDF98351A00D4D4 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				CBD23407A446BAED2A4CE294 /* SpindleStore.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		FAF6ECD2AEEF3EA0C5A38496 /* Library */ = {
+			isa = PBXGroup;
+			children = (
+				B694253D1DF23AD8D6849669 /* LibraryView.swift */,
+			);
+			path = Library;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FE13D583E521B1D6554B928B /* Spindle */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F69E211887FB92833AEF72B2 /* Build configuration list for PBXNativeTarget "Spindle" */;
+			buildPhases = (
+				3ABF6504162A2C08145AD0CD /* Sources */,
+				706A8EFEA8ABA335FDC8D43E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Spindle;
+			packageProductDependencies = (
+			);
+			productName = Spindle;
+			productReference = 2C3AF5BE2D83ED6894CD7300 /* Spindle.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1769EF89FFF16F71F0F383FD /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 3970BC7D75CC38703C422FAD /* Build configuration list for PBXProject "Spindle" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 034C1E17F3037474BE91C51C;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AD78B21A274C131BDEB6F867 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FE13D583E521B1D6554B928B /* Spindle */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		706A8EFEA8ABA335FDC8D43E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EE91F0494F198E78466CDB03 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3ABF6504162A2C08145AD0CD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				93E40712C0327066A94A2669 /* AddRecordSheet.swift in Sources */,
+				7274AC9F8B7203A29188A327 /* AlbumArtworkView.swift in Sources */,
+				188921C758F512826A068DCB /* AlbumDetailView.swift in Sources */,
+				53E8096DED1224BABE78F0E7 /* ContentView.swift in Sources */,
+				870C4C9E1A0EE52F781FBA19 /* LibraryView.swift in Sources */,
+				1BEE0336B5880F0C7A5066FD /* NowSpinningBar.swift in Sources */,
+				627EFA31BFC85AE7E85B1DCD /* NowSpinningSheet.swift in Sources */,
+				C9BDE3BC64D660238458FDA9 /* SampleRecords.swift in Sources */,
+				9602747D0BFF694AB40188CA /* SpindleApp.swift in Sources */,
+				C892E885B577E329016118ED /* SpindleStore.swift in Sources */,
+				11DC0C64F61BFE7DD51104F6 /* VinylRecord.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		432C1263759EF048D441065C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Spindle (Base)";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		690E5862AD0C9B17C8BA537A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.lickable.showcase.spindle.without;
+				PRODUCT_NAME = Spindle;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8451134413226B7DF04D2556 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Spindle (Base)";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CF733F5ACD34594264AC8856 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.lickable.showcase.spindle.without;
+				PRODUCT_NAME = Spindle;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3970BC7D75CC38703C422FAD /* Build configuration list for PBXProject "Spindle" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8451134413226B7DF04D2556 /* Debug */,
+				432C1263759EF048D441065C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F69E211887FB92833AEF72B2 /* Build configuration list for PBXNativeTarget "Spindle" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CF733F5ACD34594264AC8856 /* Debug */,
+				690E5862AD0C9B17C8BA537A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1769EF89FFF16F71F0F383FD /* Project object */;
+}
