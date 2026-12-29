@@ -70,5 +70,48 @@ struct LickableMediaTests {
         let md = try String(contentsOfFile: bundle.markdownSummaryPath, encoding: .utf8)
         #expect(md.contains("# Inbox Row Polish"))
         #expect(md.contains("compare-01-"))
+        #expect(bundle.blindMode == false)
+        #expect(bundle.blindAnswerKeyPath == nil)
+    }
+
+    @Test("ReviewGalleryGenerator blind mode emits anonymized Candidate X/Y gallery and deterministic answer key")
+    func blindModeGalleryAndAnswerKey() throws {
+        let tmp = FileManager.default.temporaryDirectory
+            .appendingPathComponent("lickable-media-blind-\(UUID().uuidString)")
+        let dirA = tmp.appendingPathComponent("variant-a")
+        let dirB = tmp.appendingPathComponent("variant-b")
+        let outDir = tmp.appendingPathComponent("output")
+        defer { try? FileManager.default.removeItem(at: tmp) }
+
+        try createSolidPNG(at: dirA.appendingPathComponent("01-light.png"), width: 390, height: 844, r: 0.92, g: 0.92, b: 0.96)
+        try createSolidPNG(at: dirB.appendingPathComponent("01-light.png"), width: 390, height: 844, r: 0.96, g: 0.98, b: 1.0)
+        try createSolidPNG(at: dirA.appendingPathComponent("02-dark.png"), width: 390, height: 844, r: 0.08, g: 0.08, b: 0.12)
+        try createSolidPNG(at: dirB.appendingPathComponent("02-dark.png"), width: 390, height: 844, r: 0.04, g: 0.05, b: 0.07)
+
+        let pairs = try ContactSheetCompositor.discoverPairs(pathA: dirA.path, pathB: dirB.path)
+        let bundle = try ReviewGalleryGenerator.generateBundle(
+            pairs: pairs,
+            title: "TapeNote Makeover Blind Test",
+            labelA: "Unassisted Redesign",
+            labelB: "Lickable Makeover",
+            outputDirectory: outDir.path,
+            embedImages: true,
+            blind: true,
+            blindSeed: 42
+        )
+
+        #expect(bundle.blindMode == true)
+        let keyPath = try #require(bundle.blindAnswerKeyPath)
+        let keyData = try Data(contentsOf: URL(fileURLWithPath: keyPath))
+        let key = try JSONDecoder().decode(BlindAnswerKey.self, from: keyData)
+        #expect(key.seed == 42)
+        #expect(key.assignments.count == 2)
+        #expect(key.labelA == "Unassisted Redesign")
+        #expect(key.labelB == "Lickable Makeover")
+
+        let html = try String(contentsOfFile: bundle.htmlGalleryPath, encoding: .utf8)
+        #expect(html.contains("Blind Pepsi Challenge"))
+        #expect(html.contains("Prefer Candidate X"))
+        #expect(html.contains("Reveal True Labels"))
     }
 }

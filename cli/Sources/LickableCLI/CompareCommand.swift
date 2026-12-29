@@ -29,6 +29,12 @@ struct CompareCommand: AsyncParsableCommand {
     @Flag(name: .long, inversion: .prefixedNo, help: "Embed PNGs as base64 in the single-file HTML gallery (default: true).")
     var embedImages: Bool = true
 
+    @Flag(name: .long, help: "Generate an anonymized Blind Pepsi-Challenge gallery (Candidate X vs. Candidate Y) with per-screen voting and reveal.")
+    var blind: Bool = false
+
+    @Option(name: .long, help: "Optional deterministic integer seed for blind position randomization.")
+    var seed: Int? = nil
+
     @Flag(name: .long, help: "Emit JSON summary output.")
     var json: Bool = false
 
@@ -40,7 +46,9 @@ struct CompareCommand: AsyncParsableCommand {
             labelA: labelA,
             labelB: labelB,
             outputDirectory: output,
-            embedImages: embedImages
+            embedImages: embedImages,
+            blind: blind,
+            blindSeed: seed
         )
 
         if json {
@@ -56,7 +64,14 @@ struct CompareCommand: AsyncParsableCommand {
         print("# Lickable Visual Comparison Generated")
         print("")
         print("- **Title:** \(bundle.title)")
-        print("- **Variants:** A (`\(bundle.labelA)`) vs. B (`\(bundle.labelB)`)")
+        if bundle.blindMode {
+            print("- **Mode:** Blind Pepsi Challenge (`Candidate X` vs. `Candidate Y`; randomized per screen)")
+            if let keyPath = bundle.blindAnswerKeyPath {
+                print("- **Answer Key:** `\(keyPath)`")
+            }
+        } else {
+            print("- **Variants:** A (`\(bundle.labelA)`) vs. B (`\(bundle.labelB)`)")
+        }
         print("- **Contact Sheets:** \(bundle.sheets.count)")
         for sheet in bundle.sheets {
             print("  - \(sheet.stateName): `\(sheet.outputPNGPath)` (\(sheet.width)×\(sheet.height))")

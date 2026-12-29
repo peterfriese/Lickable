@@ -143,7 +143,12 @@ public enum HarnessInstaller {
                 // Full plugin symlink/copy to ~/.gemini/config/plugins/lickable
                 let pluginDest = "\(homeDirectory)/.gemini/config/plugins/lickable"
                 if !dryRun {
-                    try placeItem(from: stdSource, to: pluginDest, mode: mode, fm: fm)
+                    switch mode {
+                    case .symlink:
+                        try placeItem(from: stdSource, to: pluginDest, mode: .symlink, fm: fm)
+                    case .copy:
+                        try copyAntigravityPluginPayload(from: stdSource, to: pluginDest, fm: fm)
+                    }
                 }
                 paths.append(pluginDest)
 
@@ -233,6 +238,35 @@ public enum HarnessInstaller {
             try fm.createSymbolicLink(atPath: destination, withDestinationPath: source)
         case .copy:
             try fm.copyItem(atPath: source, toPath: destination)
+        }
+    }
+
+    private static let antigravityPluginItems: [String] = [
+        "plugin.json",
+        "skills",
+        "rules",
+        "assets",
+        "LICENSE",
+    ]
+
+    private static func copyAntigravityPluginPayload(from sourceRoot: String, to destination: String, fm: FileManager) throws {
+        let destURL = URL(fileURLWithPath: destination)
+        try fm.createDirectory(at: destURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+
+        var isDir: ObjCBool = false
+        let exists = fm.fileExists(atPath: destination, isDirectory: &isDir)
+        let isSymlink = (try? fm.attributesOfItem(atPath: destination)[.type] as? FileAttributeType) == .typeSymbolicLink
+        if exists || isSymlink {
+            try fm.removeItem(atPath: destination)
+        }
+
+        try fm.createDirectory(atPath: destination, withIntermediateDirectories: true)
+        for item in antigravityPluginItems {
+            let src = "\(sourceRoot)/\(item)"
+            let dst = "\(destination)/\(item)"
+            if fm.fileExists(atPath: src) {
+                try fm.copyItem(atPath: src, toPath: dst)
+            }
         }
     }
 }

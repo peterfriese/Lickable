@@ -178,8 +178,14 @@ struct LickableCoreTests {
 
         try FileManager.default.createDirectory(at: tmpSource.appendingPathComponent("skills/lickable"), withIntermediateDirectories: true)
         try FileManager.default.createDirectory(at: tmpSource.appendingPathComponent("rules"), withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: tmpSource.appendingPathComponent("assets"), withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: tmpSource.appendingPathComponent("showcase/demo"), withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: tmpSource.appendingPathComponent("evals/corpus"), withIntermediateDirectories: true)
+        try "{\"name\":\"lickable\"}".write(to: tmpSource.appendingPathComponent("plugin.json"), atomically: true, encoding: .utf8)
         try "# Lickable".write(to: tmpSource.appendingPathComponent("skills/lickable/SKILL.md"), atomically: true, encoding: .utf8)
         try "# Rules".write(to: tmpSource.appendingPathComponent("rules/AGENTS.md"), atomically: true, encoding: .utf8)
+        try "# Showcase".write(to: tmpSource.appendingPathComponent("showcase/demo/README.md"), atomically: true, encoding: .utf8)
+        try "# Evals".write(to: tmpSource.appendingPathComponent("evals/corpus/README.md"), atomically: true, encoding: .utf8)
 
         defer {
             try? FileManager.default.removeItem(at: tmpHome)
@@ -214,7 +220,7 @@ struct LickableCoreTests {
         #expect(FileManager.default.fileExists(atPath: "\(tmpHome.path)/.agents/skills/lickable/SKILL.md"))
         #expect(FileManager.default.fileExists(atPath: "\(tmpHome.path)/.config/opencode/skills/lickable/SKILL.md"))
 
-        // Idempotent re-run (update)
+        // Idempotent re-run (update) in copy mode excludes showcase/ and evals/
         let rerun = try HarnessInstaller.install(
             sourceRoot: tmpSource.path,
             harnesses: detected,
@@ -223,6 +229,11 @@ struct LickableCoreTests {
             dryRun: false
         )
         #expect(rerun.actions.count == 5)
+        #expect(FileManager.default.fileExists(atPath: "\(tmpHome.path)/.gemini/config/plugins/lickable/plugin.json"))
+        #expect(FileManager.default.fileExists(atPath: "\(tmpHome.path)/.gemini/config/plugins/lickable/skills/lickable/SKILL.md"))
+        #expect(FileManager.default.fileExists(atPath: "\(tmpHome.path)/.gemini/config/plugins/lickable/rules/AGENTS.md"))
+        #expect(!FileManager.default.fileExists(atPath: "\(tmpHome.path)/.gemini/config/plugins/lickable/showcase"))
+        #expect(!FileManager.default.fileExists(atPath: "\(tmpHome.path)/.gemini/config/plugins/lickable/evals"))
     }
 
     @Test("ProjectInspector detects macOS, watchOS, and visionOS targets from pbxproj")

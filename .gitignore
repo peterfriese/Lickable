@@ -14,3 +14,9 @@ evals/results/tmp/
 evals/results/worktrees/
 **/__pycache__/
 *.pyc
+showcase/**/.derived-data/
+showcase/**/DerivedData/
+showcase/**/xcuserdata/
+showcase/**/*.xcworkspace/xcuserdata/
+showcase/**/.lickable/env.json
+showcase/**/.lickable/tmp/
